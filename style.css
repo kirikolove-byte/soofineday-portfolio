@@ -1012,3 +1012,92 @@ html[data-theme="noir"] .am-glow{opacity:.5}
 }
 .am-caption span{display:block}
 .am-glass{--g1:rgba(252,250,246,.88);--tint:rgba(240,236,226,.44)}
+
+/* ---------- 26. SHOWROOM — EDITORIAL PHOTO GALLERIES ---------- */
+.gal{position:relative;width:min(100%,600px);aspect-ratio:1/1.03;transform-style:preserve-3d}
+.gal .ph{position:absolute;margin:0;overflow:hidden;background:#1b1712;
+  border:1px solid rgba(244,239,228,.22);
+  box-shadow:0 26px 50px -28px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.04) inset;
+  transform:rotate(var(--tilt,0deg));transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s}
+.gal .ph img,.gal .ph video{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.gal .ph:hover{transform:rotate(var(--tilt,0deg)) translateY(-4px);box-shadow:0 36px 60px -30px rgba(0,0,0,.8)}
+.gal .ph:hover img,.gal .ph:hover video{transform:scale(1.035)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6em .7em .5em;
+  font-family:var(--latin-ui);font-size:clamp(7.5px,.46vw + .2vh,9px);font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(250,244,234,.9);
+  background:linear-gradient(to top,rgba(8,6,4,.66),rgba(8,6,4,0));pointer-events:none}
+.gal-links{position:absolute;left:0;bottom:0;display:flex;gap:clamp(10px,1.4vw,20px);flex-wrap:wrap}
+.gal-links a{font-family:var(--ko);font-size:clamp(11px,.62vw + .28vh,12.5px);font-weight:600;
+  color:rgba(244,239,228,.8);letter-spacing:.01em;border-bottom:1px solid rgba(244,239,228,.32);padding-bottom:.1em;
+  transition:color .3s,border-color .3s}
+.gal-links a:hover{color:#F4EFE4;border-color:#F4EFE4}
+.gal-links a span{font-family:var(--latin);font-style:italic;margin-left:.2em}
+/* sand ground: darker type */
+.f-sand .gal .ph{border-color:rgba(25,24,23,.16);box-shadow:0 26px 46px -30px rgba(25,24,23,.5)}
+.f-sand .gal-links a{color:var(--ink-70);border-bottom-color:var(--line-strong)}
+.f-sand .gal-links a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* Samojeong composition */
+.gal-smj .ph-lead{left:0;top:0;width:64%;aspect-ratio:4/3;z-index:1}
+.gal-smj .ph-a{left:58%;top:26%;width:38%;aspect-ratio:3/4;z-index:3}
+.gal-smj .ph-b{left:2%;top:52%;width:34%;aspect-ratio:3/4;z-index:2}
+.gal-smj .gal-links{left:44%;bottom:4%}
+/* LEO composition */
+.gal-leo .ph-v{left:0;top:0;width:70%;aspect-ratio:16/9;z-index:1}
+.gal-leo .ph-a{left:60%;top:22%;width:40%;aspect-ratio:4/5;z-index:3}
+.gal-leo .ph-b{left:1%;top:52%;width:33%;aspect-ratio:1/1;z-index:4}
+.gal-leo .ph-c{left:42%;top:50%;width:25%;aspect-ratio:3/4;z-index:2}
+.gal-leo .gal-links{left:0;bottom:2%}
+
+@media (max-width:60em){
+  .gal{width:min(100%,520px)}
+}
+@media (max-width:45em){
+  .gal{aspect-ratio:auto;display:grid;gap:10px;width:100%}
+  .gal .ph{position:static;width:100%;transform:none;aspect-ratio:auto!important}
+  .gal .ph img,.gal .ph video{aspect-ratio:4/3}
+  .gal .ph-v video{aspect-ratio:16/9}
+  .gal-links{position:static;margin-top:2px}
+}
+
+/* ---------- 27. SHOWROOM — FILM STRIPS ---------- */
+.gal-wrap{width:100%;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px)}
+.strip{position:relative;width:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.strip-track{display:flex;align-items:flex-end;width:max-content;
+  animation:stripMove var(--speed,60s) linear infinite;will-change:transform}
+.strip:hover .strip-track,.strip:focus-within .strip-track,.lightbox.open ~ .strip .strip-track{animation-play-state:paused}
+.strip figure{position:relative;flex:0 0 auto;margin:0 clamp(6px,.8vw,12px) 0;
+  width:var(--w,220px);height:clamp(150px,16.5vw,238px);overflow:hidden;cursor:zoom-in;
+  border:1px solid rgba(244,239,228,.22);background:#1b1712;
+  box-shadow:0 24px 44px -30px rgba(0,0,0,.7);
+  transition:transform .65s cubic-bezier(.22,1,.36,1),box-shadow .65s}
+.strip figure img,.strip figure video{height:100%;width:100%;object-fit:cover;display:block;
+  transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.strip figure:hover{transform:translateY(-6px);z-index:3;box-shadow:0 34px 54px -32px rgba(0,0,0,.8)}
+.strip figure:hover img,.strip figure:hover video{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.5em .6em .42em;
+  font-family:var(--latin-ui);font-size:clamp(7.5px,.44vw + .18vh,8.8px);font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(250,244,234,.9);
+  background:linear-gradient(to top,rgba(8,6,4,.7),rgba(8,6,4,0));pointer-events:none}
+.f-sand .strip figure{border-color:rgba(25,24,23,.16);box-shadow:0 24px 40px -32px rgba(25,24,23,.55)}
+@keyframes stripMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(16px,4vw,48px);
+  background:rgba(10,8,6,.94);opacity:0;visibility:hidden;transition:opacity .45s var(--ease-soft),visibility .45s}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-stage{max-width:100%;max-height:100%;display:grid;place-items:center}
+.lb-stage img,.lb-stage video{max-width:min(1200px,88vw);max-height:84vh;width:auto;height:auto;display:block;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9);border:1px solid rgba(244,239,228,.18)}
+.lb-close{position:absolute;top:calc(var(--head)*.5);right:var(--pad);z-index:2;
+  font-family:var(--latin-ui);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F4EFE4}
+@media (max-width:45em){
+  .strip figure{height:clamp(140px,34vw,180px)}
+  .strip-track{animation-duration:calc(var(--speed,60s) * 1.15)}
+}
+.gal-wrap{justify-content:center;gap:clamp(14px,1.8vw,22px)}
+.gal-wrap .gal-links{position:static;left:auto;bottom:auto;padding-left:2px}
+.gal-wrap .strip{margin-inline:calc(clamp(6px,.8vw,12px) * -1)}

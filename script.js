@@ -283,6 +283,30 @@
     });
   }
 
+  /* ---------- 8c. showroom film strips: lightbox ---------- */
+  var lb = doc.getElementById("lightbox");
+  if (lb) {
+    var lbStage = lb.querySelector(".lb-stage");
+    function closeLb() {
+      lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+      lbStage.innerHTML = ""; doc.body.style.overflow = "";
+    }
+    doc.querySelectorAll(".strip figure").forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        var media = fig.querySelector("img, video");
+        if (!media) return;
+        lbStage.innerHTML = "";
+        var clone = media.cloneNode(true);
+        if (clone.tagName === "VIDEO") { clone.muted = true; clone.loop = true; clone.autoplay = true; clone.play(); }
+        lbStage.appendChild(clone);
+        lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+        doc.body.style.overflow = "hidden";
+      });
+    });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) closeLb(); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  }
+
   /* ---------- 9. boot ---------- */
   function boot() {
     measure(); cache();
