@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VLLO"><title>VLLO</title>
+  <defs>
+    <linearGradient id="vlloPink" x1="0.12" y1="0.05" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#FF8064"/>
+      <stop offset="0.45" stop-color="#FC4468"/>
+      <stop offset="1" stop-color="#FB2864"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#vlloPink)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M332 206 L438 277 L332 348 Z" stroke-width="34"/>
+    <circle cx="218" cy="277" r="123" stroke-width="40"/>
+  </g>
+  <circle cx="170" cy="272" r="23" fill="url(#vlloPink)"/>
+</svg>

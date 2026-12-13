@@ -291,7 +291,7 @@
       lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
       lbStage.innerHTML = ""; doc.body.style.overflow = "";
     }
-    doc.querySelectorAll(".strip figure").forEach(function (fig) {
+    doc.querySelectorAll(".strip figure, [data-lb]").forEach(function (fig) {
       fig.addEventListener("click", function () {
         var media = fig.querySelector("img, video");
         if (!media) return;
