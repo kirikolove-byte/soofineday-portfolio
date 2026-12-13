@@ -1108,7 +1108,7 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   letter-spacing:.16em;text-transform:uppercase;color:rgba(250,244,234,.9);
   background:linear-gradient(to top,rgba(8,6,4,.7),rgba(8,6,4,0));pointer-events:none}
 .f-sand .strip figure{border-color:rgba(25,24,23,.16);box-shadow:0 24px 40px -32px rgba(25,24,23,.55)}
-/* strip motion is driven per-frame by script.js (step · hold · step) */
+/* strip motion is driven per-frame by script.js (slow continuous marquee; pauses on hover/focus) */
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(16px,4vw,48px);

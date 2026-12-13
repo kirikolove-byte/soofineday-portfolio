@@ -307,97 +307,72 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
   }
 
-  /* ---------- 8d. showroom film strips: slow step-and-hold drift ---------- */
-  /* Each frame travels to the next card, then rests ~0.65s so it can be read.
-     One transform per strip per frame; positions wrap invisibly by modulo. */
+  /* ---------- 8d. showroom film strips: slow continuous marquee ---------- */
+  /* A constant, unhurried drift (~30px per second) so the strip never looks stalled.
+     It pauses while the pointer or focus rests on the strip — a frame can then be read
+     and clicked — and picks up again the moment the pointer leaves. The markup repeats
+     its cards, so one loop is the distance to the first repeated card. */
   var stripEls = [].slice.call(doc.querySelectorAll(".strip[data-strip]"));
   var stripState = [];
-  var HOLD_MS = 650;
+  var STRIP_SPEED = 30; /* px per second */
 
-  function easeStep(t) {
-    return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function stripLoopWidth(figs, track) {
+    for (var i = 1; i < figs.length; i++) {
+      if (figs[i].getAttribute("aria-hidden") === "true") {
+        var d = figs[i].offsetLeft - figs[0].offsetLeft;
+        if (d > 20) return d;
+      }
+    }
+    var half = track.scrollWidth / 2;
+    return half > 20 ? half : 0;
   }
 
   function measureStrips() {
     stripState.forEach(function (st) {
-      var figs = st.figs, n = st.n;
-      if (!figs.length) return;
-      var base = figs[0].offsetLeft;
-      st.steps = [];
-      for (var i = 0; i < n; i++) {
-        var d = figs[i + 1].offsetLeft - figs[i].offsetLeft;
-        st.steps.push(Math.max(80, d));
-      }
-      st.half = figs[n].offsetLeft - base;
-      if (!st.half || st.half < 10) st.half = st.track.scrollWidth / 2 || 1;
+      st.half = stripLoopWidth(st.figs, st.track);
+      if (!st.half) return;
       st.pos = st.pos % st.half;
-      st.from = st.pos;
-      st.to = st.pos + st.steps[st.index];
-      st.t = 0;
-      st.phase = "hold";
-      st.track.style.transform = "translate3d(" + (-(st.pos % st.half)).toFixed(2) + "px,0,0)";
+      st.track.style.transform = "translate3d(" + (-st.pos).toFixed(2) + "px,0,0)";
     });
   }
 
   if (stripEls.length && !reduce) {
     stripEls.forEach(function (strip) {
       var track = strip.querySelector(".strip-track");
-      if (!track || track.children.length < 4) return;
+      if (!track || track.children.length < 2) return;
       var st = {
         el: strip, track: track,
         figs: [].slice.call(track.children),
-        n: track.children.length / 2,
-        pos: 0, index: 0, t: 0, phase: "hold",
-        from: 0, to: 0, dur: 1500, steps: [], half: 1,
-        paused: false, visible: false, last: 0
+        pos: 0, half: 0, paused: false, visible: true, last: 0
       };
-      st.to = 0;
       stripState.push(st);
 
       strip.addEventListener("pointerenter", function () { st.paused = true; });
-      strip.addEventListener("pointerleave", function () { st.paused = false; });
+      strip.addEventListener("pointerleave", function () { st.paused = false; st.last = 0; });
       strip.addEventListener("focusin", function () { st.paused = true; });
-      strip.addEventListener("focusout", function () { st.paused = false; });
+      strip.addEventListener("focusout", function () { st.paused = false; st.last = 0; });
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { st.visible = en.isIntersecting; });
-        }, { rootMargin: "160px 0px" }).observe(strip);
-      } else {
-        st.visible = true;
+          entries.forEach(function (en) { st.visible = en.isIntersecting; st.last = 0; });
+        }, { rootMargin: "200px 0px" }).observe(strip);
       }
     });
 
     measureStrips();
-    stripState.forEach(function (st) { st.to = st.pos + st.steps[st.index]; });
 
     function tickStrips(now) {
       var lbOpen = lb && lb.classList.contains("open");
       for (var i = 0; i < stripState.length; i++) {
         var st = stripState[i];
-        if (st.paused || !st.visible || lbOpen || doc.hidden) { st.last = now; continue; }
-        var dt = Math.min(80, now - st.last);
+        if (!st.half) continue;
+        if (!st.last) { st.last = now; continue; }
+        var dt = Math.min(64, now - st.last);
         st.last = now;
-        if (st.phase === "move") {
-          st.t += dt;
-          var k = Math.min(1, st.t / st.dur);
-          st.pos = st.from + (st.to - st.from) * easeStep(k);
-          if (k >= 1) {
-            st.pos = st.to;
-            st.index = (st.index + 1) % st.n;
-            st.phase = "hold";
-            st.t = 0;
-            st.from = st.pos;
-            st.to = st.pos + st.steps[st.index];
-            st.dur = Math.max(1400, Math.min(2400, 800 + st.steps[st.index] * 2.6));
-          }
-        } else if (st.t >= HOLD_MS) {
-          st.phase = "move";
-          st.t = 0;
-        } else {
-          st.t += dt;
-        }
-        st.track.style.transform = "translate3d(" + (-(st.pos % st.half)).toFixed(2) + "px,0,0)";
+        if (st.paused || !st.visible || lbOpen || doc.hidden) continue;
+        st.pos += (STRIP_SPEED * dt) / 1000;
+        if (st.pos >= st.half) st.pos -= st.half;
+        st.track.style.transform = "translate3d(" + (-st.pos).toFixed(2) + "px,0,0)";
       }
       requestAnimationFrame(tickStrips);
     }
