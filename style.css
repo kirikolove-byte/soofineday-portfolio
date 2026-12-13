@@ -1101,3 +1101,6 @@ html[data-theme="noir"] .am-glow{opacity:.5}
 .gal-wrap{justify-content:center;gap:clamp(14px,1.8vw,22px)}
 .gal-wrap .gal-links{position:static;left:auto;bottom:auto;padding-left:2px}
 .gal-wrap .strip{margin-inline:calc(clamp(6px,.8vw,12px) * -1)}
+.gal-wrap .strip{margin-inline:0}
+.row-work .strip figure{height:clamp(180px,19vw,272px)}
+@media (max-width:45em){ .row-work .strip figure{height:clamp(150px,38vw,200px)} }
