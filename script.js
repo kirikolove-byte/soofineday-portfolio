@@ -274,8 +274,8 @@
       var r = amStage.getBoundingClientRect();
       var nx = (e.clientX - r.left) / r.width - 0.5;
       var ny = (e.clientY - r.top) / r.height - 0.5;
-      tRX = 10 - ny * 16;
-      tRY = -14 + nx * 20;
+      tRX = 10 - ny * 5;
+      tRY = -14 + nx * 6;
       tiltOn = true; startTilt();
     }, { passive: true });
     amStage.addEventListener("pointerleave", function () {

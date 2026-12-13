@@ -814,7 +814,7 @@ html[data-theme="noir"] .op-note{background:rgba(197,128,84,.07)}
   filter:blur(8px)}
 html[data-theme="noir"] .am-glow{opacity:.5}
 .am-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
-  opacity:.48;animation:amSpin 80s linear infinite;transform-origin:50% 50%}
+  opacity:.34;animation:amSpin 150s linear infinite;transform-origin:50% 50%}
 .am-orbit ellipse{fill:none;stroke:rgba(244,239,228,.22);stroke-width:.26}
 .am-orbit ellipse:nth-child(2){stroke:rgba(244,239,228,.12);stroke-dasharray:.8 1.7}
 .am-cluster{position:absolute;inset:0;transform-style:preserve-3d;
@@ -824,9 +824,9 @@ html[data-theme="noir"] .am-glow{opacity:.5}
 .am-tile{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;
   transform:translate(-50%,-50%) translateZ(calc(var(--z,0px) + var(--press,0px)))
     rotate(var(--r,0deg)) scale(var(--scale,1));
-  transform-style:preserve-3d;transition:transform .45s var(--ease);will-change:transform}
-.am-tile:hover{--press:-15px;--scale:.972}
-.am-tile:active{--press:-23px;--scale:.958}
+  transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.am-tile:hover{--press:-6px;--scale:.99}
+.am-tile:active{--press:-9px;--scale:.985}
 
 .am-face{position:relative;width:100%;aspect-ratio:1;border-radius:27%;overflow:hidden;
   border:1px solid rgba(255,247,235,.34);
@@ -839,7 +839,7 @@ html[data-theme="noir"] .am-glow{opacity:.5}
     inset 0 -16px 22px -12px rgba(0,0,0,.8),
     0 32px 56px -28px rgba(0,0,0,.72),
     0 18px 38px -18px var(--glow,rgba(120,150,255,.5));
-  animation:amFloat var(--dur,9s) ease-in-out var(--del,0s) infinite alternate;
+  animation:amFloat var(--dur,15s) cubic-bezier(.22,1,.36,1) var(--del,0s) infinite alternate;
   will-change:transform;backface-visibility:hidden}
 
 /* glossy top face, inset like a keycap */
@@ -886,30 +886,30 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   color:rgba(255,252,245,.78);line-height:1;white-space:nowrap}
 
 /* tints + underglow */
-.am-cobalt{--g1:rgba(222,234,255,.64);--g2:rgba(152,184,255,.44);--tint:rgba(38,80,200,.88);--g4:rgba(6,10,32,.92);
-  --top1:rgba(255,255,255,.58);--top2:rgba(190,212,255,.30);--tint2:rgba(120,160,255,.30);
-  --glow:rgba(92,130,255,.62);--inner:rgba(150,185,255,.55)}
-.am-cream{--g1:rgba(255,252,244,.80);--g2:rgba(255,246,226,.52);--tint:rgba(242,230,206,.56);--g4:rgba(30,24,16,.56);
-  --top1:rgba(255,255,252,.72);--top2:rgba(255,250,236,.42);--tint2:rgba(255,244,220,.34);
-  --glow:rgba(255,226,180,.62);--inner:rgba(255,209,143,.65)}
-.am-terra{--g1:rgba(255,228,210,.62);--g2:rgba(255,172,134,.44);--tint:rgba(196,84,42,.86);--g4:rgba(38,12,4,.9);
-  --top1:rgba(255,248,240,.52);--top2:rgba(255,200,170,.28);--tint2:rgba(255,170,124,.30);
-  --glow:rgba(255,140,92,.6);--inner:rgba(255,166,104,.6)}
-.am-noir{--g1:rgba(192,206,236,.52);--g2:rgba(112,132,178,.32);--tint:rgba(18,16,14,.94);--g4:rgba(4,4,4,.96);
-  --top1:rgba(232,240,255,.38);--top2:rgba(92,112,152,.22);--tint2:rgba(96,118,170,.22);
-  --glow:rgba(120,140,210,.52);--inner:rgba(132,158,222,.5)}
-.am-glass{--g1:rgba(255,255,252,.88);--g2:rgba(255,252,244,.52);--tint:rgba(255,250,240,.36);--g4:rgba(58,44,30,.44);
-  --top1:rgba(255,255,255,.82);--top2:rgba(255,250,240,.46);--tint2:rgba(255,252,244,.4);
-  --glow:rgba(255,245,225,.58);--inner:rgba(255,224,178,.55)}
+.am-cobalt{--g1:rgba(206,220,246,.50);--g2:rgba(126,155,222,.36);--tint:rgba(30,52,132,.88);--g4:rgba(6,9,26,.94);
+  --top1:rgba(248,251,255,.52);--top2:rgba(176,196,238,.26);--tint2:rgba(108,140,206,.26);
+  --glow:rgba(70,100,190,.34);--inner:rgba(120,150,220,.40)}
+.am-cream{--g1:rgba(250,244,232,.74);--g2:rgba(244,234,216,.46);--tint:rgba(226,214,192,.52);--g4:rgba(34,26,18,.56);
+  --top1:rgba(253,250,244,.70);--top2:rgba(246,238,224,.40);--tint2:rgba(238,228,208,.30);
+  --glow:rgba(230,200,160,.32);--inner:rgba(232,206,170,.42)}
+.am-terra{--g1:rgba(248,228,214,.50);--g2:rgba(216,160,128,.34);--tint:rgba(140,72,44,.86);--g4:rgba(28,12,6,.92);
+  --top1:rgba(252,244,236,.46);--top2:rgba(232,192,168,.24);--tint2:rgba(196,150,120,.24);
+  --glow:rgba(170,110,80,.30);--inner:rgba(210,150,110,.40)}
+.am-noir{--g1:rgba(176,188,214,.42);--g2:rgba(96,112,150,.28);--tint:rgba(16,14,12,.94);--g4:rgba(4,4,4,.96);
+  --top1:rgba(214,224,240,.32);--top2:rgba(84,98,132,.20);--tint2:rgba(84,100,140,.18);
+  --glow:rgba(90,105,160,.30);--inner:rgba(110,130,180,.34)}
+.am-glass{--g1:rgba(252,250,246,.78);--g2:rgba(246,242,234,.44);--tint:rgba(240,236,226,.30);--g4:rgba(52,40,28,.44);
+  --top1:rgba(255,254,251,.78);--top2:rgba(250,246,238,.42);--tint2:rgba(244,238,228,.34);
+  --glow:rgba(230,214,190,.30);--inner:rgba(228,208,178,.36)}
 .am-drift .am-face{animation-name:amDrift}
 
 @keyframes amFloat{
   0%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg)}
-  100%{transform:translate3d(0,-8px,16px) rotateX(7deg) rotateY(-7deg)}
+  100%{transform:translate3d(0,-3px,6px) rotateX(1.6deg) rotateY(-1.6deg)}
 }
 @keyframes amDrift{
   0%{transform:translate3d(0,0,0) rotateZ(0deg)}
-  100%{transform:translate3d(6px,-12px,20px) rotateZ(4.5deg)}
+  100%{transform:translate3d(2px,-4px,7px) rotateZ(1.2deg)}
 }
 @keyframes amSpin{to{transform:rotate(360deg)}}
 
@@ -986,3 +986,29 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   .cv-tile{animation:none}
 }
 .cv-plate{transform:rotate(-3.2deg)}
+
+/* ---------- 25. AWARDS — interlocked structure (ref 1), slow linkage motion ---------- */
+.am-body{position:absolute;inset:0;transform-style:preserve-3d;
+  animation:amBreathe 34s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes amBreathe{
+  0%,100%{transform:rotateX(0deg) rotateY(0deg)}
+  50%{transform:rotateX(1.3deg) rotateY(-1.7deg)}
+}
+.am-wide .am-face{aspect-ratio:var(--ar,1.5)}
+.am-matte{--g1:rgba(196,198,200,.52);--g2:rgba(150,152,156,.34);--tint:rgba(72,74,78,.88);--g4:rgba(18,18,20,.94);
+  --top1:rgba(236,238,240,.42);--top2:rgba(160,164,170,.24);--tint2:rgba(120,124,130,.22);
+  --glow:rgba(150,152,158,.26);--inner:rgba(180,184,190,.32)}
+.am-bronze{--g1:rgba(240,226,208,.50);--g2:rgba(196,150,110,.34);--tint:rgba(104,60,34,.88);--g4:rgba(22,12,6,.92);
+  --top1:rgba(250,242,232,.44);--top2:rgba(200,166,132,.24);--tint2:rgba(170,126,92,.24);
+  --glow:rgba(170,120,80,.28);--inner:rgba(198,150,110,.36)}
+/* every tile drifts on its own slow cycle — a linkage, not a bounce */
+.am-face{animation:amSlide var(--dur,22s) cubic-bezier(.45,0,.55,1) var(--del,0s) infinite alternate}
+@keyframes amSlide{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(var(--dx,2px),var(--dy,-2px),var(--dz,5px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .am-body,.am-face{animation:none}
+}
+.am-caption span{display:block}
+.am-glass{--g1:rgba(252,250,246,.88);--tint:rgba(240,236,226,.44)}
