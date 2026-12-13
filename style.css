@@ -697,6 +697,15 @@ html[data-theme="noir"] .op-note{background:rgba(197,128,84,.07)}
   color:var(--ink-70);word-break:keep-all}
 .op-note p + p{margin-top:.7em}
 
+/* editorial plate */
+.op-fig{margin:clamp(26px,4svh,44px) 0;padding:clamp(10px,1.3vw,16px);border:1px solid var(--line);
+  background:rgba(22,19,15,.018)}
+html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
+.op-fig img{display:block;width:100%;height:auto}
+.op-fig figcaption{display:block;margin-top:.9em;font-family:var(--latin-ui);
+  font-size:clamp(9px,.48vw + .24vh,10px);font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-45)}
+
 /* capability rows */
 .op-caps{list-style:none;margin:clamp(18px,2.8svh,32px) 0 0;padding:0;border-top:1px solid var(--line-strong)}
 .op-cap{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:clamp(8px,1.4vw,20px);
