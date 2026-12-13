@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soofineday — Online Office · Generative AI education, Busan</title>
+<meta name="description" content="Soofineday is a one-desk studio in Busan: generative AI education, brand direction and AI film. Open by appointment.">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* set the theme before paint — no flash */
+  (function(){try{var t=localStorage.getItem('sfd-theme');if(t==='noir'||t==='cream')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true"></div>
+<div class="light-wash" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <nav class="hdr-nav" aria-label="Office directory">
+    <a class="nav-item" href="#desk" data-go="desk">
+      <span class="nav-word">Front desk</span>
+      <span class="nav-cap">02 · About</span>
+    </a>
+    <a class="nav-item" href="#showroom" data-go="showroom">
+      <span class="nav-word">Showroom</span>
+      <span class="nav-cap">03 · Cases</span>
+    </a>
+  </nav>
+  <span class="mark">SOOFINEDAY · ONLINE OFFICE</span>
+  <nav class="hdr-nav right" aria-label="Office directory">
+    <a class="nav-item" href="#archive" data-go="archive">
+      <span class="nav-word">Archive</span>
+      <span class="nav-cap">05 · Record</span>
+    </a>
+    <a class="nav-item" href="#inquiry" data-go="inquiry">
+      <span class="nav-word">Inquiry</span>
+      <span class="nav-cap">06 · Contact</span>
+    </a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<nav class="idx" aria-label="Floors">
+  <a href="#lobby" data-go="lobby" class="on">01<i></i></a>
+  <a href="#desk" data-go="desk">02<i></i></a>
+  <a href="#showroom" data-go="showroom">03<i></i></a>
+  <a href="#studio" data-go="studio">04<i></i></a>
+  <a href="#archive" data-go="archive">05<i></i></a>
+  <a href="#inquiry" data-go="inquiry">06<i></i></a>
+</nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close">Close</button>
+  <a href="#desk" data-go="desk">Front desk <span>02</span></a>
+  <a href="#showroom" data-go="showroom">Showroom <span>03</span></a>
+  <a href="#studio" data-go="studio">Studio <span>04</span></a>
+  <a href="#archive" data-go="archive">Archive <span>05</span></a>
+  <a href="#inquiry" data-go="inquiry">Inquiry <span>06</span></a>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<main id="smooth">
+
+  <!-- 01 LOBBY -->
+  <section class="hero on-light" id="lobby" data-bg="paper" data-fg="light">
+    <div class="hero-grid-lines" aria-hidden="true">
+      <i class="h-top"></i><i class="h-bot"></i><i class="v"></i>
+      <span class="hero-circle"></span>
+    </div>
+
+    <div class="hero-stage">
+      <h1 class="hero-name l" data-split aria-label="Soofine">Soofine</h1>
+      <div class="hero-spine" aria-hidden="true">
+        <span class="sp-line"></span>
+        <span class="sp-cap">Online office · Busan</span>
+        <span class="sp-line"></span>
+      </div>
+      <h1 class="hero-name r" data-split aria-label="day">day</h1>
+    </div>
+
+    <p class="hero-sub rv">
+      <span class="sets">Generative AI education · Brand direction · AI film</span>
+    </p>
+
+    <a class="hero-sticker" href="#showroom" data-go="showroom" aria-label="To the showroom">
+      <span class="ast" aria-hidden="true">✳</span><span>Walk in</span>
+    </a>
+
+    <div class="hero-foot">
+      <div class="hero-meta micro">
+        <span>Busan, KR</span>
+        <span>Since 2022 · Open by appointment</span>
+      </div>
+      <div class="hero-social">
+        <a href="https://www.instagram.com/soofined" target="_blank" rel="noopener" aria-label="Instagram, @soofined">Instagram</a>
+        <a href="mailto:krystalssoo@naver.com" aria-label="Mail, krystalssoo@naver.com">Mail</a>
+      </div>
+      <div class="hero-theme">
+        <button class="theme-btn" data-theme-set="noir" aria-pressed="false">In Noir</button>
+        <span class="micro" style="opacity:.4" aria-hidden="true">/</span>
+        <button class="theme-btn" data-theme-set="cream" aria-pressed="true">In Cream</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 FRONT DESK -->
+  <section class="desk on-light" id="desk" data-bg="paper" data-fg="light">
+    <div class="wrap">
+      <div class="desk-grid">
+        <div class="desk-main">
+          <div class="nameplate rv">
+            <span class="np-name">Krystal · Goo SooJeong</span>
+            <span class="np-role">Founder · Soofineday</span>
+          </div>
+          <div class="sec-label">
+            <span class="micro">02 — Front desk</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <h2>
+            <span class="ln"><span>The tools change monthly.</span></span>
+            <span class="ln ind"><span>The eye is <em>fifteen years</em> in.</span></span>
+          </h2>
+          <p class="desk-p rv">
+            A one-desk studio in Busan — teaching AI, building brands, shooting film.
+            <strong>Thirty percent theory, seventy percent hands</strong> — the hour should leave something in them.
+          </p>
+          <div class="stats">
+            <div class="stat rv"><b>15 yrs</b><span>Design · marketing · teaching</span></div>
+            <div class="stat rv"><b>03</b><span>Film selections · Busan · Yecheon · KOSAC</span></div>
+            <div class="stat rv"><b>04</b><span>Drone pilot licences</span></div>
+          </div>
+        </div>
+        <aside class="desk-plate rv" aria-label="Name card">
+          <div class="dp-head">
+            <span class="micro">Name card</span>
+            <span class="dp-name">Krystal</span>
+            <span class="dp-name it">Goo SooJeong</span>
+          </div>
+          <ul class="dp-list">
+            <li><b>Role</b><span>Founder · Soofineday</span></li>
+            <li><b>Base</b><span>Busan, KR · 35.18°N 129.08°E</span></li>
+            <li><b>Studio</b><span>One desk, est. 2022</span></li>
+            <li><b>Hours</b><span>Mon–Fri, by appointment</span></li>
+          </ul>
+          <span class="dp-foot">Studio, Busan — 2026</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 02b WHAT -->
+  <section class="what on-light" id="what" data-bg="paper2" data-fg="light">
+    <div class="wrap">
+      <div class="what-head">
+        <span class="micro">What · 06</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="what-list">
+        <div class="what-row rv"><span class="w-num">01</span><span class="w-kr">Teaching</span><span class="w-en">generative AI</span><span class="w-note">Universities · institutions · in-house</span></div>
+        <div class="what-row rv"><span class="w-num">02</span><span class="w-kr">Faculty</span><span class="w-en">train the trainer</span><span class="w-note">Teaching the people who teach</span></div>
+        <div class="what-row rv"><span class="w-num">03</span><span class="w-kr">Direction</span><span class="w-en">brand</span><span class="w-note">From the name down to the tone</span></div>
+        <div class="what-row rv"><span class="w-num">04</span><span class="w-kr">Social</span><span class="w-en">systems</span><span class="w-note">The structure that keeps running, not the post</span></div>
+        <div class="what-row rv"><span class="w-num">05</span><span class="w-kr">Film</span><span class="w-en">AI, directed</span><span class="w-note">Concept · direction · edit</span></div>
+        <div class="what-row rv"><span class="w-num">06</span><span class="w-kr">Ops</span><span class="w-en">systems</span><span class="w-note">Timesheets to payroll, in tables</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SHOWROOM -->
+  <section class="showroom" id="showroom" data-bg="paper" data-fg="light">
+    <div class="show-head wrap on-light" data-bg="paper" data-fg="light">
+      <div class="top">
+        <span class="micro">03 — Showroom</span>
+        <span class="micro">05 cases</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <h2><span class="ln"><span>All of it,</span></span><span class="ln"><span><span class="dim">actually</span> made.</span></span></h2>
+    </div>
+
+    <!-- 01 Senior AI Instructor Program -->
+    <article class="field noir on-dark rv" data-bg="noir" data-fg="dark">
+      <div class="field-bg"></div>
+      <span class="field-initial" aria-hidden="true">AI</span>
+      <div class="field-body">
+        <div class="field-idx">
+          <span class="field-num">01</span>
+          <span class="field-tag">Curriculum · Coursebook · 2027.01</span>
+        </div>
+        <h3>Senior<br>AI Instructor<br>Program</h3>
+        <p class="field-desc">Twelve sessions, thirty-six hours, a 47-page coursebook. Four weeks in as a student, out as an instructor.</p>
+        <div class="field-meta">
+          <span class="field-tag">Dongseo University · Lifelong Education · 2027.01.04–29</span>
+          <span class="field-tag">Prompt book · mobile app guide · Notion hub</span>
+        </div>
+      </div>
+      <div class="field-visual">
+        <figure class="plate" style="--rot:-3.2deg" data-parallax data-speed="0.075" data-rot="-3.2">
+          <span class="frame" aria-hidden="true"></span>
+          <img src="assets/poster-senior.jpg" alt="Poster for the Senior AI Instructor Program" width="826" height="1169" loading="lazy">
+        </figure>
+      </div>
+    </article>
+
+    <!-- 02 Dongseo generative AI lecture -->
+    <article class="row-work left-visual f-cognac rv" data-bg="paper" data-fg="light">
+      <div class="row-visual">
+        <span class="bgblock"></span>
+        <span class="ghost" aria-hidden="true">AI</span>
+        <span class="block-cap">Case 02 · Lecture</span>
+        <div class="inner">
+          <figure class="shot" data-parallax data-speed="0.06" data-rot="-2.2">
+            <span class="frame" aria-hidden="true"></span>
+            <img src="assets/dongseo-lecture.jpg" alt="Cover of the Dongseo University generative AI lecture deck" width="1400" height="788" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <div class="row-body">
+        <div class="row-top"><span class="work-num">02</span></div>
+        <h3>Dongseo<br>Generative AI<br>Lecture</h3>
+        <p class="row-caps">Lecture · Instructor · 2026.12</p>
+        <p class="row-desc">Eleven international students, three hours. Turning Korean culture into teaching material, by hand.</p>
+      </div>
+    </article>
+
+    <!-- 03 1963 Samojeong -->
+    <article class="row-work right-visual f-sand rv" data-bg="paper" data-fg="light">
+      <div class="row-body">
+        <div class="row-top"><span class="work-num">03</span></div>
+        <h3>1963<br>Samojeong</h3>
+        <p class="row-caps">Brand · Social · Ops</p>
+        <p class="row-desc">A broth simmering since 1963, given a voice. Timesheets and payroll came along for the ride.</p>
+      </div>
+      <div class="row-visual">
+        <span class="bgblock"></span>
+        <span class="ghost" aria-hidden="true">63</span>
+        <span class="block-cap">Case 03 · Brand</span>
+        <div class="inner">
+          <div class="typeplate" data-parallax data-speed="0.045" data-rot="1.6">
+            <div class="tp-k">sam-o-jeong</div>
+            <ul>
+              <li><b>Brand</b><span>name · voice · menu</span></li>
+              <li><b>Social</b><span>account system</span></li>
+              <li><b>Ops</b><span>timesheets · payroll</span></li>
+              <li><b>Period</b><span>2025.05 – 2026.11</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 LEO Hyrox -->
+    <article class="row-work left-visual f-noir rv" data-bg="paper" data-fg="light">
+      <div class="row-visual">
+        <span class="bgblock"></span>
+        <span class="ghost" aria-hidden="true">HX</span>
+        <span class="block-cap">Case 04 · Marketing</span>
+        <div class="inner">
+          <div class="typeplate" data-parallax data-speed="0.05" data-rot="-1.3">
+            <div class="tp-k">LEO</div>
+            <ul>
+              <li><b>Scope</b><span>brand marketing</span></li>
+              <li><b>Run</b><span>content · operations</span></li>
+              <li><b>Period</b><span>2026.06 – 2026.11</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="row-body">
+        <div class="row-top"><span class="work-num">04</span></div>
+        <h3>LEO<br>Hyrox</h3>
+        <p class="row-caps">Brand marketing · Operations</p>
+        <p class="row-desc">A sport proven by records. That attitude, moved into content and operations.</p>
+      </div>
+    </article>
+
+    <!-- 05 Awards · film -->
+    <article class="field cognac on-dark rv" data-bg="earth" data-fg="dark">
+      <div class="field-bg"></div>
+      <span class="field-initial" aria-hidden="true">III</span>
+      <div class="field-body">
+        <div class="field-idx">
+          <span class="field-num">05</span>
+          <span class="field-tag">Film · Directing · 2022–2024</span>
+        </div>
+        <h3>Called<br>Three<br>Times</h3>
+        <p class="field-desc">Different stages, different juries. The same conclusion — the work was made, not described.</p>
+        <ul class="award-list">
+          <li><span class="aw-year">2022</span><span class="aw-name">Busan, City of Refuge</span><span class="aw-note">Film award</span></li>
+          <li><span class="aw-year">2022</span><span class="aw-name">Yecheon Int'l Smartphone Film Festival</span><span class="aw-note">4th edition · Encouragement Award · <span lang="ko">『별주부들의 특별한 출장』</span></span></li>
+          <li><span class="aw-year">2024</span><span class="aw-name">KOSAC Video Content Challenge</span><span class="aw-note">Finalist · <span lang="ko">『City Beat』</span></span></li>
+        </ul>
+      </div>
+      <div class="field-visual">
+        <figure class="plate" style="--rot:2.4deg" data-parallax data-speed="0.07" data-rot="2.4">
+          <span class="frame" aria-hidden="true"></span>
+          <img src="assets/award-yecheon.jpg" alt="Yecheon International Smartphone Film Festival certificate, 2022" width="636" height="900" loading="lazy">
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- 04 STUDIO -->
+  <section class="studio on-dark rv" id="studio" data-bg="noir" data-fg="dark">
+    <div class="field-bg"></div>
+    <div class="wrap studio-inner">
+      <div class="studio-top">
+        <div>
+          <span class="micro">04 — Studio</span>
+          <h2><span class="ln"><span>Even teaching</span></span><span class="ln"><span>has a running order.</span></span></h2>
+        </div>
+        <p class="studio-quote">When the explanation runs long, the hands fall behind. Three hours, split 20–10–60–15–15. Practice takes sixty.</p>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <div style="flex:20">20</div>
+        <div style="flex:10">10</div>
+        <div class="b60" style="flex:60">60</div>
+        <div style="flex:15">15</div>
+        <div style="flex:15">15</div>
+      </div>
+      <div class="steps">
+        <div class="step rv"><span class="k">01</span><h4>Understand</h4><p>Why it is used, first. The tool's name comes later.</p></div>
+        <div class="step rv"><span class="k">02</span><h4>Demonstrate</h4><p>Show it once and move on. Twice is a bore.</p></div>
+        <div class="step rv"><span class="k">03</span><h4>Practice</h4><p>The point of the class. Hands remember.</p></div>
+        <div class="step rv"><span class="k">04</span><h4>Review &amp; pack</h4><p>Fix it, bundle it, carry it out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ARCHIVE -->
+  <section class="archive on-light" id="archive" data-bg="paper" data-fg="light">
+    <div class="wrap">
+      <div class="arch-head">
+        <div>
+          <span class="micro">05 — Archive</span>
+          <h2><span class="ln"><span>Timeline.</span></span></h2>
+        </div>
+        <span class="micro">2022 — 2027</span>
+      </div>
+      <div class="tl">
+        <div class="tl-row rv"><span class="tl-year">2022</span><span class="tl-what">Soofineday founded</span><span class="tl-note">Business registration · Busan</span></div>
+        <div class="tl-row rv"><span class="tl-year">2022</span><span class="tl-what">Busan, City of Refuge</span><span class="tl-note">Film award</span></div>
+        <div class="tl-row rv"><span class="tl-year">2022</span><span class="tl-what">Yecheon Int'l Smartphone Film Festival</span><span class="tl-note">4th edition · Encouragement Award · 『별주부들의 특별한 출장』</span></div>
+        <div class="tl-row rv"><span class="tl-year">2024</span><span class="tl-what">KOSAC Video Content Challenge</span><span class="tl-note">Finalist · 『City Beat』</span></div>
+        <div class="tl-row rv"><span class="tl-year">2025</span><span class="tl-what">1963 Samojeong, Director</span><span class="tl-note">Brand · social · ops</span></div>
+        <div class="tl-row rv"><span class="tl-year">2026.02</span><span class="tl-what">Dongseo University, B.A.</span><span class="tl-note">Practical content creation · film</span></div>
+        <div class="tl-row rv"><span class="tl-year">2026.06</span><span class="tl-what">LEO Hyrox</span><span class="tl-note">Brand marketing · operations</span></div>
+        <div class="tl-row rv"><span class="tl-year">2026.12</span><span class="tl-what">Dongseo generative AI lecture</span><span class="tl-note">Millennium Hall 605 · 3 hours · 11 students</span></div>
+        <div class="tl-row rv"><span class="tl-year">2027.01</span><span class="tl-what">Senior AI Instructor Program</span><span class="tl-note">12 sessions · 36 hours · 47 pages</span></div>
+        <div class="tl-row future rv"><span class="tl-year">2027.03</span><span class="tl-what">Dongseo Graduate School</span><span class="tl-note">Cultural content planning · marketing</span></div>
+      </div>
+
+      <div class="arch-cols">
+        <div class="arch-col rv">
+          <h3>Lectures</h3>
+          <ul>
+            <li><b>2027.01</b><span>Senior AI Instructor Program · 12 sessions, 36 hours</span></li>
+            <li><b>2026.12</b><span>Dongseo generative AI lecture · 3 hours, 11 students</span></li>
+            <li><b>2026.12</b><span>AI at work · seminar deck, 3 tracks, 14 pages</span></li>
+            <li><b>2023.07</b><span>Korea Maritime &amp; Ocean University, graduate school</span></li>
+            <li><b>2019–22</b><span>7AM Academy, head of programme</span></li>
+          </ul>
+        </div>
+        <div class="arch-col rv">
+          <h3>Credentials &amp; tools</h3>
+          <ul>
+            <li><b>Drone</b><span>Four pilot licences</span></li>
+            <li><b>AI</b><span>Claude · Gemini · Kling · Seedance</span></li>
+            <li><b>Edit</b><span>DaVinci Resolve · CapCut · VLLO</span></li>
+            <li><b>Design</b><span>Photoshop · Illustrator · Canva</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 INQUIRY -->
+  <section class="inquiry on-dark rv" id="inquiry" data-bg="cognac" data-fg="dark">
+    <div class="field-bg"></div>
+    <div class="wrap inquiry-inner">
+      <span class="micro">06 — Inquiry</span>
+      <h2>
+        <span class="ln"><span>Bring one question.</span></span>
+        <span class="ln"><span>The answer gets</span></span>
+        <span class="ln"><span><span class="cut">made</span> <span class="it">here.</span></span></span>
+      </h2>
+      <div class="sign-row">
+        <span class="stamp rv" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false">
+            <defs>
+              <path id="stamp-ring" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"></path>
+            </defs>
+            <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.55"></circle>
+            <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.35"></circle>
+            <text class="stamp-ring-text" fill="currentColor">
+              <textPath href="#stamp-ring" startOffset="0" textLength="224" lengthAdjust="spacing">SOOFINEDAY · BUSAN · KOREA ·</textPath>
+            </text>
+            <text class="stamp-mark" x="50" y="52" text-anchor="middle" dominant-baseline="middle">✳</text>
+          </svg>
+        </span>
+        <a class="inquiry-mail" href="mailto:krystalssoo@naver.com">krystalssoo@naver.com <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="inq-foot">
+        <span class="micro">© 2026 SOOFINEDAY · BUSAN · KST</span>
+        <div class="inq-social">
+          <a href="https://www.instagram.com/soofined" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:krystalssoo@naver.com">Mail</a>
+        </div>
+        <span class="micro">Portfolio v2.1 · EN</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
