@@ -417,7 +417,7 @@
   /* ---------- 8e. showroom inline videos: play as they come into view ---------- */
   /* Chrome defers muted autoplay for media that has never been on screen, so nudge
      each inline video when it approaches the viewport (Case 01 reels, LEO loop). */
-  var inlineVideos = [].slice.call(doc.querySelectorAll(".c01-reels video, .strip video"));
+  var inlineVideos = [].slice.call(doc.querySelectorAll(".c01-reels video, .c02-film video, .strip video"));
   function playInline(v) {
     if (!v || !v.paused) return;
     var pr = v.play();
