@@ -948,3 +948,41 @@ html[data-theme="noir"] .am-glow{opacity:.5}
 /* Management row needs a slightly smaller display size than the short labels */
 .what-row .w-kr.long{font-size:clamp(18px,2.05vw,31px);letter-spacing:-.03em}
 @media (max-width:45em){ .what-row .w-kr.long{font-size:clamp(18px,5.4vw,24px)} }
+
+/* ---------- 24. SHOWROOM 01 — CURRICULUM MODULE TILES ---------- */
+.cv-visual{overflow:hidden}
+.cv-stage{position:relative;width:min(100%,520px);display:flex;align-items:center;justify-content:center;
+  perspective:900px;transform-style:preserve-3d}
+.cv-plate{position:relative;z-index:2}
+.cv-tiles{position:absolute;inset:-6% -4%;z-index:3;pointer-events:none;transform-style:preserve-3d}
+.cv-tile{position:absolute;display:flex;flex-direction:column;gap:.18em;padding:.62em .8em;border-radius:16px;
+  color:#F4EFE4;white-space:nowrap;
+  background:linear-gradient(150deg,rgba(255,247,232,.30) 0%,rgba(244,239,228,.10) 38%,rgba(16,12,9,.62) 100%);
+  border:1px solid rgba(244,239,228,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -12px 18px -12px rgba(0,0,0,.7),
+    0 20px 36px -20px rgba(0,0,0,.65);
+  animation:cvFloat var(--dur,9s) ease-in-out var(--del,0s) infinite alternate;will-change:transform}
+.cv-tile b{font-family:var(--latin);font-style:italic;font-weight:400;line-height:1;
+  font-size:clamp(13px,1.15vw,18px);color:rgba(255,250,240,.9)}
+.cv-tile i{font-family:var(--ko);font-style:normal;font-size:clamp(8.5px,.56vw + .2vh,10.5px);
+  letter-spacing:-.01em;color:rgba(255,250,240,.74);line-height:1.3}
+.cv-t1{left:0;top:4%;--r:-6deg;--dur:9.4s;--del:-1.2s;transform:rotate(var(--r))}
+.cv-t2{right:0;top:16%;--r:5deg;--dur:10.6s;--del:-3.1s;transform:rotate(var(--r))}
+.cv-t3{left:-2%;bottom:14%;--r:4deg;--dur:11.2s;--del:-.7s;transform:rotate(var(--r))}
+.cv-t4{right:-2%;bottom:4%;--r:-5deg;--dur:10s;--del:-2.4s;transform:rotate(var(--r))}
+@keyframes cvFloat{
+  0%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}
+  100%{transform:translate3d(0,-10px,22px) rotate(calc(var(--r,0deg) + 3deg))}
+}
+@media (max-width:45em){
+  .cv-stage{width:100%}
+  .cv-tile{padding:.45em .6em;border-radius:13px}
+  .cv-t1{top:0;left:-1%}
+  .cv-t2{top:26%;right:-1%}
+  .cv-t3{bottom:26%;left:-1%}
+  .cv-t4{bottom:2%;right:-1%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cv-tile{animation:none}
+}
+.cv-plate{transform:rotate(-3.2deg)}
