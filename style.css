@@ -984,6 +984,34 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   .c01-reels video{transition:none}
 }
 
+/* ---------- 24b. SHOWROOM 02 — 16:9 MIX FILM · COVER · TOOLS (straight stack) ---------- */
+.c02-visual{overflow:hidden}
+.c02-stack{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+  gap:clamp(10px,1.6svh,15px);width:100%;max-width:clamp(280px,34vw,560px);margin:0 auto}
+.c02-media{position:relative;margin:0;cursor:zoom-in;background:rgba(244,239,228,.05)}
+.c02-media::after{content:"";position:absolute;inset:0;border:1px solid rgba(244,239,228,.30);
+  pointer-events:none;transition:border-color .4s var(--ease-soft)}
+.c02-media:hover::after,.c02-media:focus-within::after{border-color:rgba(244,239,228,.62)}
+.c02-media img,.c02-media video{display:block;width:100%;height:auto}
+.c02-film{width:100%}
+.c02-film video{aspect-ratio:16/9;object-fit:cover}
+.c02-slide{width:54%}
+.c02-tools{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,1.1vw,17px);
+  width:100%;margin:clamp(1px,.5svh,5px) 0 0;padding:clamp(10px,1.6svh,15px) 0 0;list-style:none;
+  border-top:1px solid rgba(244,239,228,.20)}
+.c02-tools li{display:flex;align-items:center;gap:.5em;white-space:nowrap;
+  font-family:var(--latin);font-size:clamp(9px,.58vw + .18vh,10.5px);font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:rgba(244,239,228,.72)}
+@media (max-width:45em){
+  .c02-stack{max-width:100%}
+  .c02-visual{padding-bottom:clamp(46px,7svh,64px)}
+  .c02-slide{width:68%}
+  .c02-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start}
+  .c02-tools li{flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;
+    font-size:8.5px;letter-spacing:.06em}
+  .c02-tools .c01-chip{width:24px}
+}
+
 /* ---------- 25. AWARDS — interlocked structure (ref 1), slow linkage motion ---------- */
 .am-body{position:absolute;inset:0;transform-style:preserve-3d;
   animation:amBreathe 34s cubic-bezier(.45,0,.55,1) infinite}
