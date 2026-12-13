@@ -414,6 +414,25 @@
     stripEls.forEach(function (el) { el.classList.add("is-static"); });
   }
 
+  /* ---------- 8e. showroom inline videos: play as they come into view ---------- */
+  /* Chrome defers muted autoplay for media that has never been on screen, so nudge
+     each inline video when it approaches the viewport (Case 01 reels, LEO loop). */
+  var inlineVideos = [].slice.call(doc.querySelectorAll(".c01-reels video, .strip video"));
+  function playInline(v) {
+    if (!v || !v.paused) return;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  if (inlineVideos.length) {
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) playInline(en.target); });
+      }, { rootMargin: "260px 0px" });
+      inlineVideos.forEach(function (v) { vio.observe(v); });
+    }
+    window.addEventListener("load", function () { inlineVideos.forEach(playInline); });
+  }
+
   /* ---------- 9. boot ---------- */
   function boot() {
     measure(); cache();
