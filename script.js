@@ -257,32 +257,6 @@
   if (mClose) mClose.addEventListener("click", closeMenu);
   doc.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-  /* ---------- 8b. awards keycap cluster: pointer tilt ---------- */
-  var amStage = doc.querySelector(".am-stage");
-  var amCluster = doc.querySelector(".am-cluster");
-  if (amStage && amCluster && !coarse && !reduce) {
-    var tRX = 10, tRY = -14, cRX = 10, cRY = -14, tiltOn = false, tiltId = 0;
-    function tiltFrame() {
-      cRX += (tRX - cRX) * 0.09;
-      cRY += (tRY - cRY) * 0.09;
-      amCluster.style.transform = "rotateX(" + cRX.toFixed(2) + "deg) rotateY(" + cRY.toFixed(2) + "deg)";
-      if (Math.abs(tRX - cRX) > 0.06 || Math.abs(tRY - cRY) > 0.06 || tiltOn) tiltId = requestAnimationFrame(tiltFrame);
-      else { tiltId = 0; amCluster.style.transform = ""; }
-    }
-    function startTilt() { if (!tiltId) tiltId = requestAnimationFrame(tiltFrame); }
-    amStage.addEventListener("pointermove", function (e) {
-      var r = amStage.getBoundingClientRect();
-      var nx = (e.clientX - r.left) / r.width - 0.5;
-      var ny = (e.clientY - r.top) / r.height - 0.5;
-      tRX = 10 - ny * 5;
-      tRY = -14 + nx * 6;
-      tiltOn = true; startTilt();
-    }, { passive: true });
-    amStage.addEventListener("pointerleave", function () {
-      tRX = 10; tRY = -14; tiltOn = false; startTilt();
-    });
-  }
-
   /* ---------- 8c. showroom film strips: lightbox ---------- */
   var lb = doc.getElementById("lightbox");
   if (lb) {
