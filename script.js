@@ -260,6 +260,10 @@
   /* ---------- 9. boot ---------- */
   function boot() {
     measure(); cache();
+    /* reflect the restored theme in the toggle's pressed state */
+    themeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === root.getAttribute("data-theme")));
+    });
     cur = window.scrollY || 0;
     if (smooth) wrapper.style.transform = "translate3d(0," + (-cur).toFixed(2) + "px,0)";
     paintProgress(); paintIndex(); paintColor(); request();
