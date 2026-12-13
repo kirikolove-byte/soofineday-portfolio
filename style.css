@@ -35,7 +35,13 @@
 
   --serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
   --latin:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Plus Jakarta Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  /* Korean-first UI stack: Pretendard everywhere a Hangul syllable can appear */
+  --ko:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  /* Latin micro type keeps its Jakarta voice */
+  --latin-ui:"Plus Jakarta Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --sans:var(--ko);
+  --font-sans:var(--ko);
+  --font-ko:var(--ko);
 
   --ease:cubic-bezier(.2,.7,0,1);
   --ease-soft:cubic-bezier(.4,0,.2,1);
@@ -72,7 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .it{font-family:var(--latin);font-style:italic;font-weight:400;letter-spacing:-.005em}
 .micro{
-  font-family:var(--sans);font-size:var(--micro);font-weight:600;
+  font-family:var(--latin-ui);font-size:var(--micro);font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;line-height:1.3;color:var(--ink-45);
 }
 .rule{height:1px;background:var(--line);border:0;margin:0;flex:1}
@@ -488,4 +494,113 @@ article.field,article.row-work{background:var(--paper)}
 /* figures: lining numerals where a number must read as a number */
 .stat b,.tl-year,.bar div,.step .k,.field-num,.work-num{font-variant-numeric:lining-nums}
 /* Korean work titles inside English copy */
-[lang="ko"]{font-family:var(--sans);font-style:normal;letter-spacing:0;font-size:.94em;word-break:keep-all}
+span[lang="ko"],em[lang="ko"]{font-family:var(--ko);font-style:normal;letter-spacing:0;font-size:.94em;word-break:keep-all}
+
+/* ---------- 17. KOREAN DETAIL PASS — PRETENDARD ---------- */
+/* English display type stays Cormorant / Jakarta. Every Korean detail line
+   drops to Pretendard, keeps words whole (keep-all) and opens the leading,
+   so it stays sharp on iPhone, Android, Windows and Mac. */
+.desk-p, .stat span, .np-role, .dp-list li span, .dp-foot,
+.w-note, .field-desc, .field-tag, .row-caps, .row-desc, .typeplate li span,
+.award-list .aw-name, .award-list .aw-note, .studio-quote, .step h4, .step p,
+.tl-what, .tl-note, .arch-col h3, .arch-col li span, .inq-note,
+.hero-sub .sets, .hero-meta span, .sp-cap, .nav-cap, .burger{
+  font-family:var(--ko);
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  text-transform:none;
+  font-style:normal;
+}
+.hero-sub .sets{font-weight:600;font-size:clamp(15px,1.1vw + .34vh,20px);letter-spacing:-.004em;line-height:1.7;color:var(--ink-70)}
+.hero-meta span{font-size:clamp(10.5px,.55vw + .34vh,12px);letter-spacing:.04em;line-height:1.55;font-weight:600}
+.nav-cap{font-size:clamp(9.5px,.46vw + .28vh,11px);letter-spacing:.06em;font-weight:600}
+.burger{font-size:11px;letter-spacing:.06em}
+.sp-cap{letter-spacing:.14em;font-size:clamp(9px,.5vw + .24vh,10.5px)}
+.np-role{font-size:clamp(10.5px,.55vw + .3vh,12px);letter-spacing:.05em;line-height:1.4}
+.dp-foot{font-size:clamp(10px,.5vw + .28vh,11.5px);letter-spacing:.04em;line-height:1.5}
+.dp-list li span{font-size:clamp(11.5px,.6vw + .34vh,13px);letter-spacing:0;line-height:1.55}
+.stat span{font-size:clamp(11.5px,.62vw + .34vh,13px);letter-spacing:.02em;font-weight:600;line-height:1.55;color:var(--ink-70)}
+.desk-p{font-size:var(--lead);line-height:1.88;letter-spacing:-.003em;text-wrap:pretty}
+.w-note{font-size:clamp(11.5px,.62vw + .34vh,13px);letter-spacing:.01em;font-weight:500;line-height:1.6;color:var(--ink-70);text-align:right}
+.field-desc{line-height:1.82;letter-spacing:-.003em;max-width:31ch;text-wrap:pretty}
+.field-meta{gap:.5em;max-width:37ch}
+.field-tag{font-size:clamp(11px,.6vw + .34vh,12.5px);letter-spacing:.01em;font-weight:600;line-height:1.6;color:rgba(244,239,228,.8)}
+.row-caps{font-size:clamp(11.5px,.62vw + .34vh,13px);letter-spacing:.04em;font-weight:600;line-height:1.6;color:var(--ink-70)}
+.row-desc{line-height:1.88;letter-spacing:-.003em;max-width:34ch;text-wrap:pretty}
+.typeplate li span{font-size:clamp(11.5px,.62vw + .34vh,13px);letter-spacing:.01em;line-height:1.55}
+.studio-quote{line-height:1.88;letter-spacing:-.003em;color:rgba(244,239,228,.8)}
+.step h4{font-size:clamp(15px,1.35vw,21px);font-weight:700;letter-spacing:-.012em;line-height:1.45}
+.step p{font-size:clamp(12px,.62vw + .34vh,13.5px);line-height:1.72;color:rgba(244,239,228,.74)}
+.tl-what{font-size:clamp(15px,1.45vw,22px);font-weight:700;letter-spacing:-.014em;line-height:1.45}
+.tl-note{font-size:clamp(12px,.62vw + .34vh,13.5px);letter-spacing:0;line-height:1.68;color:var(--ink-70)}
+.arch-col h3{font-size:clamp(13px,.85vw,15px);font-weight:700;letter-spacing:.02em;margin:0 0 .7em;line-height:1.4}
+.arch-col li span{font-size:clamp(11.5px,.6vw + .34vh,13px);line-height:1.62}
+.award-list{max-width:44ch}
+.award-list .aw-name{font-weight:700;font-size:clamp(14.5px,.95vw + .3vh,18px);line-height:1.45;letter-spacing:-.012em;color:#F4EFE4}
+.award-list .aw-note{font-size:clamp(11.5px,.6vw + .34vh,13px);line-height:1.68;color:rgba(244,239,228,.78)}
+.inq-note{margin:clamp(16px,2.4svh,26px) 0 0;max-width:46ch;font-size:var(--lead);line-height:1.85;letter-spacing:-.003em;color:rgba(244,239,228,.8);text-wrap:pretty}
+@media (max-width:45em){
+  .w-note{text-align:left}
+  .field-desc,.row-desc,.desk-p,.studio-quote,.inq-note{line-height:1.85}
+}
+
+/* ---------- 18. AWARDS (consolidated) ---------- */
+.awards .field-body{max-width:none}
+.awards .award-list{margin-top:clamp(18px,3svh,32px)}
+
+/* ---------- 19. HISTORY PAGE ---------- */
+.hist-hero{padding:calc(var(--head) + clamp(44px,9svh,110px)) 0 clamp(30px,5svh,60px)}
+.hist-title{
+  font-family:var(--latin);font-weight:300;
+  font-size:clamp(56px,min(16vw,19svh),210px);line-height:.82;letter-spacing:-.045em;
+  margin:.12em 0 0;
+}
+.hist-lead{
+  margin:clamp(18px,3svh,34px) 0 0;max-width:46ch;
+  font-family:var(--ko);font-size:var(--lead);line-height:1.88;letter-spacing:-.003em;
+  color:var(--ink-70);word-break:keep-all;text-wrap:pretty;
+}
+.hist-jump{display:flex;flex-wrap:wrap;gap:clamp(8px,1.2vw,18px);margin-top:clamp(20px,3.4svh,34px);
+  padding-top:clamp(12px,2svh,18px);border-top:1px solid var(--line)}
+.hist-jump a{font-family:var(--latin);font-size:clamp(12px,.85vw + .2vh,15px);font-weight:500;
+  letter-spacing:0;color:var(--ink-45);font-variant-numeric:lining-nums;transition:color .3s}
+.hist-jump a:hover{color:var(--accent)}
+.hist-body{padding:0 0 clamp(60px,10svh,120px)}
+.hy{display:grid;grid-template-columns:clamp(76px,8.4vw,150px) minmax(0,1fr);
+  gap:clamp(12px,3vw,56px);padding:clamp(24px,3.6svh,44px) 0;border-top:1px solid var(--line-strong)}
+.hy:first-child{border-top-color:var(--ink)}
+.hy-year{font-family:var(--latin);font-weight:400;font-size:clamp(28px,3.2vw,52px);line-height:1;
+  letter-spacing:-.03em;font-variant-numeric:lining-nums;position:sticky;top:calc(var(--head) + 8px);align-self:start}
+.hy-rows{display:block}
+.hx{display:grid;grid-template-columns:4.6em minmax(0,1fr) 6.4em;gap:clamp(8px,1.6vw,22px);
+  align-items:baseline;padding:clamp(10px,1.5svh,15px) 0;border-bottom:1px solid var(--line)}
+.hx:last-child{border-bottom:0;padding-bottom:0}
+.hx-tag{font-family:var(--ko);font-size:clamp(10.5px,.55vw + .32vh,12px);font-weight:700;
+  letter-spacing:.04em;color:var(--accent);white-space:nowrap;line-height:1.6}
+.hx-main h3{margin:0;font-family:var(--ko);font-weight:700;letter-spacing:-.012em;
+  font-size:clamp(14.5px,.9vw + .42vh,18px);line-height:1.5;word-break:keep-all}
+.hx-main p{margin:.3em 0 0;font-family:var(--ko);font-size:clamp(12px,.7vw + .32vh,14px);
+  line-height:1.72;color:var(--ink-70);word-break:keep-all;max-width:56ch;text-wrap:pretty}
+.hx-when{font-family:var(--latin);font-size:clamp(11px,.62vw + .28vh,13px);letter-spacing:.02em;
+  color:var(--ink-45);text-align:right;font-variant-numeric:lining-nums;white-space:nowrap}
+.hist-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  gap:1.2em;padding-top:clamp(18px,3svh,28px);border-top:1px solid var(--line-strong)}
+.hist-foot a{font-family:var(--ko);font-size:clamp(12px,.7vw + .3vh,14px);font-weight:600;color:var(--ink-70)}
+.hist-foot a:hover{color:var(--accent)}
+@media (max-width:45em){
+  .hy{grid-template-columns:1fr;gap:.5em;padding:clamp(20px,3.2svh,30px) 0}
+  .hy-year{position:static;font-size:clamp(26px,9vw,40px)}
+  .hx{grid-template-columns:3.9em minmax(0,1fr);row-gap:.2em}
+  .hx-when{grid-column:2;text-align:left}
+}
+
+/* ---------- 20. SMALL LINKS / NOTES ---------- */
+.arch-more{margin:clamp(28px,5svh,52px) 0 0}
+.arch-more a{font-family:var(--ko);font-size:clamp(13px,.8vw + .3vh,15px);font-weight:600;
+  letter-spacing:.01em;color:var(--accent);display:inline-flex;align-items:center;gap:.5em}
+.arch-more a span{display:inline-block;transition:transform .45s var(--ease)}
+.arch-more a:hover span{transform:translateX(5px)}
+.hy-year.rng{font-size:clamp(19px,2vw,32px);letter-spacing:-.01em}
+.hist-note{margin:clamp(10px,2svh,18px) 0 0;font-family:var(--ko);
+  font-size:clamp(10.5px,.6vw + .28vh,12px);letter-spacing:.01em;line-height:1.6;
+  color:var(--ink-45);word-break:keep-all}
