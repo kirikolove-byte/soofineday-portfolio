@@ -611,9 +611,9 @@ span[lang="ko"],em[lang="ko"]{font-family:var(--ko);font-style:normal;letter-spa
   padding-bottom:clamp(10px,1.8svh,16px);border-bottom:1px solid var(--line-strong)}
 .op-mast .micro{flex:0 0 auto}
 .op-title{font-family:var(--latin);font-weight:300;font-size:clamp(52px,min(15vw,18svh),196px);
-  line-height:.9;letter-spacing:-.045em;margin:clamp(12px,2.2svh,24px) 0 0}
+  line-height:.92;letter-spacing:-.045em;margin:clamp(12px,2.2svh,24px) 0 0}
 .op-deck{font-family:var(--latin);font-style:italic;font-weight:400;
-  font-size:clamp(15px,1.3vw + .2vh,22px);color:var(--ink-70);margin:1.15em 0 0;letter-spacing:.005em}
+  font-size:clamp(15px,1.3vw + .2vh,22px);color:var(--ink-70);margin:2.05em 0 0;letter-spacing:.005em}
 .op-lead-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
   gap:clamp(20px,3.4vw,64px);align-items:end;margin-top:clamp(20px,3.4svh,38px)}
 .op-headline{margin:0;font-family:var(--ko);font-weight:700;letter-spacing:-.025em;
