@@ -985,7 +985,6 @@ html[data-theme="noir"] .am-glow{opacity:.5}
 @media (prefers-reduced-motion:reduce){
   .cv-tile{animation:none}
 }
-.cv-plate{transform:rotate(-3.2deg)}
 
 /* ---------- 25. AWARDS — interlocked structure (ref 1), slow linkage motion ---------- */
 .am-body{position:absolute;inset:0;transform-style:preserve-3d;
@@ -1067,8 +1066,8 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
           mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
 .strip-track{display:flex;align-items:flex-end;width:max-content;
-  animation:stripMove var(--speed,60s) linear infinite;will-change:transform}
-.strip:hover .strip-track,.strip:focus-within .strip-track,.lightbox.open ~ .strip .strip-track{animation-play-state:paused}
+  transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+.strip.is-static .strip-track{transform:none!important}
 .strip figure{position:relative;flex:0 0 auto;margin:0 clamp(6px,.8vw,12px) 0;
   width:var(--w,220px);height:clamp(150px,16.5vw,238px);overflow:hidden;cursor:zoom-in;
   border:1px solid rgba(244,239,228,.22);background:#1b1712;
@@ -1083,7 +1082,7 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   letter-spacing:.16em;text-transform:uppercase;color:rgba(250,244,234,.9);
   background:linear-gradient(to top,rgba(8,6,4,.7),rgba(8,6,4,0));pointer-events:none}
 .f-sand .strip figure{border-color:rgba(25,24,23,.16);box-shadow:0 24px 40px -32px rgba(25,24,23,.55)}
-@keyframes stripMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* strip motion is driven per-frame by script.js (step · hold · step) */
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(16px,4vw,48px);
@@ -1096,7 +1095,6 @@ html[data-theme="noir"] .am-glow{opacity:.5}
   font-family:var(--latin-ui);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F4EFE4}
 @media (max-width:45em){
   .strip figure{height:clamp(140px,34vw,180px)}
-  .strip-track{animation-duration:calc(var(--speed,60s) * 1.15)}
 }
 .gal-wrap{justify-content:center;gap:clamp(14px,1.8vw,22px)}
 .gal-wrap .gal-links{position:static;left:auto;bottom:auto;padding-left:2px}

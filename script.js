@@ -307,6 +307,113 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
   }
 
+  /* ---------- 8d. showroom film strips: slow step-and-hold drift ---------- */
+  /* Each frame travels to the next card, then rests ~0.65s so it can be read.
+     One transform per strip per frame; positions wrap invisibly by modulo. */
+  var stripEls = [].slice.call(doc.querySelectorAll(".strip[data-strip]"));
+  var stripState = [];
+  var HOLD_MS = 650;
+
+  function easeStep(t) {
+    return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function measureStrips() {
+    stripState.forEach(function (st) {
+      var figs = st.figs, n = st.n;
+      if (!figs.length) return;
+      var base = figs[0].offsetLeft;
+      st.steps = [];
+      for (var i = 0; i < n; i++) {
+        var d = figs[i + 1].offsetLeft - figs[i].offsetLeft;
+        st.steps.push(Math.max(80, d));
+      }
+      st.half = figs[n].offsetLeft - base;
+      if (!st.half || st.half < 10) st.half = st.track.scrollWidth / 2 || 1;
+      st.pos = st.pos % st.half;
+      st.from = st.pos;
+      st.to = st.pos + st.steps[st.index];
+      st.t = 0;
+      st.phase = "hold";
+      st.track.style.transform = "translate3d(" + (-(st.pos % st.half)).toFixed(2) + "px,0,0)";
+    });
+  }
+
+  if (stripEls.length && !reduce) {
+    stripEls.forEach(function (strip) {
+      var track = strip.querySelector(".strip-track");
+      if (!track || track.children.length < 4) return;
+      var st = {
+        el: strip, track: track,
+        figs: [].slice.call(track.children),
+        n: track.children.length / 2,
+        pos: 0, index: 0, t: 0, phase: "hold",
+        from: 0, to: 0, dur: 1500, steps: [], half: 1,
+        paused: false, visible: false, last: 0
+      };
+      st.to = 0;
+      stripState.push(st);
+
+      strip.addEventListener("pointerenter", function () { st.paused = true; });
+      strip.addEventListener("pointerleave", function () { st.paused = false; });
+      strip.addEventListener("focusin", function () { st.paused = true; });
+      strip.addEventListener("focusout", function () { st.paused = false; });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { st.visible = en.isIntersecting; });
+        }, { rootMargin: "160px 0px" }).observe(strip);
+      } else {
+        st.visible = true;
+      }
+    });
+
+    measureStrips();
+    stripState.forEach(function (st) { st.to = st.pos + st.steps[st.index]; });
+
+    function tickStrips(now) {
+      var lbOpen = lb && lb.classList.contains("open");
+      for (var i = 0; i < stripState.length; i++) {
+        var st = stripState[i];
+        if (st.paused || !st.visible || lbOpen || doc.hidden) { st.last = now; continue; }
+        var dt = Math.min(80, now - st.last);
+        st.last = now;
+        if (st.phase === "move") {
+          st.t += dt;
+          var k = Math.min(1, st.t / st.dur);
+          st.pos = st.from + (st.to - st.from) * easeStep(k);
+          if (k >= 1) {
+            st.pos = st.to;
+            st.index = (st.index + 1) % st.n;
+            st.phase = "hold";
+            st.t = 0;
+            st.from = st.pos;
+            st.to = st.pos + st.steps[st.index];
+            st.dur = Math.max(1400, Math.min(2400, 800 + st.steps[st.index] * 2.6));
+          }
+        } else if (st.t >= HOLD_MS) {
+          st.phase = "move";
+          st.t = 0;
+        } else {
+          st.t += dt;
+        }
+        st.track.style.transform = "translate3d(" + (-(st.pos % st.half)).toFixed(2) + "px,0,0)";
+      }
+      requestAnimationFrame(tickStrips);
+    }
+    requestAnimationFrame(tickStrips);
+
+    var rsT;
+    window.addEventListener("resize", function () {
+      clearTimeout(rsT);
+      rsT = setTimeout(measureStrips, 160);
+    });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureStrips);
+    window.addEventListener("load", measureStrips);
+  } else if (stripEls.length) {
+    stripEls.forEach(function (el) { el.classList.add("is-static"); });
+  }
+
   /* ---------- 9. boot ---------- */
   function boot() {
     measure(); cache();
