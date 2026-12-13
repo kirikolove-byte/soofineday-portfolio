@@ -307,14 +307,49 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
   }
 
-  /* ---------- 8d. showroom film strips: slow continuous marquee ---------- */
-  /* A constant, unhurried drift (~30px per second) so the strip never looks stalled.
-     It pauses while the pointer or focus rests on the strip — a frame can then be read
-     and clicked — and picks up again the moment the pointer leaves. The markup repeats
-     its cards, so one loop is the distance to the first repeated card. */
+  /* ---------- 8d. showroom film strips: slow continuous marquee + arrow steps ---------- */
+  /* A constant drift so the strip never looks stalled. It pauses while the pointer or
+     focus rests on the strip — a frame can then be read and clicked — and picks up again
+     the moment the pointer leaves. The markup repeats its cards, so one loop is the
+     distance to the first repeated card. The glass arrows at either end step one card at
+     a time and keep working while the drift is held by a hover. */
   var stripEls = [].slice.call(doc.querySelectorAll(".strip[data-strip]"));
   var stripState = [];
-  var STRIP_SPEED = 30; /* px per second */
+  var STRIP_SPEED = 54;   /* px per second */
+  var STRIP_STEP = 336;   /* px travelled by one arrow press — about one wide card */
+
+  var ARROW_PREV = '<svg viewBox="0 0 24 24"><path d="M14.6 5.6 8.2 12l6.4 6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARROW_NEXT = '<svg viewBox="0 0 24 24"><path d="M9.4 5.6 15.8 12l-6.4 6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* the strip is edge-masked, so its arrows sit in an unmasked frame around it */
+  function buildStripNav(strip) {
+    var holder = strip.parentNode;
+    if (!holder) return null;
+    var frame = doc.createElement("div");
+    frame.className = "strip-wrap";
+    holder.insertBefore(frame, strip);
+    frame.appendChild(strip);
+    var nav = doc.createElement("div");
+    nav.className = "strip-nav";
+    nav.innerHTML =
+      '<button type="button" class="strip-arrow prev" aria-label="앞 이미지 보기">' + ARROW_PREV + '</button>' +
+      '<button type="button" class="strip-arrow next" aria-label="다음 이미지 보기">' + ARROW_NEXT + '</button>';
+    frame.appendChild(nav);
+    return nav;
+  }
+
+  function stripNavClick(strip, onStep) {
+    var nav = buildStripNav(strip);
+    if (!nav) return;
+    nav.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest(".strip-arrow") : null;
+      if (!btn) return;
+      /* the arrow must not fall through to the lightbox or the page */
+      ev.preventDefault();
+      ev.stopPropagation();
+      onStep(btn.classList.contains("next") ? 1 : -1);
+    });
+  }
 
   function stripLoopWidth(figs, track) {
     for (var i = 1; i < figs.length; i++) {
@@ -336,6 +371,15 @@
     });
   }
 
+  function stripStep(st, dir) {
+    if (!st.half) return;
+    var to = st.pos + dir * STRIP_STEP;
+    /* folding both ends into one loop keeps the travel continuous across the seam */
+    while (to >= st.half) { to -= st.half; st.pos -= st.half; }
+    while (to < 0) { to += st.half; st.pos += st.half; }
+    st.nav = { from: st.pos, to: to, t0: 0, dur: 560 };
+  }
+
   if (stripEls.length && !reduce) {
     stripEls.forEach(function (strip) {
       var track = strip.querySelector(".strip-track");
@@ -343,9 +387,11 @@
       var st = {
         el: strip, track: track,
         figs: [].slice.call(track.children),
-        pos: 0, half: 0, paused: false, visible: true, last: 0
+        pos: 0, half: 0, paused: false, visible: true, last: 0, nav: null
       };
       stripState.push(st);
+
+      stripNavClick(strip, function (dir) { stripStep(st, dir); });
 
       strip.addEventListener("pointerenter", function () { st.paused = true; });
       strip.addEventListener("pointerleave", function () { st.paused = false; st.last = 0; });
@@ -369,6 +415,15 @@
         if (!st.last) { st.last = now; continue; }
         var dt = Math.min(64, now - st.last);
         st.last = now;
+        if (st.nav) {                     /* arrow press eases even while a hover holds the drift */
+          if (!st.nav.t0) st.nav.t0 = now;
+          var p = Math.min(1, (now - st.nav.t0) / st.nav.dur);
+          var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          st.pos = st.nav.from + (st.nav.to - st.nav.from) * e;
+          if (p >= 1) { st.pos = st.nav.to; st.nav = null; }
+          st.track.style.transform = "translate3d(" + (-st.pos).toFixed(2) + "px,0,0)";
+          continue;
+        }
         if (st.paused || !st.visible || lbOpen || doc.hidden) continue;
         st.pos += (STRIP_SPEED * dt) / 1000;
         if (st.pos >= st.half) st.pos -= st.half;
@@ -386,7 +441,19 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureStrips);
     window.addEventListener("load", measureStrips);
   } else if (stripEls.length) {
-    stripEls.forEach(function (el) { el.classList.add("is-static"); });
+    /* reduced motion: no drift, but the arrows still step through the strip */
+    stripEls.forEach(function (el) {
+      el.classList.add("is-static");
+      var pos = 0;
+      stripNavClick(el, function (dir) {
+        var track = el.querySelector(".strip-track");
+        if (!track) return;
+        var half = Math.round(track.scrollWidth / 2);
+        if (!half) return;
+        pos = ((pos + dir * STRIP_STEP) % half + half) % half;
+        track.style.setProperty("transform", "translate3d(" + (-pos) + "px,0,0)", "important");
+      });
+    });
   }
 
   /* ---------- 8e. showroom inline videos: play as they come into view ---------- */
