@@ -629,6 +629,11 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
   .nc-mail{font-size:clamp(14.5px,4.2vw,17px)}
   .inq-foot{margin-top:clamp(28px,4.6svh,44px)}
 }
+@media (max-width:26em){
+  /* narrow phones: the coordinates get their own line, without a leading dot */
+  .nc-coord{display:block;margin-top:.12em}
+  .nc-coord::before{content:none}
+}
 
 /* ---------- 12. FIXED UI ---------- */
 .progress{position:fixed;left:0;top:0;bottom:0;width:2px;z-index:70;pointer-events:none}
