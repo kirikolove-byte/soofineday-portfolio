@@ -805,7 +805,7 @@ html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
 .op-more-head{display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap;margin-bottom:clamp(18px,3svh,32px)}
 .op-more-head h2{margin:.3em 0 0;font-family:var(--serif);font-weight:400;
   font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;line-height:1.08}
-.op-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+.op-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(14px,2.2vw,34px)}
 .op-card{border-top:1px solid var(--ink);padding-top:.9em;display:flex;flex-direction:column;gap:.45em}
 .op-card .c-k{font-family:var(--latin);font-style:italic;font-size:clamp(15px,1.35vw,21px);color:var(--accent);line-height:1}
@@ -832,6 +832,7 @@ html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
 .op-next-foot .micro{color:rgba(244,239,228,.64)}
 
 @media (max-width:60em){
+  .op-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .op-layout{grid-template-columns:1fr;gap:clamp(18px,3svh,28px)}
   .op-aside{position:static;flex-direction:row;flex-wrap:wrap;gap:.4em .9em;padding:0 0 .9em;
     border-bottom:1px solid var(--line)}
@@ -843,6 +844,7 @@ html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
   .op-byline{border-top:1px solid var(--line)}
 }
 @media (max-width:45em){
+  .op-cards{grid-template-columns:1fr}
   .op-title{font-size:clamp(46px,22vw,110px)}
   .op-brief{grid-template-columns:1fr;gap:.6em}
   .op-mast{gap:.4em 1em}
