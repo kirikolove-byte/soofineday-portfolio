@@ -391,6 +391,21 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 8px 12px rgba(0,0
 .sk-cert .st{color:var(--accent);line-height:1.7}
 .sk-cert b{font-weight:700;color:var(--ink)}
 
+.sk-pkg{margin-top:clamp(30px,5svh,58px);padding-top:clamp(22px,3.6svh,36px);border-top:1px solid var(--line-strong)}
+.sk-pkg-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,2.6vw,42px);align-items:baseline;margin-bottom:clamp(14px,2.4svh,26px)}
+.sk-pkg-head .micro{white-space:nowrap}
+.sk-pkg-note{margin:0;max-width:76ch;font-family:var(--ko);font-size:clamp(11.5px,.68vw + .3vh,13.5px);line-height:1.78;color:var(--ink-70);word-break:keep-all;text-wrap:pretty}
+.sk-pkg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+.sk-pkg figure{margin:0;position:relative;display:block;overflow:hidden;background:var(--paper);cursor:zoom-in}
+.sk-pkg-grid figure{aspect-ratio:1/1}
+.sk-pkg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.sk-pkg figure:hover img{transform:scale(1.025)}
+.sk-pkg figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:.8em;padding:.9em .95em .72em;
+  font-family:var(--latin-ui);font-size:clamp(8px,.48vw + .2vh,9.5px);font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#F4EFE4;
+  background:linear-gradient(to top,rgba(14,11,8,.68),rgba(14,11,8,0))}
+.sk-pkg-band{margin-top:clamp(8px,1.1vw,16px)}
+.sk-pkg-band img{height:clamp(84px,7.2vw,142px)}
+
 @media (max-width:78em){
   .sk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -408,6 +423,10 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 8px 12px rgba(0,0
   .sk-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sk-proof-row{grid-template-columns:minmax(58px,76px) minmax(0,1fr);row-gap:.28em}
   .sk-proof-note{grid-column:2}
+  .sk-pkg-head{grid-template-columns:1fr;gap:.5em}
+}
+@media (max-width:34em){
+  .sk-pkg-grid{grid-template-columns:1fr}
 }
 
 /* ---------- 9. STUDIO ---------- */
