@@ -413,6 +413,25 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 8px 12px rgba(0,0
 .sk-pkg-band{margin-top:clamp(14px,2.2svh,26px)}
 .sk-pkg-band .sk-pkg-frame{aspect-ratio:auto}
 .sk-pkg-band .sk-pkg-frame img{height:clamp(84px,7.2vw,142px)}
+/* case · brand identity concept — justified rows: widths follow each mockup's own
+   aspect ratio (--r), so a row shares one height without cropping or stretching */
+.sk-bid{margin-top:clamp(30px,5svh,58px);padding-top:clamp(22px,3.6svh,36px);border-top:1px solid var(--line-strong)}
+.fd-intro{display:block}
+.fd-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:.7em;margin:0 0 .45em;
+  font-family:var(--serif);font-weight:400;font-size:clamp(21px,2vw,32px);line-height:1.06;letter-spacing:-.015em;color:var(--ink)}
+.fd-name span{font-family:var(--latin-ui);font-size:var(--cap);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-45)}
+.fd-rows{display:flex;flex-direction:column;gap:clamp(9px,1.15vw,18px)}
+.fd-row{display:flex;align-items:flex-start;gap:clamp(9px,1.15vw,18px)}
+.fd-fig{flex:var(--r,1) 1 0;min-width:0;margin:0}
+.fd-frame{display:block;overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.fd-frame img{display:block;width:100%;height:auto;transition:transform .9s var(--ease)}
+.fd-fig:hover .fd-frame img{transform:scale(1.02)}
+.fd-fig figcaption{display:flex;justify-content:space-between;gap:.8em;margin-top:.62em;
+  font-family:var(--latin-ui);font-size:clamp(8px,.46vw + .2vh,9.5px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45)}
+.fd-fig figcaption span:first-child{color:var(--ink-70)}
+@media (max-width:45em){
+  .fd-row{display:grid;grid-template-columns:1fr;gap:clamp(12px,2svh,18px)}
+}
 @media (max-width:78em){
   .sk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
