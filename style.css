@@ -962,7 +962,7 @@ html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
 .op-teaser-art img:hover{transform:scale(1.015)}
 @media (max-width:45em){ .op-teaser-art{grid-template-columns:1fr 1fr} .op-teaser-art img:last-child{display:none} }
 
-.op-art{margin:clamp(22px,4svh,46px) 0 0;display:flex;justify-content:center}
+.op-art{margin:clamp(22px,4svh,46px) 0 0;display:flex;justify-content:flex-start}
 .op-art img{display:block;width:100%;max-width:1080px;height:auto}
 .op-teaser-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   gap:clamp(22px,4vw,70px);align-items:end}
