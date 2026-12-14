@@ -20,7 +20,7 @@
   var idxLinks = [].slice.call(doc.querySelectorAll(".idx a"));
 
   /* section background per theme */
-  var BG = { paper: "--paper", paper2: "--paper-2", noir: "--field-noir", cognac: "--field-cognac", earth: "--field-cognac" };
+  var BG = { paper: "--paper", paper2: "--paper-2", noir: "--field-noir", cognac: "--field-cognac", earth: "--field-cognac", white: "--paper-white" };
 
   /* ---------- 1. split the hero wordmark ---------- */
   doc.querySelectorAll("[data-split]").forEach(function (el) {
@@ -485,4 +485,38 @@
 
   mqReduce.addEventListener && mqReduce.addEventListener("change", function () { reduce = mqReduce.matches; measure(); cache(); request(); });
   mqCoarse.addEventListener && mqCoarse.addEventListener("change", function () { coarse = mqCoarse.matches; measure(); cache(); request(); });
+})();
+
+/* ---------- 6. partners wall: soft banded parallax ---------- */
+(function () {
+  "use strict";
+  var wall = document.querySelector("[data-pt-wall]");
+  if (!wall) return;
+  var marks = [].slice.call(wall.querySelectorAll(".pmark img"));
+  if (!marks.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* amplitude per slot — repeats every 5 cells, so desktop columns keep a band */
+  var AMP = [-10, 6, -4, 9, -7];
+  marks.forEach(function (m, i) {
+    m.setAttribute("data-py", String(AMP[i % AMP.length]));
+  });
+
+  var raf = 0, vh = window.innerHeight || 1;
+  function tick() {
+    raf = 0;
+    var r = wall.getBoundingClientRect();
+    var mid = r.top + r.height * 0.5;
+    var p = (vh * 0.5 - mid) / (vh * 0.5 + r.height * 0.5);
+    p = p < -1 ? -1 : p > 1 ? 1 : p;
+    for (var i = 0; i < marks.length; i++) {
+      var f = parseFloat(marks[i].getAttribute("data-py")) || 0;
+      marks[i].style.transform = "translate3d(0," + (f * p).toFixed(2) + "px,0)";
+    }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { vh = window.innerHeight || 1; onScroll(); });
+  onScroll();
 })();
