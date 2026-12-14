@@ -170,12 +170,12 @@ article.field,article.row-work{background:var(--paper)}
   font-family:var(--sans);font-size:var(--micro);font-weight:600;
   letter-spacing:.26em;text-transform:uppercase;color:var(--ink-45);white-space:nowrap;
 }
-.sp-ast{font-size:clamp(12px,1.1vw,18px);line-height:1;color:var(--accent)}
 .hero-sub{margin:clamp(18px,3svh,36px) auto 0;text-align:center;max-width:min(92%,52rem);position:relative;z-index:4;padding-inline:var(--pad)}
 .hero-sub .sets{font-family:var(--serif);font-weight:400;font-size:clamp(14px,1.15vw + .2vh,21px);letter-spacing:.005em;word-spacing:.08em;color:var(--ink-70);text-wrap:balance}
 .hero-sticker{position:absolute;z-index:5;right:calc(var(--pad) + .6vw);bottom:clamp(84px,13svh,140px);display:flex;align-items:center;gap:.55em;color:var(--accent)}
-.hero-sticker .ast{font-size:clamp(15px,1.3vw,22px);line-height:1;display:inline-block;transition:transform .8s var(--ease)}
-.hero-sticker:hover .ast{transform:rotate(90deg)}
+.hero-sticker::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:currentColor;
+  transition:transform .6s var(--ease)}
+.hero-sticker:hover::before{transform:scale(1.5)}
 .hero-sticker span:last-child{font-size:9px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;opacity:.62}
 .hero-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(16px,2.4svh,28px);display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(10px,2vw,26px);z-index:4}
 .hero-meta{display:flex;flex-direction:column;gap:.3em;line-height:1.35}
@@ -321,7 +321,6 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
 .what-row:hover{padding-left:.8em}
 .what-row:hover .w-kr{color:var(--accent)}
 .what-row:hover .w-en,.what-row:hover .w-note{color:var(--ink-70)}
-.ast-mark{color:var(--accent);font-size:.55em;vertical-align:.35em;display:inline-block}
 @media (max-width:45em){
   .what-row{grid-template-columns:1.8em minmax(0,1fr);row-gap:.15em}
   .w-en,.w-note{grid-column:2;text-align:left}
@@ -559,29 +558,77 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
 .arch-col li span{text-wrap:balance}
 .arch-col li b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.94em;color:var(--ink-45);flex:0 0 auto}
 
-/* ---------- 11. INQUIRY ---------- */
+/* ---------- 11. INQUIRY — NAME CARD ---------- */
 .inquiry{position:relative;min-height:min(96svh,900px);display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,11svh,130px) 0 clamp(24px,4svh,44px);overflow:hidden}
 .inquiry .field-bg{position:absolute;inset:0;background:var(--field-cognac);z-index:0;opacity:0;transition:opacity 1s var(--ease-soft)}
 .inquiry.in .field-bg{opacity:1}
 .inquiry-inner{position:relative;z-index:2;width:100%}
-.inquiry h2{margin:.45em 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(29px,min(6vw,6.8svh),98px);line-height:1.08;letter-spacing:-.04em;color:#F4EFE4;max-width:20ch}
+.inq-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(min(100%,21rem),.96fr);
+  gap:clamp(30px,4.6vw,84px);align-items:center}
+.inquiry h2{margin:.45em 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(27px,min(5.2vw,6.4svh),88px);line-height:1.1;letter-spacing:-.04em;color:#F4EFE4;max-width:20ch}
 .inquiry h2 .cut{display:inline-block;background:#F4EFE4;color:var(--field-cognac);padding:0 .1em;margin:0 .03em;line-height:.94}
 .inquiry h2 .it{font-family:var(--latin);font-style:italic;font-weight:400;color:rgba(244,239,228,.9)}
-.sign-row{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);margin-top:clamp(20px,3.6svh,44px)}
-.stamp{width:clamp(84px,7.4vw,118px);aspect-ratio:1;flex:0 0 auto;color:#F4EFE4}
-.stamp svg{width:100%;height:100%;display:block}
+
+/* the name card — printed card lying on the cognac field */
+.namecard{position:relative;justify-self:end;width:100%;max-width:clamp(320px,34vw,540px);
+  display:flex;flex-direction:column;
+  padding:clamp(22px,2.6vw,38px) clamp(20px,2.4vw,36px) clamp(20px,2.2vw,32px);
+  background:#F4EFE4;color:#16130F;border:1px solid rgba(22,19,15,.34);
+  box-shadow:0 34px 70px -46px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.6) inset}
+.namecard::before{content:"";position:absolute;inset:clamp(7px,.8vw,10px);
+  border:1px solid rgba(22,19,15,.16);pointer-events:none}
+.namecard .micro,.on-dark .namecard .micro{color:rgba(22,19,15,.5)}
+.nc-label{margin:0;padding-right:clamp(56px,6vw,78px)}
+.nc-name{margin:clamp(16px,2.2svh,26px) 0 0;display:flex;flex-direction:column;line-height:.9}
+.nc-first{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.7vw,58px);letter-spacing:-.028em;color:#16130F}
+.nc-second{margin-top:.24em;font-family:var(--latin);font-style:italic;font-weight:400;
+  font-size:clamp(16px,1.6vw,25px);letter-spacing:.005em;color:#8A4A29}
+.nc-rows{margin:clamp(16px,2.4svh,26px) 0 0;border-top:1px solid rgba(22,19,15,.3)}
+.nc-row{display:grid;grid-template-columns:clamp(54px,4.6vw,64px) minmax(0,1fr);gap:.9em;
+  align-items:baseline;padding:.5em 0;border-bottom:1px solid rgba(22,19,15,.13)}
+.nc-row:last-child{border-bottom:0}
+.nc-row dt,.nc-k{font-family:var(--latin-ui);font-size:clamp(8.2px,.5vw + .2vh,9.6px);font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:rgba(22,19,15,.44)}
+.nc-row dd{margin:0;font-family:var(--ko);font-size:clamp(12.2px,.7vw + .3vh,13.8px);line-height:1.5;
+  letter-spacing:-.003em;color:rgba(22,19,15,.84);word-break:keep-all}
+.nc-coord{white-space:nowrap;font-size:.94em;letter-spacing:.02em;color:rgba(22,19,15,.52)}
+.nc-coord::before{content:"·";margin-right:.5em;color:rgba(22,19,15,.3)}
+.nc-contact{display:grid;grid-template-columns:clamp(54px,4.6vw,64px) minmax(0,1fr) auto;gap:.9em;
+  align-items:baseline;margin-top:clamp(14px,2svh,20px);padding-top:.62em;border-top:1px solid rgba(22,19,15,.34)}
+.nc-mail{font-family:var(--serif);font-weight:400;font-size:clamp(15px,1.35vw,21px);letter-spacing:-.012em;
+  line-height:1.15;border-bottom:1px solid rgba(22,19,15,.32);padding-bottom:.06em;overflow-wrap:anywhere;
+  transition:border-color .4s var(--ease-soft)}
+.nc-arrow{font-family:var(--latin);font-size:clamp(13px,1.1vw,17px);transition:transform .45s var(--ease)}
+.nc-contact:hover .nc-mail{border-color:rgba(22,19,15,.85)}
+.nc-contact:hover .nc-arrow{transform:translateX(5px)}
+.nc-seal{position:absolute;top:clamp(14px,1.5vw,22px);right:clamp(14px,1.5vw,22px);
+  width:clamp(52px,4.8vw,68px);aspect-ratio:1;color:#8A4A29;opacity:.92;transform:rotate(-9deg);pointer-events:none}
+.nc-seal svg{display:block;width:100%;height:100%}
 .stamp-ring-text{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0}
-.stamp-mark{font-size:25px}
-.inquiry-mail{display:inline-block;margin-top:0;font-family:var(--serif);font-weight:300;
-  font-size:clamp(17px,min(3vw,3.4svh),46px);letter-spacing:-.02em;color:#F4EFE4;
-  border-bottom:1px solid rgba(244,239,228,.5);padding-bottom:.08em;max-width:100%;overflow-wrap:anywhere}
-.inquiry-mail span{font-family:var(--latin);display:inline-block;transition:transform .5s var(--ease)}
-.inquiry-mail:hover span{transform:translateX(8px)}
+.stamp-mark{fill:none}
 .inq-foot{display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap;margin-top:clamp(34px,6svh,72px);padding-top:1.1em;border-top:1px solid rgba(244,239,228,.3)}
 .inq-foot .micro{color:rgba(244,239,228,.64)}
-.inq-social{display:flex;gap:clamp(12px,2vw,28px)}
-.inq-social a{font-family:var(--latin);font-style:italic;font-size:clamp(12px,.85vw + .3vh,16px);color:#F4EFE4;opacity:.85;transition:opacity .3s}
-.inq-social a:hover{opacity:1}
+@media (max-width:60em){
+  .inq-grid{grid-template-columns:1fr;gap:clamp(26px,4.4svh,40px)}
+  .namecard{justify-self:end;max-width:min(100%,480px)}
+}
+@media (min-width:60.01em){
+  /* keep the card clear of the fixed side index */
+  .inquiry .wrap{padding-right:calc(var(--pad) + 58px)}
+}
+@media (max-width:45em){
+  .inquiry{padding-top:clamp(64px,10svh,96px)}
+  .inquiry h2{font-size:clamp(27px,7.6vw,38px);max-width:16ch}
+  .namecard{justify-self:stretch;max-width:100%;padding:20px 18px 18px}
+  .nc-name{margin-top:16px}
+  .nc-first{font-size:clamp(30px,8.6vw,40px)}
+  .nc-second{font-size:clamp(15px,4.4vw,19px)}
+  .nc-seal{width:52px;top:13px;right:14px}
+  .nc-row{grid-template-columns:54px minmax(0,1fr);gap:.7em;padding:.48em 0}
+  .nc-contact{grid-template-columns:54px minmax(0,1fr) auto;gap:.7em}
+  .nc-mail{font-size:clamp(14.5px,4.2vw,17px)}
+  .inq-foot{margin-top:clamp(28px,4.6svh,44px)}
+}
 
 /* ---------- 12. FIXED UI ---------- */
 .progress{position:fixed;left:0;top:0;bottom:0;width:2px;z-index:70;pointer-events:none}
@@ -689,9 +736,8 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
 .stat b{font-weight:500;font-size:clamp(22px,1.9vw,30px);letter-spacing:0}
 .inquiry h2{font-weight:400;letter-spacing:-.026em;line-height:1.12}
 .inquiry h2 .it{font-weight:500}
-.inquiry-mail{font-weight:400;letter-spacing:-.012em}
 .menu a{font-weight:400;letter-spacing:-.02em}
-.hero-social a,.inq-social a{font-weight:400}
+.hero-social a{font-weight:400}
 .hero-sub .sets{display:block;text-wrap:balance;font-size:clamp(16px,1.35vw + .2vh,24px);font-weight:500;letter-spacing:.008em}
 .field-num,.work-num,.tp-k,.ghost{letter-spacing:0}
 /* room for Cormorant's descenders inside the line mask — the hidden line
@@ -1329,7 +1375,19 @@ html[data-theme="noir"] .op-fig{background:rgba(244,239,228,.022)}
   font-size:clamp(9px,.52vw + .22vh,10.5px);font-weight:600;letter-spacing:.16em;
   text-transform:uppercase;color:var(--accent);transition:opacity .4s var(--ease-soft)}
 .hx-watch span{transition:transform .4s var(--ease)}
+.hx-watch .ico-ne{transition:transform .4s var(--ease)}
 .hx-watch:hover{opacity:.7}
-.hx-watch:hover span{transform:translate(2px,-2px)}
+.hx-watch:hover span,.hx-watch:hover .ico-ne{transform:translate(2px,-2px)}
+
+/* ---------- 30. MONOCHROME ICON GLYPHS ----------
+   Unicode marks such as ✳ / ↗ fall back to Apple Color Emoji on iOS Safari
+   and turn into green/blue emoji. Everything here is drawn, never typed. */
+.ico-ne{display:inline-block;width:.78em;height:.78em;margin-left:.12em;
+  vertical-align:-.02em;overflow:visible}
+.ico-ne path{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.op-end .op-end-mark{display:inline-flex;align-items:center;justify-content:center;
+  width:1em;height:1em;flex:0 0 auto}
+.op-end .op-end-mark svg{display:block;width:100%;height:100%}
+.op-end .op-end-mark svg g{fill:none}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
