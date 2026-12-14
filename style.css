@@ -629,7 +629,7 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
   .nc-mail{font-size:clamp(14.5px,4.2vw,17px)}
   .inq-foot{margin-top:clamp(28px,4.6svh,44px)}
 }
-@media (max-width:26em){
+@media (max-width:21em){
   /* narrow phones: the coordinates get their own line, without a leading dot */
   .nc-coord{display:block;margin-top:.12em}
   .nc-coord::before{content:none}
@@ -697,7 +697,7 @@ html[data-theme="noir"] .dduddu-float img{filter:drop-shadow(0 16px 22px rgba(0,
 @media (max-width:22em){
   :root{--display:clamp(26px,31vw,120px)}
 }
-@media (max-width:26em){
+@media (max-width:21em){
   .hero-foot .hero-meta{font-size:8px}
   .hero-theme{gap:6px}
 }
