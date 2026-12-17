@@ -1,0 +1,205 @@
+/* ============================================================
+   SOOFINEDAY — /links  ·  link hub
+   Shares the office tokens with style.css (cream paper, ink, cognac)
+   and the 3D clay icon family from 04 — Skills.
+   ============================================================ */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  --paper:#F4EFE4;
+  --paper-2:#E9E0CF;
+  --ink:#16130F;
+  --ink-70:rgba(22,19,15,.74);
+  --ink-45:rgba(22,19,15,.46);
+  --line:rgba(22,19,15,.15);
+  --line-strong:rgba(22,19,15,.32);
+  --accent:#8A4A29;
+  --wash:rgba(255,244,222,.65);
+  --hover:rgba(22,19,15,.035);
+
+  --pad:clamp(20px,6vw,64px);
+
+  --latin:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
+  --ko:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --latin-ui:"Plus Jakarta Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+
+  --ease:cubic-bezier(.2,.7,0,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="noir"]{
+  --paper:#14110D;
+  --paper-2:#1E1813;
+  --ink:#F4EFE4;
+  --ink-70:rgba(244,239,228,.76);
+  --ink-45:rgba(244,239,228,.5);
+  --line:rgba(244,239,228,.2);
+  --line-strong:rgba(244,239,228,.4);
+  --accent:#C58054;
+  --wash:rgba(255,244,222,.16);
+  --hover:rgba(244,239,228,.055);
+}
+
+/* ---------- 2. BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  margin:0;min-height:100svh;background:var(--paper);color:var(--ink);
+  font-family:var(--ko);font-size:15px;line-height:1.66;word-spacing:.045em;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .45s linear,color .45s linear;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+.stage{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--paper);transition:background-color .6s var(--ease-soft)}
+.light-wash{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 70% at 82% -8%,var(--wash),rgba(255,244,222,0) 62%);
+  transition:opacity .6s linear;
+}
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+html[data-theme="noir"] .grain{mix-blend-mode:screen;opacity:.06}
+
+.micro{
+  font-family:var(--latin-ui);font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;line-height:1.45;color:var(--ink-45);
+}
+
+/* ---------- 3. SHELL ---------- */
+.hub{
+  width:100%;max-width:1180px;margin-inline:auto;min-height:100svh;
+  padding:clamp(18px,2.8vh,30px) var(--pad) clamp(22px,3.6vh,36px);
+  display:flex;flex-direction:column;
+}
+
+/* top bar */
+.hub-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding-bottom:clamp(12px,2.2vh,20px);border-bottom:1px solid var(--line);
+}
+.mark{font-family:var(--latin-ui);font-size:10px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-45);transition:color .3s var(--ease-soft)}
+.mark:hover{color:var(--ink)}
+.hub-theme{display:flex;align-items:center;gap:.55em}
+.theme-btn{font-family:var(--latin-ui);font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-45);transition:color .3s var(--ease-soft)}
+.theme-btn[aria-pressed="true"]{color:var(--ink)}
+.theme-btn:hover{color:var(--ink-70)}
+.theme-sep{font-family:var(--latin-ui);font-size:10px;color:var(--line-strong);opacity:.7}
+
+/* ---------- 4. LAYOUT ---------- */
+.hub-grid{
+  flex:1;display:grid;align-content:start;gap:clamp(24px,5vh,54px);
+  padding-top:clamp(24px,5.4vh,58px);
+}
+@media (min-width:920px){
+  .hub-grid{
+    grid-template-columns:minmax(0,1fr) minmax(380px,500px);
+    gap:clamp(40px,6vw,104px);align-items:start;
+    padding-top:clamp(34px,9vh,92px);
+  }
+}
+
+/* ---------- 5. IDENTITY ---------- */
+.hub-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;
+  gap:clamp(6px,2.6vw,22px);
+}
+.hub-name{
+  margin:0;font-family:var(--latin);font-weight:300;font-style:normal;
+  font-size:clamp(46px,15.4vw,104px);line-height:.84;letter-spacing:-.035em;
+}
+.hub-name em{font-style:italic;font-weight:300;letter-spacing:-.02em}
+.hub-who{
+  margin:.95em 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.55em;
+  font-size:clamp(12px,3.2vw,13.5px);letter-spacing:.015em;color:var(--ink-70);
+}
+.hub-who i{font-style:normal;color:var(--ink-45)}
+.hub-bio{
+  margin:.7em 0 0;max-width:33ch;
+  font-size:clamp(12.5px,3.3vw,14px);line-height:1.82;color:var(--ink-45);
+  word-break:keep-all;
+}
+.hub-ddu{
+  margin:0;width:clamp(72px,19vw,132px);justify-self:end;align-self:end;
+  transition:transform .8s var(--ease);
+}
+.hub-ddu img{
+  width:100%;height:auto;
+  filter:drop-shadow(0 12px 16px rgba(22,19,15,.16));
+}
+html[data-theme="noir"] .hub-ddu img{filter:drop-shadow(0 14px 20px rgba(0,0,0,.6))}
+@media (min-width:920px){
+  .hub-ddu{width:clamp(110px,12vw,158px);margin-bottom:-.4em}
+}
+
+/* ---------- 6. LINKS ---------- */
+.hub-links{min-width:0}
+.links-label{display:block;padding-bottom:.95em}
+.links-label span{opacity:.72;margin-right:.55em}
+
+.lk{
+  display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;
+  align-items:center;gap:clamp(10px,3.2vw,18px);
+  padding:clamp(12px,2vh,17px) clamp(2px,.8vw,8px);
+  border-top:1px solid var(--line);
+  transition:background-color .45s var(--ease-soft);
+}
+.hub-links .lk:last-of-type{border-bottom:1px solid var(--line)}
+.lk:hover,.lk:focus-visible{background:var(--hover)}
+
+.lk picture{
+  display:block;width:56px;height:56px;
+  transition:transform .7s var(--ease);
+}
+.lk-ic{display:block;width:100%;height:100%}
+.lk:hover picture,.lk:focus-visible picture{transform:translateY(-2px) scale(1.045)}
+
+.lk-txt{min-width:0}
+.lk-en{
+  display:block;font-family:var(--latin-ui);font-weight:500;
+  font-size:clamp(16px,4.3vw,19px);line-height:1.18;letter-spacing:-.008em;
+}
+.lk-ko{
+  display:block;margin-top:.4em;color:var(--ink-45);
+  font-size:clamp(11px,3vw,12.5px);letter-spacing:.01em;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lk-tag{font-size:9.5px;letter-spacing:.13em;opacity:.72;font-variant-numeric:tabular-nums}
+.lk-go{display:inline-flex;color:var(--ink-45);transition:transform .5s var(--ease),color .3s var(--ease-soft)}
+.lk-go svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.lk:hover .lk-go,.lk:focus-visible .lk-go{color:var(--accent);transform:translate(2px,-2px)}
+
+.links-note{
+  margin:clamp(16px,2.8vh,24px) 0 0;
+  font-size:clamp(11px,2.9vw,12px);line-height:1.92;color:var(--ink-45);
+  word-break:keep-all;
+}
+.links-note br{display:none}
+@media (min-width:600px){.links-note br{display:block}}
+
+@media (max-width:379px){
+  .lk{grid-template-columns:48px minmax(0,1fr) auto}
+  .lk picture{width:48px;height:48px}
+  .lk-tag{display:none}
+}
+
+/* ---------- 7. FOOT ---------- */
+.hub-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.5em 1.2em;margin-top:clamp(28px,6vh,64px);
+  padding-top:clamp(13px,2.2vh,19px);border-top:1px solid var(--line);
+}
+
+/* ---------- 8. MOTION PREFERENCES ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
