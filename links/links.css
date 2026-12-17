@@ -192,6 +192,7 @@ html[data-theme="noir"] .hub-ddu img{filter:drop-shadow(0 14px 20px rgba(0,0,0,.
 @media (max-width:400px){
   .hub-head{gap:4px}
   .hub-ddu{width:clamp(56px,17vw,78px)}
+  .lk-ko{white-space:normal}
 }
 
 @media (max-width:379px){
