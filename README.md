@@ -7,6 +7,9 @@ v2.1 영문 에디토리얼 빌드에 **한글 세부 본문(Pretendard) 전환 
 index.html      메인 (큰 타이틀 영문 유지, 세부 설명 한글)
 history.html    연혁 페이지 (2011–2027, 영문 표제 + 한글 세부)
 opinion.html    오피니언 칼럼 Vol.01 — 미래전망 리포트형 에디토리얼 (2026.12 추가)
+class.html      AI 클래스 홍보·세일즈 랜딩 (포트폴리오와 분리된 별도 페이지 · 패럴랙스 · 스마트스토어 결제 연결)
+class.css       class.html 전용 스타일 (크림 · 코발트 에디토리얼)
+class.js        class.html 전용 스크립트 — 맨 위 SMARTSTORE_URL_PRO / SMARTSTORE_URL_BEGINNER 설정
 style.css       디자인 토큰·레이아웃·반응형·한글 조판
 script.js       스크롤·전환·모션 (단일 rAF 루프, 두 페이지 공용)
 assets/         작업 이미지 3장 (포스터·강의 슬라이드·상장)
@@ -38,6 +41,22 @@ zhenyary식 메뉴/조판, robin-noguier식 관성 스크롤·패럴랙스·섹�
 동서대·한국해양대 특강·시니어 AI 강사 양성 과정의 현장 기록을 축으로 쓴 4챕터 리포트입니다.
 숫자 인용은 하지 않고 리포트의 '방향과 구조'만 서술하며, 1인칭 지칭 없이 3인칭 문체로 씁니다.
 스타일은 `style.css` §21 (`op-*` 클래스)에 모여 있습니다.
+
+## Classes — 클래스 홍보 페이지 (`class.html`)
+
+`https://soofineday.com/class.html` — 포트폴리오(`index.html`)와 역할을 분리한 **클래스 홍보·세일즈 전용 랜딩**입니다.
+진입 경로: 메인 히어로 하단 `Classes` 링크 · 모바일 메뉴 `Classes` · 직접 URL.
+- **패럴랙스**: `class.js` 단일 rAF 루프가 `data-depth`(스크롤 깊이) · `data-mouse`(포인터 반응) · `data-tilt`(카드 3D 틸트)를 처리합니다. `prefers-reduced-motion: reduce`이면 모든 모션이 정지하고 카드는 정적으로 표시됩니다.
+- **2트랙**: `Track 01 · AI 영상·콘텐츠 제작 실무 클래스`(5단계 파이프라인 · 4파트 커리큘럼) / `Track 02 · 완전 생초보·기계치 AI 입문 클래스`(4단계 입문 커리큘럼). 상단 비교 카드 + 아래 탭(`#tab-pro` · `#tab-beginner`, `#details`)으로 전환합니다. URL 해시 `#tab-beginner`로 특정 탭을 바로 열 수 있습니다.
+- **스마트스토어 결제 연결** — 바꾸는 곳은 **`class.js` 맨 위 두 줄 한 곳뿐**입니다:
+
+  ```js
+  window.SMARTSTORE_URL_PRO = "";       // Track 01 · 실무 클래스 — 상품 URL을 넣으면 즉시 연결
+  window.SMARTSTORE_URL_BEGINNER = "";  // Track 02 · 생초보 입문 클래스 — 상품 URL을 넣으면 즉시 연결
+  ```
+
+  상품 등록 후 각 변수에 `https://smartstore.naver.com/…/products/…` 전체 URL을 넣고 저장 → 커밋 → 푸시하면, `data-ss="pro"` / `data-ss="beginner"`가 붙은 모든 신청 버튼(상단 비교 카드 · 트랙 상세 하단 · 최종 CTA · 하단 고정 도크)이 새 창(`target="_blank"`)으로 그 상품에 연결됩니다. 값이 비어 있는 동안에는 버튼이 `https://smartstore.naver.com`을 기본 링크로 두고, 클릭 시 ‘스마트스토어 상품 준비 중’ 안내 모달을 엽니다(죽은 404 링크 없음). 한 트랙만 URL을 넣으면 그 트랙만 실제 결제 페이지로 연결됩니다.
+- **검증 스크립트**: `work/class_page_check/check.py`(동작·접근성·모바일 오버플로), `work/class_page_check/shots.py`(섹션별 스크린샷). 결과는 `portfolio-checks/2026-12-18/class-*.png`.
 
 ## 여는 법
 
