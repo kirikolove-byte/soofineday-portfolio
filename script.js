@@ -120,7 +120,7 @@
     }
     /* the header takes the colour of the section under it */
     var hs = sectionAt((smooth ? cur : window.scrollY) + (hdr ? hdr.offsetHeight * 0.6 : 40));
-    var fg = hs && hs.dark ? "#F4EEE2" : "var(--ink)";
+    var fg = hs && hs.dark ? "var(--on-dark)" : (hs && hs.bg === "white" ? "var(--ink-on-accent)" : "var(--ink)");
     if (fg !== lastHdr) {
       root.style.setProperty("--hdr-fg", fg);
       lastHdr = fg;
@@ -227,7 +227,7 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === t));
     });
     var meta = doc.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "noir" ? "#14110D" : "#F4EFE4");
+    if (meta) meta.setAttribute("content", t === "noir" ? "#091C30" : "#F7F3EC");
     try { localStorage.setItem("sfd-theme", t); } catch (e) {}
     lastStage = ""; lastHdr = ""; lastHdrBg = "";
     measure(); cache(); request();

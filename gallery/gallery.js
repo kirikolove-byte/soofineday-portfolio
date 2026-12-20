@@ -1,4 +1,4 @@
-/* SOOFINEDAY — Mockup Gallery / case pages (v2)
+/* SOOFINEDAY — Project Gallery / case pages (v2)
    1. photo viewer: main frame + prev/next + counter + centered thumbnails
       (click, keyboard arrows, touch swipe, lightbox zoom, subtle thumb parallax)
    2. copy prompt block
