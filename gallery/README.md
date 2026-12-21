@@ -1,6 +1,6 @@
 # Mockup Gallery — 케이스 교체 안내
 
-`soofineday.com` 갤러리 섹션(`index.html#gallery`)과 6개 웹진 상세 페이지의 구조입니다.
+`soofineday.com` 갤러리 섹션(`index.html#gallery`)과 6개 매거진 상세 페이지의 구조입니다.
 디자인 파일이 도착하면 아래 순서대로 갈아끼우면 됩니다.
 
 ## 구성

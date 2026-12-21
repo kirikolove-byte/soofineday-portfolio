@@ -978,3 +978,69 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measure(); repaint(); });
   window.addEventListener("load", function () { measure(); repaint(); });
 })();
+
+/* PICKLE INVITE — warm-stone tactile one-click copy pill
+   Copies the invite link with navigator.clipboard, falls back to execCommand,
+   swaps the label to “초대장 복사 완료! 🥒” for a moment, and announces it
+   through the polite status line. No sound. */
+(function () {
+  "use strict";
+  var btns = [].slice.call(document.querySelectorAll("[data-invite-copy]"));
+  if (!btns.length) return;
+  var doc = document;
+
+  function legacyCopy(text) {
+    var ta = doc.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    ta.style.opacity = "0";
+    doc.body.appendChild(ta);
+    var ok = false;
+    try { ta.select(); ta.setSelectionRange(0, text.length); ok = doc.execCommand("copy"); } catch (e) { ok = false; }
+    doc.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  btns.forEach(function (btn) {
+    var wrap = btn.closest ? btn.closest("[data-invite]") : null;
+    var label = btn.querySelector(".invite-label");
+    var sub = btn.querySelector(".invite-sub");
+    var status = wrap ? wrap.querySelector(".invite-status") : null;
+    var url = btn.getAttribute("data-url") || "https://pickle.com/i/S852QM3T2R6G";
+    var baseLabel = label ? label.textContent : "초대장 받기";
+    var baseSub = sub ? sub.textContent : "";
+    var timer = 0;
+
+    btn.addEventListener("click", function () {
+      copyText(url).then(function (ok) {
+        clearTimeout(timer);
+        btn.classList.toggle("is-done", ok);
+        btn.classList.remove("is-pop");
+        void btn.offsetWidth;                       /* replay the little pop */
+        if (ok) btn.classList.add("is-pop");
+        if (label) label.textContent = ok ? "초대장 복사 완료! 🥒" : "복사가 막혔어요 — 주소를 길게 눌러 복사";
+        if (sub) sub.textContent = ok ? baseSub : url;
+        if (status) status.textContent = ok ? "초대 링크가 클립보드에 복사되었습니다." : "자동 복사에 실패했습니다. 링크를 직접 복사해 주세요.";
+        timer = setTimeout(function () {
+          btn.classList.remove("is-done", "is-pop");
+          if (label) label.textContent = baseLabel;
+          if (sub) sub.textContent = baseSub;
+          if (status) status.textContent = "";
+        }, 2400);
+      });
+    });
+  });
+})();
