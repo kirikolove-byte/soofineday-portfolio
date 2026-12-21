@@ -4,19 +4,18 @@
 
    ▶▶ 네이버 스마트스토어 상품 URL 설정 (바꾸는 곳은 여기 한 곳뿐) ◀◀
 
-   스마트스토어에 상품을 등록하면 아래 두 변수에 "상품 페이지 전체 URL"을 넣고
-   저장 → 커밋 → 푸시하면, 이 페이지의 모든 신청 버튼이 즉시 그 상품으로 연결됩니다.
+   · 지금(상품 등록 전)에는 모든 신청 버튼이 각 버튼의 기본 href인
+     사전 신청 메일(mailto:krystalssoo@naver.com?subject=…)을 그대로 엽니다.
+   · 스마트스토어에 상품을 등록하면 아래 두 변수에 "상품 페이지 전체 URL"을 넣고
+     저장 → 커밋 → 푸시하는 순간, 모든 신청 버튼이 그 상품으로 바뀝니다.
 
      예) window.SMARTSTORE_URL_PRO      = "https://smartstore.naver.com/soofineday/products/1234567890";
          window.SMARTSTORE_URL_BEGINNER = "https://smartstore.naver.com/soofineday/products/0987654321";
 
-   · 두 값이 비어 있는 지금은 모든 신청 버튼이 "스마트스토어 상품 준비 중" 안내 모달을 엽니다.
-     (버튼의 기본 링크는 https://smartstore.naver.com — 죽은 404 링크 없음)
-   · 한 트랙만 URL을 넣으면 그 트랙만 실제 결제 페이지로 연결되고, 나머지는 안내 모달로 남습니다.
+   · 한 트랙만 URL을 넣으면 그 트랙만 실제 결제 페이지로 연결되고, 나머지는 메일 사전 신청으로 남습니다.
    ============================================================ */
 window.SMARTSTORE_URL_PRO = "";       /* Track 01 · AI 영상·콘텐츠 제작 실무 클래스 */
 window.SMARTSTORE_URL_BEGINNER = "";  /* Track 02 · 완전 생초보·기계치 AI 입문 클래스 */
-window.SMARTSTORE_HOME = "https://smartstore.naver.com";
 
 (function () {
   "use strict";
@@ -26,93 +25,46 @@ window.SMARTSTORE_HOME = "https://smartstore.naver.com";
     pro: String(window.SMARTSTORE_URL_PRO || "").trim(),
     beginner: String(window.SMARTSTORE_URL_BEGINNER || "").trim()
   };
-  var HOME = String(window.SMARTSTORE_HOME || "https://smartstore.naver.com");
-  var TRACK = {
-    pro: {
-      name: "Track 01 · AI 영상·콘텐츠 제작 실무 클래스",
-      short: "실무 클래스",
-      msg: "AI 영상·콘텐츠 제작 실무 클래스의 스마트스토어 상품 페이지를 지금 준비하고 있습니다. 페이지가 열리면 이 버튼이 곧바로 스마트스토어 결제 화면으로 연결됩니다."
-    },
-    beginner: {
-      name: "Track 02 · 완전 생초보·기계치 AI 입문 클래스",
-      short: "생초보 입문 클래스",
-      msg: "완전 생초보·기계치 AI 입문 클래스의 스마트스토어 상품 페이지를 지금 준비하고 있습니다. 페이지가 열리면 이 버튼이 곧바로 스마트스토어 결제 화면으로 연결됩니다."
-    }
-  };
 
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fineMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  /* ---------- 1. SmartStore 링크 연결 ---------- */
+  /* ---------- 1. 신청 버튼 — 기본은 메일 사전 신청, URL을 넣으면 스마트스토어 상품 ---------- */
   function wireSmartStore() {
     ["pro", "beginner"].forEach(function (key) {
       var url = CFG[key];
       var links = doc.querySelectorAll('[data-ss="' + key + '"]');
       Array.prototype.forEach.call(links, function (a) {
-        a.setAttribute("href", url || HOME);
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noopener noreferrer");
-        a.classList.toggle("is-pending", !url);
-        if (url) a.removeAttribute("aria-describedby");
-        else a.setAttribute("aria-describedby", "ss-pending-note-" + key);
+        if (url) {
+          a.setAttribute("href", url);
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
+          a.classList.remove("is-pending");
+          a.removeAttribute("aria-describedby");
+          var onlineLabel = a.getAttribute("data-label-online");
+          if (onlineLabel && a.firstChild && a.firstChild.nodeType === 3) {
+            a.firstChild.nodeValue = onlineLabel + " ";
+          }
+        } else {
+          /* URL 미설정 — HTML에 적힌 mailto 사전 신청 링크를 그대로 사용 */
+          a.classList.add("is-pending");
+          if (a.getAttribute("href").indexOf("mailto:") === 0) {
+            a.removeAttribute("target");
+            a.setAttribute("rel", "noopener noreferrer");
+          }
+          var noteId = "ss-pending-note-" + key;
+          if (doc.getElementById(noteId)) a.setAttribute("aria-describedby", noteId);
+        }
       });
       var notes = doc.querySelectorAll('[data-ss-status="' + key + '"]');
       Array.prototype.forEach.call(notes, function (n) {
         n.hidden = !!url;
       });
     });
-
-    /* 설정 전에는 클릭 시 준비 안내 모달 / 설정 후에는 새 창으로 상품 페이지 이동 */
-    doc.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('[data-ss]') : null;
-      if (!a) return;
-      var key = a.getAttribute("data-ss");
-      if (CFG[key]) return; /* 실제 URL — 기본 동작(target=_blank) 유지 */
-      e.preventDefault();
-      openModal(key);
-    });
   }
 
-  /* ---------- 2. 준비 안내 모달 ---------- */
-  var modal = doc.getElementById("ss-modal");
-  var modalCard = modal ? modal.querySelector(".modal-card") : null;
-  var modalTitle = doc.getElementById("ss-modal-title");
-  var modalMsg = doc.getElementById("ss-modal-msg");
-  var lastFocus = null;
+  /* ---------- 2. 트랙 탭 전환 ---------- */
 
-  function openModal(key) {
-    if (!modal) return;
-    var t = TRACK[key] || TRACK.pro;
-    if (modalTitle) modalTitle.textContent = "스마트스토어 상품 준비 중";
-    if (modalMsg) modalMsg.textContent = t.name + "의 스마트스토어 상품 페이지를 지금 준비하고 있습니다. 페이지가 열리면 이 버튼이 곧바로 스마트스토어 결제 화면으로 연결됩니다.";
-    lastFocus = doc.activeElement;
-    modal.hidden = false;
-    var first = modal.querySelector(".modal-x, .btn");
-    if (first) first.focus();
-  }
-  function closeModal() {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  if (modal) {
-    modal.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("[data-close]")) closeModal();
-    });
-    doc.addEventListener("keydown", function (e) {
-      if (modal.hidden) return;
-      if (e.key === "Escape") { closeModal(); return; }
-      if (e.key === "Tab") {
-        var items = modalCard.querySelectorAll('a[href], button:not([disabled])');
-        if (!items.length) return;
-        var first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-  }
-
-  /* ---------- 3. 트랙 탭 전환 ---------- */
   var tabs = Array.prototype.slice.call(doc.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (t) { return doc.getElementById(t.getAttribute("aria-controls")); });
   var TAB_KEYS = ["pro", "beginner"];
