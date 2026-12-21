@@ -67,10 +67,10 @@
 
   <header class="hub-top">
     <a class="mark" href="../" lang="en">SOOFINEDAY <i aria-hidden="true">·</i> LINKS</a>
-    <button class="snd" type="button" data-snd-toggle aria-pressed="true" aria-label="키캡 사운드 끄기">
+    <button class="snd" type="button" data-snd-toggle aria-pressed="false" aria-label="키캡 사운드 켜기">
       <span class="snd-track" aria-hidden="true"><span class="snd-knob"></span></span>
       <span class="snd-label" lang="en">Key Sound</span>
-      <span class="snd-state" data-snd-state aria-hidden="true">ON</span>
+      <span class="snd-state" data-snd-state aria-hidden="true">OFF</span>
     </button>
   </header>
 
@@ -188,8 +188,8 @@
 <script>
 /* KEY DECK — mechanical keycap press + Web Audio "thock" (no external audio) */
 (function () {
-  var ON = true;
-  try { ON = localStorage.getItem("sfd-key-sound") !== "off"; } catch (e) {}
+  /* default: muted — always start with key sound OFF; it only plays after the visitor turns it on */
+  var ON = false;
   var toggle = document.querySelector("[data-snd-toggle]");
   var stateEl = document.querySelector("[data-snd-state]");
   var led = document.querySelector("[data-snd-led]");
