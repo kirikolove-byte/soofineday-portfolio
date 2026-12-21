@@ -609,3 +609,372 @@
     if (video.muted && !reduce && video.paused) safePlay();
   }, { once: true });
 })();
+
+/* HISTORY · FIELD ARCHIVE — "The Singularity" infinite depth slider
+   A tall focus card at centre, side cards scaled down, toned down and softly
+   blurred, sliding out into the edges in one continuous loop. Driven by rAF:
+   hover / keyboard focus / pause button holds the drift, drag scrubs with
+   momentum, clicking a side card brings it to the focus, clicking the focus
+   card opens the preview. prefers-reduced-motion gets a static snap carousel. */
+(function () {
+  "use strict";
+  var block = document.querySelector("[data-ha]");
+  if (!block) return;
+  var doc = document;
+  var stage = block.querySelector("[data-ha-stage]");
+  var rail = block.querySelector("[data-ha-rail]");
+  var items = [].slice.call(block.querySelectorAll("[data-ha-item]"));
+  var cards = items.map(function (li) { return li.querySelector(".ha-card"); });
+  var n = items.length;
+  if (!stage || !rail || n < 2) return;
+
+  var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var reduce = mqReduce.matches;
+
+  /* dots + counter */
+  var dotsWrap = block.querySelector("[data-ha-dots]");
+  var dots = [];
+  if (dotsWrap) {
+    for (var d = 0; d < n; d++) { var dot = doc.createElement("i"); dotsWrap.appendChild(dot); dots.push(dot); }
+  }
+  var curOut = block.querySelector("[data-ha-cur]");
+  var totalOut = block.querySelector("[data-ha-total]");
+  if (totalOut) totalOut.textContent = (n < 10 ? "0" : "") + n;
+
+  /* ---------- preview lightbox ---------- */
+  var lb = doc.getElementById("ha-lightbox");
+  var lbStage = lb ? lb.querySelector(".lb-stage") : null;
+  var lbCap = lb ? lb.querySelector(".ha-lb-cap") : null;
+  var lbClose = lb ? lb.querySelector(".ha-lb-close") : null;
+  var lastFocus = null;
+  function openLb(card) {
+    if (!lb || !lbStage) return;
+    var img = card.querySelector("img");
+    if (!img) return;
+    lastFocus = card;
+    var big = doc.createElement("img");
+    big.src = card.getAttribute("data-src") || img.getAttribute("src");
+    big.alt = img.getAttribute("alt") || "";
+    big.decoding = "async";
+    lbStage.innerHTML = "";
+    lbStage.appendChild(big);
+    if (lbCap) {
+      lbCap.querySelector("b").textContent = card.getAttribute("data-top") || card.getAttribute("data-year") || "";
+      lbCap.querySelector("span").textContent = card.getAttribute("data-cap") || "";
+    }
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    doc.body.style.overflow = "hidden";
+    if (lbClose) { try { lbClose.focus({ preventScroll: true }); } catch (e) { lbClose.focus(); } }
+  }
+  function closeLb() {
+    if (!lb || !lb.classList.contains("open")) return;
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    lbStage.innerHTML = "";
+    doc.body.style.overflow = "";
+    if (lastFocus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  if (lb) {
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || (e.target.closest && e.target.closest(".ha-lb-close"))) closeLb();
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && lb.classList.contains("open")) closeLb();
+    });
+  }
+
+  var pauseBtn = block.querySelector("[data-ha-pause]");
+  var stepBtns = [].slice.call(block.querySelectorAll("[data-ha-step]"));
+  var hint = block.querySelector(".ha-hint");
+
+  /* in-page jump links — native fragment jumps miss the fixed smooth wrapper */
+  function pageTop(el) {
+    var t = 0, node = el;
+    while (node && node !== doc.body) { t += node.offsetTop || 0; node = node.offsetParent; }
+    return t;
+  }
+  doc.querySelectorAll(".hist-jump a[href^='#']").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var el = doc.getElementById(a.getAttribute("href").slice(1));
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({ top: Math.max(0, pageTop(el) - 70), behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---------- reduced motion: static snap carousel ---------- */
+  if (reduce) {
+    block.classList.add("ha-static");
+    if (pauseBtn) pauseBtn.hidden = true;
+    if (hint) hint.textContent = "Swipe · Tap to view";
+    stepBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var w = cards[0] ? cards[0].getBoundingClientRect().width + 14 : 200;
+        stage.scrollBy({ left: (parseInt(b.getAttribute("data-ha-step"), 10) || 1) * w, behavior: "auto" });
+      });
+    });
+    block.addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest(".ha-card") : null;
+      if (card) openLb(card);
+    });
+    /* keep the counter / dots honest while the rail is swiped or stepped */
+    var paintStatic = function () {
+      var sr = stage.getBoundingClientRect();
+      var mid = sr.left + sr.width / 2, best = 0, bestD = 1e9;
+      for (var i = 0; i < n; i++) {
+        var r = cards[i].getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      for (var k = 0; k < n; k++) {
+        cards[k].classList.toggle("is-focus", k === best);
+        if (dots[k]) dots[k].classList.toggle("on", k === best);
+      }
+      if (curOut) curOut.textContent = (best + 1 < 10 ? "0" : "") + (best + 1);
+    };
+    var sRaf = 0;
+    stage.addEventListener("scroll", function () {
+      if (!sRaf) sRaf = requestAnimationFrame(function () { sRaf = 0; paintStatic(); });
+    }, { passive: true });
+    paintStatic();
+    return;
+  }
+
+  /* ---------- live depth slider ---------- */
+  block.classList.add("ha-live");
+
+  var W = 0, spacing = 0;
+  var pos = 0;                       /* continuous focus index (0 .. n) */
+  var lastFocusIdx = -1, lastPaint = NaN;
+  var visible = true, hovered = false, focused = false, kbdMode = false;
+  var paused = false, dragging = false;
+  var snap = null;                   /* { from, to, t0, dur } */
+  var holdUntil = 0;
+  var drag = null, momentum = 0, suppressClick = false;
+  var lastT = 0, raf = 0;
+
+  var GLIDE = 1200;                  /* ms — one smooth glide from card to card */
+  var HOLD = 3000;                   /* ms — rest on the focus card before the next glide */
+
+  function wrapR(r) {
+    r = ((r % n) + n) % n;
+    if (r > n / 2) r -= n;
+    return r;
+  }
+  function mod(x) { return ((x % n) + n) % n; }
+  function currentFocus() { return Math.round(mod(pos)) % n; }
+  function easeInOutCubic(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+
+  function measure() {
+    var card = cards[0];
+    if (!card) return;
+    W = card.offsetWidth || 240;
+    spacing = W * (W < 200 ? 0.95 : 0.975);
+    var h = card.offsetHeight;
+    if (h > 0) stage.style.height = Math.ceil(h + 34) + "px";
+  }
+
+  function paint() {
+    var i, it, r, ar, x, y, scale, rot, op, blur, bright, sat, hide;
+    for (i = 0; i < n; i++) {
+      it = items[i];
+      r = wrapR(i - pos);
+      ar = Math.abs(r);
+      hide = ar > 2.7;
+      if (hide !== (it.getAttribute("aria-hidden") === "true")) {
+        if (hide) it.setAttribute("aria-hidden", "true");
+        else it.removeAttribute("aria-hidden");
+        if (hide) cards[i].setAttribute("tabindex", "-1");
+        else cards[i].removeAttribute("tabindex");
+      }
+      if (hide) {
+        it.style.visibility = "hidden";
+        it.style.opacity = "0";
+        it.style.pointerEvents = "none";
+        continue;
+      }
+      if (it.style.visibility === "hidden") it.style.visibility = "";
+      x = r * spacing;
+      y = Math.min(ar, 2.4) * 4.5;
+      scale = Math.max(0.6, 1 - Math.min(ar, 3) * 0.15);
+      rot = Math.max(-11, Math.min(11, -r * 7.5));
+      op = ar < 1 ? 1 - ar * 0.14 : Math.max(0, 0.86 - (ar - 1) * 0.58);
+      blur = ar <= 0.25 ? 0 : Math.min(2.6, (ar - 0.25) * 1.6);
+      bright = 1 - Math.min(ar, 2.6) * 0.115;
+      sat = 1 - Math.min(ar, 2.6) * 0.14;
+      it.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotateY(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
+      it.style.opacity = op.toFixed(3);
+      it.style.zIndex = String(Math.round(200 - ar * 24));
+      it.style.filter = "brightness(" + bright.toFixed(3) + ") saturate(" + sat.toFixed(3) + ")" + (blur > 0.05 ? " blur(" + blur.toFixed(2) + "px)" : "");
+      it.style.pointerEvents = ar < 1.45 ? "" : "none";
+    }
+    var f = currentFocus();
+    if (f !== lastFocusIdx) {
+      lastFocusIdx = f;
+      for (var k = 0; k < n; k++) {
+        cards[k].classList.toggle("is-focus", k === f);
+        if (k === f) cards[k].setAttribute("aria-current", "true");
+        else cards[k].removeAttribute("aria-current");
+        if (dots[k]) dots[k].classList.toggle("on", k === f);
+      }
+      if (curOut) curOut.textContent = (f + 1 < 10 ? "0" : "") + (f + 1);
+    }
+  }
+
+  function snapTo(idx) {
+    if (!W) return;
+    var delta = wrapR(idx - mod(pos));
+    var dist = Math.abs(delta);
+    if (dist < 0.001) { snap = null; holdUntil = performance.now() + HOLD; return; }
+    var dur = Math.max(340, Math.min(1100, 240 + dist * 420));
+    snap = { from: pos, to: pos + delta, t0: performance.now(), dur: dur };
+    momentum = 0;
+  }
+  function step(dir) {
+    var cur = snap ? snap.to : pos;
+    var target = Math.round(cur) + dir;
+    var delta = wrapR(target - mod(pos));
+    if (Math.abs(delta) < 0.001) delta = dir;
+    var dur = Math.max(420, Math.min(1100, 320 + Math.abs(delta) * 380));
+    snap = { from: pos, to: pos + delta, t0: performance.now(), dur: dur };
+    momentum = 0;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!visible || doc.hidden) { lastT = 0; raf = requestAnimationFrame(frame); return; }
+    var dt = lastT ? Math.min(64, now - lastT) : 16.67;
+    lastT = now;
+    var changed = false;
+
+    if (snap) {
+      var p = Math.min(1, (now - snap.t0) / snap.dur);
+      pos = mod(snap.from + (snap.to - snap.from) * easeInOutCubic(p));
+      if (p >= 1) { snap = null; holdUntil = now + HOLD; }
+      changed = true;
+    } else if (dragging && drag) {
+      /* pos was moved in pointermove; the glide snaps to rest on release */
+    } else if (!paused && !hovered && !focused && now >= holdUntil) {
+      /* begin the next glide — the endless loop, one card per cycle */
+      snap = { from: pos, to: pos + 1, t0: now, dur: GLIDE };
+      momentum = 0;
+    }
+
+    if (changed || pos !== lastPaint) { paint(); lastPaint = pos; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* pause / play */
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", function () {
+      paused = !paused;
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.setAttribute("aria-label", paused ? "자동 흐름 다시 시작" : "자동 흐름 일시정지");
+      var t = pauseBtn.querySelector(".ha-pause-txt");
+      if (t) t.textContent = paused ? "Paused" : "Motion on";
+    });
+  }
+
+  /* step arrows */
+  stepBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      step(parseInt(b.getAttribute("data-ha-step"), 10) || (b.classList.contains("ha-prev") ? -1 : 1));
+    });
+  });
+
+  /* hover / focus hold */
+  stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
+  stage.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hovered = false; });
+  block.addEventListener("focusin", function () { if (kbdMode) focused = true; });
+  block.addEventListener("focusout", function (e) { if (!block.contains(e.relatedTarget)) focused = false; });
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" || e.key === "ArrowLeft" || e.key === "ArrowRight") kbdMode = true;
+  }, true);
+  block.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  });
+
+  /* drag to scrub */
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    kbdMode = false;
+    drag = { id: e.pointerId, x: e.clientX, t: performance.now(), moved: 0, active: false, vel: 0 };
+    momentum = 0; snap = null;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var now = performance.now();
+    var dx = e.clientX - drag.x;
+    var dt = Math.max(1, now - drag.t);
+    drag.x = e.clientX; drag.t = now;
+    if (!drag.active) {
+      drag.moved += Math.abs(dx);
+      if (drag.moved > 6) {
+        drag.active = true; dragging = true; block.classList.add("is-dragging");
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    if (drag.active) {
+      pos = mod(pos - dx / spacing);
+      drag.vel = (-dx / spacing) / dt * 1000;   /* cards per second */
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    if (drag.active) {
+      dragging = false;
+      block.classList.remove("is-dragging");
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 80);
+      var v = Math.max(-6, Math.min(6, drag.vel));
+      var cand = pos + v * 0.18;
+      var delta = wrapR(Math.round(cand) - mod(pos));
+      var dur = Math.max(280, Math.min(760, 220 + Math.abs(delta) * 260));
+      snap = { from: pos, to: pos + delta, t0: performance.now(), dur: dur };
+      momentum = 0;
+    }
+    drag = null;
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  /* click: side card → focus it · focus card → open preview */
+  block.addEventListener("click", function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); return; }
+    var card = e.target.closest ? e.target.closest(".ha-card") : null;
+    if (!card) return;
+    var idx = cards.indexOf(card);
+    if (idx < 0) return;
+    var r = wrapR(idx - pos);
+    if (Math.abs(r) < 0.5) {
+      if (snap) { snapTo(idx); return; }
+      openLb(card);
+    } else {
+      snapTo(idx);
+    }
+  }, true);
+
+  /* visibility + resize */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible = en.isIntersecting; });
+    }, { rootMargin: "160px 0px" }).observe(stage);
+  }
+  var rsT;
+  window.addEventListener("resize", function () {
+    clearTimeout(rsT);
+    rsT = setTimeout(function () { measure(); repaint(); }, 140);
+  });
+
+  function repaint() { paint(); lastPaint = pos; }
+  measure();
+  repaint();
+  holdUntil = performance.now() + 1400;   /* let the first card settle before the loop starts */
+  raf = requestAnimationFrame(frame);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measure(); repaint(); });
+  window.addEventListener("load", function () { measure(); repaint(); });
+})();

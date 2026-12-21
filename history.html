@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=4.9">
+<link rel="stylesheet" href="style.css?v=5.0">
 <script>
   (function(){try{var t=localStorage.getItem('sfd-theme');if(t==='noir'||t==='cream')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
@@ -107,6 +107,7 @@
       <p class="hist-lead">디자인과 브랜드에서 시작해 영상과 취업 컨설팅, 그리고 생성형 AI 교육으로 왔습니다. 그동안 남은 기록을 연도별로 정리했습니다.</p>
       <nav class="hist-jump" aria-label="연도 바로가기">
         <a href="#site-history">Site</a>
+        <a href="#field-archive">Archive</a>
         <a href="#y2027">2027</a>
         <a href="#y2026">2026</a>
         <a href="#y2018">2018–2026</a>
@@ -244,7 +245,7 @@
             <div class="fl-node-txt">
               <span class="fl-chip" lang="en">Stage 03</span>
               <h4>Color &amp; Edit</h4>
-              <p class="fl-tool">DaVinci LUT · VLLO · CapCut</p>
+              <p class="fl-tool">DaVinci LUT · VLLO</p>
               <p class="fl-desc">색보정 · 컷 편집 · 사운드</p>
             </div>
             <figure class="fl-thumb"><img src="assets/leo-ig-hyrox_world.jpg" alt="LEO HYROX 영상 썸네일" loading="lazy" decoding="async"></figure>
@@ -324,8 +325,7 @@
             <ul>
               <li><b>Kling 4.5</b><span>영상 생성</span></li>
               <li><b>DaVinci Resolve Studio</b><span>색보정 · LUT</span></li>
-              <li><b>VLLO</b><span>모바일 영상 편집</span></li>
-              <li><b>CapCut</b><span>컷 편집 · 자막</span></li>
+              <li><b>VLLO</b><span>모바일 컷 편집 · 자막</span></li>
             </ul>
           </div>
           <div class="hs-stack-col">
@@ -360,6 +360,124 @@
   <!-- YEARS -->
   <section class="hist-body on-light" data-bg="paper" data-fg="light">
     <div class="wrap">
+
+      <!-- ============ FIELD ARCHIVE · The Singularity — infinite depth slider ============ -->
+      <div class="ha-block" id="field-archive" data-ha>
+        <div class="ha-head">
+          <div class="ha-head-copy">
+            <span class="ha-kicker"><i aria-hidden="true"></i>Field Archive · The Singularity</span>
+            <h2 class="ha-title" lang="en">The Singularity <span>2018 — 2027</span></h2>
+            <p class="ha-lead">히스토리 곳곳에서 남은 컷을 작은 카드로 아카이빙했습니다. 가운데 카드를 중심으로 기록이 천천히 흐르고, 카드를 누르거나 좌우로 끌어 원하는 장면을 가운데 세울 수 있습니다.</p>
+          </div>
+          <div class="ha-ctrl" role="group" aria-label="아카이브 넘김 제어">
+            <button class="ha-btn ha-prev" type="button" data-ha-step="-1" aria-label="이전 기록 보기">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.6 5.6 8.2 12l6.4 6.4"/></svg>
+            </button>
+            <button class="ha-btn ha-pause" type="button" data-ha-pause aria-pressed="false" aria-label="자동 흐름 일시정지">
+              <span class="ha-pause-ico" aria-hidden="true"><i></i><i></i></span>
+              <span class="ha-pause-txt" lang="en">Motion on</span>
+            </button>
+            <button class="ha-btn ha-next" type="button" data-ha-step="1" aria-label="다음 기록 보기">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 5.6 15.8 12l-6.4 6.4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="ha-stage" data-ha-stage>
+          <ul class="ha-rail" data-ha-rail aria-label="히스토리 아카이브 카드">
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/gallery/case-01.jpg" data-year="2018" data-top="2018 · 삼오정" data-cap="삼오정 · 다시, 50년 브랜드 세팅">
+                <span class="ha-top"><b>2018</b><i>·</i><span>삼오정</span></span>
+                <span class="ha-frame"><img src="assets/gallery/case-01.jpg" alt="삼오정 100 다시, 50년 리브랜딩 그래픽" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">다시, 50년 브랜드 세팅</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/manok-mockup-cabbage.jpg" data-year="2021" data-top="2021 · 만옥" data-cap="만옥(MANOK) · 장아찌 패키지·마케팅 자료">
+                <span class="ha-top"><b>2021</b><i>·</i><span>만옥</span></span>
+                <span class="ha-frame"><img src="assets/manok-mockup-cabbage.jpg" alt="만옥 장아찌 Cabbage 파우치 패키지 목업" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">패키지·마케팅 자료</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/poster-sundeok.jpg" data-year="2022" data-top="2022 · 피란수도" data-cap="부산, 피란수도 영상공모전 · 『순덕이 아버지의 약속』 수상">
+                <span class="ha-top"><b>2022</b><i>·</i><span>피란수도</span></span>
+                <span class="ha-frame"><img src="assets/poster-sundeok.jpg" alt="부산 피란수도 영상공모전 수상작 『순덕이 아버지의 약속』 포스터" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">『순덕이 아버지의 약속』</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/gallery/kra-01-session.jpg" data-year="2023" data-top="2023 · 마사회" data-cap="한국마사회 · 근골격계질환 예방 프로그램 운영">
+                <span class="ha-top"><b>2023</b><i>·</i><span>마사회</span></span>
+                <span class="ha-frame"><img src="assets/gallery/kra-01-session.jpg" alt="한국마사회 근골격계질환 예방 프로그램 세션 현장" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">근골격계질환 예방 프로그램</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/poster-citybeat.jpg" data-year="2024" data-top="2024 · KOSAC" data-cap="KOSAC 영상 콘텐츠 챌린지 · 『City Beat』 파이널리스트">
+                <span class="ha-top"><b>2024</b><i>·</i><span>KOSAC</span></span>
+                <span class="ha-frame"><img src="assets/poster-citybeat.jpg" alt="KOSAC 영상 콘텐츠 챌린지 파이널리스트 『City Beat』 포스터" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">『City Beat』 파이널리스트</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/gallery/jecheon-03.jpg" data-year="2024" data-top="2024 · KBL 제천컵" data-cap="2024–2025 KBL 제천컵 프로농구대회 · 경기장 공간 연출·대형 그래픽">
+                <span class="ha-top"><b>2024</b><i>·</i><span>KBL 제천컵</span></span>
+                <span class="ha-frame"><img src="assets/gallery/jecheon-03.jpg" alt="KBL 제천컵 프로농구대회 경기장 백드롭 그래픽과 코트 연출" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">경기장 공간 연출·그래픽</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card is-contain" type="button" data-ha-open data-src="assets/leo-ig-hyrox_world.jpg" data-year="2026" data-top="2026 · 하이록스" data-cap="레오 하이록스 · HYROX 브랜드 SNS 카드뉴스">
+                <span class="ha-top"><b>2026</b><i>·</i><span>하이록스</span></span>
+                <span class="ha-frame"><img src="assets/leo-ig-hyrox_world.jpg" alt="레오 하이록스 HYROX 브랜드 SNS 카드뉴스 — 하이록스, 전 세계가 주목하는 이유" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">HYROX 브랜드 SNS</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/smj-ig-chobok.jpg" data-year="2026" data-top="2026 · 삼오정" data-cap="1963 삼오정 · 삼계탕 먹는 날 초복 카드뉴스">
+                <span class="ha-top"><b>2026</b><i>·</i><span>삼오정</span></span>
+                <span class="ha-frame"><img src="assets/smj-ig-chobok.jpg" alt="삼오정 2026 초복 7월 15일 삼계탕 먹는 날 카드뉴스" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">삼계탕 먹는 날 · 초복</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/gallery/simcheong-cut01.jpg" data-year="2026" data-top="2026 · 심청전" data-cap="AI 영상 『심청전』 스틸컷">
+                <span class="ha-top"><b>2026</b><i>·</i><span>심청전</span></span>
+                <span class="ha-frame"><img src="assets/gallery/simcheong-cut01.jpg" alt="AI 영상 『심청전』 스틸컷 — 아버지와 심청" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">AI 영상 스틸컷</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/gallery/gambas-start-720x1280.jpg" data-year="2026" data-top="2026 · 감바스" data-cap="홍새우 감바스 AI 커머셜 · 시작 프레임">
+                <span class="ha-top"><b>2026</b><i>·</i><span>감바스</span></span>
+                <span class="ha-frame" style="--ha-pos:50% 42%"><img src="assets/gallery/gambas-start-720x1280.jpg" alt="홍새우 감바스 AI 커머셜 시작 프레임 — 새우와 레몬" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">홍새우 감바스 커머셜</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/dongseo-oneday-169-poster.jpg" data-year="2026" data-top="2026 · 동서대 특강" data-cap="동서대학교 생성형 AI 특강 현장">
+                <span class="ha-top"><b>2026</b><i>·</i><span>동서대 특강</span></span>
+                <span class="ha-frame"><img src="assets/dongseo-oneday-169-poster.jpg" alt="동서대학교 생성형 AI 특강 수업 현장" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">생성형 AI 특강 현장</span>
+              </button>
+            </li>
+            <li class="ha-slot" data-ha-item>
+              <button class="ha-card" type="button" data-ha-open data-src="assets/poster-senior.jpg" data-year="2027" data-top="2027 · 시니어 AI" data-cap="동서대학교 시니어 AI 강사 양성 프로그램 · 2027.01">
+                <span class="ha-top"><b>2027</b><i>·</i><span>시니어 AI</span></span>
+                <span class="ha-frame"><img src="assets/poster-senior.jpg" alt="동서대학교 시니어 AI 강사 양성 프로그램 포스터" loading="lazy" decoding="async" draggable="false"></span>
+                <span class="ha-cap">시니어 AI 강사 양성 과정</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ha-foot">
+          <span class="ha-count" aria-hidden="true"><b data-ha-cur>01</b> / <span data-ha-total>12</span></span>
+          <div class="ha-dots" data-ha-dots aria-hidden="true"></div>
+          <span class="ha-hint" lang="en">Drag · Click · Hover to pause</span>
+        </div>
+      </div>
 
       <div class="hy" id="y2027">
         <span class="hy-year">2027</span>
@@ -680,7 +798,14 @@
 
 </main>
 
-<script src="script.js?v=3" defer></script>
+<div class="lightbox ha-lightbox" id="ha-lightbox" role="dialog" aria-modal="true" aria-label="아카이브 사진 크게 보기" aria-hidden="true">
+  <button class="lb-close ha-lb-close" type="button" aria-label="닫기">Close</button>
+  <figure class="ha-lb-fig">
+    <div class="lb-stage"></div>
+    <figcaption class="ha-lb-cap"><b></b><span></span></figcaption>
+  </figure>
+</div>
+<script src="script.js?v=4" defer></script>
 <script src="/sfd-stats.js" defer></script>
 </body>
 </html>
