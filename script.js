@@ -591,10 +591,27 @@
   });
 
   /* default: muted loop — enforce even if the browser restored something */
+  video.defaultMuted = true;
   video.muted = true;
+  video.setAttribute("muted", "");
   applyVolume();
   paint();
   if (reduce) { try { video.pause(); } catch (e) {} }
+
+  /* Chrome only allows autoplay for a muted video and often holds it until it
+     has data; nudge playback now, on every media-ready event and when the page
+     returns from the back/forward cache or a background tab. */
+  function nudge() {
+    if (reduce) return;
+    if (video.muted && video.paused) safePlay();
+  }
+  if (!reduce) safePlay();
+  ["loadedmetadata", "loadeddata", "canplay"].forEach(function (ev) {
+    video.addEventListener(ev, nudge);
+  });
+  window.addEventListener("pageshow", nudge);
+  window.addEventListener("focus", nudge);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) nudge(); });
 
   if ("IntersectionObserver" in window && hero) {
     var io = new IntersectionObserver(function (entries) {
@@ -605,9 +622,9 @@
     }, { threshold: 0.06 });
     io.observe(hero);
   }
-  video.addEventListener("canplay", function () {
-    if (video.muted && !reduce && video.paused) safePlay();
-  }, { once: true });
+  /* the hero is at the top of the page, so try at once when the DOM is parsed too */
+  if (!reduce) safePlay();
+  window.addEventListener("load", nudge);
 })();
 
 /* HISTORY · FIELD ARCHIVE — "The Singularity" infinite depth slider
