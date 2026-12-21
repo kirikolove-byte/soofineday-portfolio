@@ -725,6 +725,162 @@
     </div>
   </section>
 
+  <!-- 03C SKILL ARCHIVE (갤러리 바로 아래 · 경성대 바이브코딩·AI 실무 스킬 6) -->
+  <section class="skillarch on-light" id="skill-archive" data-bg="paper" data-fg="light">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="micro">03 — Skill Archive</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="micro">06 Skills · Vibe Coding &amp; AI</span>
+      </div>
+      <h2 class="skl-h" lang="en">
+        <span class="ln"><span>Made with AI,</span></span>
+        <span class="ln"><span><span class="skl-dim">shipped</span> by hand.</span></span>
+      </h2>
+      <p class="skl-deck rv">비개발자·디자이너 출신 AI 디렉터가 실제로 만들고 운영 중인 여섯 가지 실무 스킬. 썸네일로 한눈에 보고, 각 스킬의 결과물과 방식을 바로 읽습니다.</p>
+      <ul class="skl-stats rv" aria-label="숫자로 보기">
+        <li><b>11</b> 라이브 웹페이지</li>
+        <li><b>94</b> GitHub 커밋 (2026-12-13~21)</li>
+        <li><b>10</b> 노션 학습 자료 · 약 12만 자</li>
+        <li><b>10</b>장 카드뉴스 하네스 렌더</li>
+        <li><b>2</b> AI 영상 공모전 출품</li>
+        <li><b>3</b> 수상·선정</li>
+      </ul>
+
+      <ol class="skl-grid">
+        <li class="skl-cell rv" style="--d:0">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-01.jpg" alt="soofineday.com 메인 화면 — Soofineday 타이틀과 작업 썸네일, 20 selected works" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">01 — Vibe Coding</span>
+              <h3 class="skl-name">바이브 코딩</h3>
+              <p class="skl-def">자연어 지시만으로 웹사이트의 설계·마크업·스타일·모션·검증을 끝까지 진행하고, GitHub Pages와 커스텀 도메인으로 배포합니다.</p>
+              <ul class="skl-list">
+                  <li><b>만든 것</b> — 공식 포트폴리오 <strong>soofineday.com</strong> — Lobby·Desk·Showroom·Studio·Awards·Archive·Opinion·Inquiry 8개 섹션 메인과 연혁, 칼럼, 링크 허브, 웹진형 갤러리(case-01~06), 클래스 랜딩(class.html).</li>
+                  <li><b>방식</b> — 프레임워크 없이 순수 HTML/CSS/JS. <code>style.css</code>의 <code>:root</code> 토큰으로 색·타이포·한글 조판을 한 곳에서 관리하고, <code>script.js</code> 단일 rAF 루프로 스크롤과 모션을 처리합니다.</li>
+                  <li><b>검증과 배포</b> — 배포 전 동작·접근성·모바일 오버플로 자동 검증 스크립트와 섹션별 스크린샷으로 확인한 뒤 GitHub Pages로 올립니다. 공개 저장소 <strong>kirikolove-byte/soofineday-portfolio</strong>.</li>
+                  <li><b>결과물</b> — soofineday.com · class.html · links/ · history.html</li>
+              </ul>
+              <p class="skl-links"><a href="https://soofineday.com" target="_blank" rel="noopener">soofineday.com</a> · <a href="https://soofineday.com/class.html" target="_blank" rel="noopener">class.html</a> · <a href="https://github.com/kirikolove-byte/soofineday-portfolio" target="_blank" rel="noopener">GitHub</a></p>
+            </div>
+          </article>
+        </li>
+        <li class="skl-cell rv" style="--d:70">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-02.jpg" alt="수파인데이 카드뉴스 하네스 No.001 렌더 결과 — 10장 1080×1350 카드뉴스와 검수 보드" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">02 — Workflow Automation</span>
+              <h3 class="skl-name">워크플로우 자동화</h3>
+              <p class="skl-def">반복해서 하는 콘텐츠·조사 작업을 규칙서(SKILL.md · AGENTS.md)와 스크립트, 검수 게이트가 있는 파이프라인으로 고정해 같은 품질로 반복 생산합니다.</p>
+              <ul class="skl-list">
+                  <li><b>youtube-transcript</b> — 유튜브·쇼츠·릴스·틱톡 링크를 받아쓰기해 메타데이터 헤더가 붙은 <strong>.md/.txt 대본</strong>으로 뽑습니다. 자막 API 즉시 추출 → yt-dlp 보강 → 로컬 Whisper 폴백.</li>
+                  <li><b>카드뉴스 하네스 4단계</b> — ① 기획·훅 3안 컨펌(사람의 답 전에는 렌더하지 않음) → ② 원고 고정 + 톤·분량 자동 검사 → ③ 10장 1080×1350 렌더 → ④ 넘침 자동 감지·검수 후 발행.</li>
+                  <li><b>사람 게이트</b> — 승인 지점(훅 컨펌, 발행)과 자동 검수 지점을 분리해, 자동화가 사람 대신 결정하지 않도록 설계했습니다.</li>
+                  <li><b>결과물</b> — 스킬 규칙서 · 파이프라인 스크립트 · 카드뉴스 10장 렌더 보드</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="skl-cell rv" style="--d:140">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-03.jpg" alt="시니어 AI 강사 양성 프로그램 공식 포스터 — The Role of EXPERIENCE in the AI Era" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">03 — No-code Archive</span>
+              <h3 class="skl-name">노코드 데이터·리서치 아카이빙</h3>
+              <p class="skl-def">유튜브·스레드·논문·인스타 링크와 강의 자료를 읽고 요약해 노션 데이터베이스·학습 노트·커리큘럼·교안으로 다시 쓸 수 있게 구조화합니다.</p>
+              <ul class="skl-list">
+                  <li><b>AI 학습 노트 아카이브</b> — 링크로 받은 레퍼런스를 주제·인사이트·출처가 붙은 카드로 쌓는 노션 아카이브. 같은 워크스페이스에서 강연 소재와 커리큘럼으로 다시 꺼내 씁니다.</li>
+                  <li><b>8주차 마스터 학습자료</b> — 마스터 1 + 주차별 8 + 전문용어집 1 = 노션 페이지 10개, 약 <strong>12만 자</strong>. 용어 33개를 원어·비유·정의·수업 예시로 정리했습니다.</li>
+                  <li><b>시니어 AI 강사 양성 프로그램 교안</b> — 2027-01-04~29 · 12회 36시간. 본 교안 47쪽, 배포용 프롬프트집 7쪽, 발표자노트 32장 PPTX(노트 19,002자), 모바일 앱 가이드 8쪽 PDF.</li>
+                  <li><b>원칙</b> — 데이터는 JSON·표·노션 DB로. 용어집 → 주차별 커리큘럼 → 90분 교안 → 특강 순서로 같은 자료를 재사용합니다.</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="skl-cell rv" style="--d:0">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-04.jpg" alt="동서대 생성형 AI 특강 교안 슬라이드 — 무드보드 → 프롬프트, 공식은 한 줄입니다" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">04 — Multi-AI Directing</span>
+              <h3 class="skl-name">멀티 AI 에이전트 디렉팅</h3>
+              <p class="skl-def">클로드·제미나이·뮤즈·클링·매그니픽·다빈치 리졸브를 하나의 제작 팀처럼 역할을 나누고, 프롬프트·품질 기준·승인 지점을 설계해 디렉팅합니다.</p>
+              <ul class="skl-list">
+                  <li><b>역할 분업</b> — 계획·대본·프롬프트·검증·문서화 Claude / 이미지·영상 Gemini(나노바나나·Veo)·Meta Muse·Kling·Magnific(Seedance)·Dreamina / 더빙 클로바더빙·모두보이스 / 편집·색보정·업스케일 DaVinci Resolve Studio.</li>
+                  <li><b>분업 사례</b> — 공모전 제작 중 Magnific 크레딧이 소진되자 컷별로 Gemini Flow 등 대체 영상 모델로 갈아타 완성했습니다. 프로젝트마다 도구를 나눠 크레딧·사용 한도 리스크를 분산합니다.</li>
+                  <li><b>프롬프트·품질 기준</b> — 목적·대상·형식·제약·검증 기준의 5요소와 6블록 구조화 프롬프팅, <strong>[색감] + [빛] + [구도] + [질감] + [금지]</strong> 한 줄 공식. 생성물은 수정 프롬프트로 다시 돌립니다.</li>
+                  <li><b>교차 검토</b> — 같은 산출물을 복수 모델에 맡겨 블라인드로 비교하고 합의된 내용만 채택합니다. 학생 평가는 4단계 100점 루브릭.</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="skl-cell rv" style="--d:70">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-05.jpg" alt="2026 부산 미래 직업·평생교육 AI 영상 공모전 출품작 《갈매기가 앉은 자리》 포스터" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">05 — Generative Media</span>
+              <h3 class="skl-name">생성형 미디어 파이프라인</h3>
+              <p class="skl-def">기획·대본부터 키프레임·영상·더빙·자막·편집·업스케일·인쇄까지, AI 툴 체인을 하나의 파이프라인으로 엮어 규격에 맞는 결과물을 완성합니다.</p>
+              <ul class="skl-list">
+                  <li><b>AI 영상 공모전 출품 2편</b> — 2026 부산 미래 직업·평생교육 AI 영상 공모전 접수 — 《갈매기가 앉은 자리》(B-LiFE · 53.35초 · 1080p · 60fps · 자막본), 《바다밭 할머니와 풍력 손자》(58.5초 · 4K).</li>
+                  <li><b>수상·선정 3편</b> — 《주식회사 용궁 : 별주부들의 특별한 출장》(2022 제4회 예천국제스마트폰영화제 장려상) · 《순덕이 아버지의 약속》(피란수도 부산유산 영상콘테스트 특별상) · 《City Beat : Urban Pulse》(2024 KOSAC).</li>
+                  <li><b>브랜드 콘텐츠·인쇄물</b> — 레오 하이록스 브랜드 콘텐츠(사진·루프 영상), 시니어 AI 강사 양성 프로그램 300dpi 공식 포스터(시안 4종 PSD), 화이트×블랙 명함 4종.</li>
+                  <li><b>툴 체인</b> — 기획·대본 Claude → 이미지 Gemini 나노바나나·Magnific → 영상 Kling·Seedance·Veo·Dreamina → 더빙 클로바더빙·모두보이스 → 컷 편집 CapCut·VLLO → 색보정·업스케일 Resolve Studio.</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="skl-cell rv" style="--d:140">
+          <article class="skl-card">
+            <figure class="skl-thumb">
+              <img src="assets/skills/skill-06.jpg" alt="아이패드 스트림덱 웹 컨트롤러 — 5개 탭과 실시간 상태 패널, 클로드 사용량과 CPU·RAM·SSD 게이지" width="1600" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <div class="skl-body">
+              <span class="skl-no">06 — Interactive & Hardware</span>
+              <h3 class="skl-name">실무형 인터랙티브 툴·하드웨어 연동</h3>
+              <p class="skl-def">맥북의 로컬 웹서버와 아이패드 사파리 ‘홈 화면에 추가’로 구형 아이패드를 스트림덱·대시보드로 바꾸고, 실물 Stream Deck NEO와 미니앱까지 직접 만듭니다.</p>
+              <ul class="skl-list">
+                  <li><b>아이패드 스트림덱</b> — 가로 화면 기준 5개 탭(메인·영상편집·AI툴·시스템·폴더), 88px 키캡. Claude 사용량, CPU·RAM·SSD·전원·네트워크, 해운대 날씨, 사진 액자, 잠자기 방지를 실시간 표시합니다.</li>
+                  <li><b>실물 Stream Deck NEO</b> — 3D 키캡 아이콘 30종 세트를 제작하고, 3페이지에 피클(ㅎ) 버튼을 추가했습니다.</li>
+                  <li><b>피클 미니앱 9종</b> — 12월 일정 보드 · 여행 트래커 · 구독·결제 대시보드 · AI 프롬프트 모음 · 특강 보드 · AI 학습 노트 · 취향 노트 · 레퍼런스 색감 스튜디오 · 캐릭터 셋팅 시트.</li>
+                  <li><b>하드웨어 연동 방식</b> — 맥북 Air 로컬 웹서버 + 사파리 PWA(홈 화면에 추가). 전용 앱 없이 구형 태블릿에서도 돌아가고, 디바이스·스케줄 자동화와 이어집니다.</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+
+      <div class="skl-map rv">
+        <div class="skl-map-h">
+          <h3>경성대학교 담당 예정 교과목 연계</h3>
+          <span lang="en">Course Map · 2027</span>
+        </div>
+        <div class="skl-tablewrap">
+          <table class="skl-table">
+            <thead>
+              <tr><th>담당 예정 교과목</th><th>학기 · 시수</th><th>연계 스킬</th><th>강의 적용 포인트</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>글로컬대학사업단 · AIPI실무실습(1)</td><td>2027-1 · 3시수 이론+실기</td><td>01 바이브 코딩 · 05 생성형 미디어 파이프라인</td><td>2~4주차 프롬프트 구조·검증 → 5~9주차 이미지·영상·음성·자막 → 10주차 랜딩페이지 바이브 코딩 → 11~12주차 미니앱·에이전트 → 15주차 개인 포트폴리오</td></tr>
+            <tr><td>글로컬대학사업단 · AIPI실무실습2</td><td>2027-2 · 3시수 이론+실기</td><td>02 워크플로우 자동화 · 04 멀티 AI 에이전트 디렉팅</td><td>11주차 에이전트 자동화 파이프라인 + QA 로그 → 14주차 1페이지 케이스 스터디 → 15주차 쇼케이스</td></tr>
+            <tr><td>앵커사업단 · AI엔지니어링</td><td>2027-1 · 3시수 이론+실습</td><td>02 워크플로우 자동화 · 03 노코드 데이터·리서치 아카이빙</td><td>8주 마스터 학습자료 그대로: 2주차 데이터·JSON → 3주차 API 연동 → 5주차 Tool Use·MCP → 6주차 에이전트·하네스 → 7주차 Eval·보안</td></tr>
+            <tr><td>앵커사업단 · AI플랫폼프로젝트(캡스톤디자인)</td><td>2027-2 · 3시수 실습</td><td>04 멀티 AI 에이전트 디렉팅 · 06 실무형 인터랙티브 툴·하드웨어 연동</td><td>8주차 캡스톤 구조(문제 → 아키텍처 → 데이터 → 평가 → 데모), 100점 4단계 루브릭, 3분 데모 체크리스트, 오프라인 폴백</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 04 SKILLS -->
   <section class="skills on-light" id="skills" data-bg="paper2" data-fg="light">
     <div class="wrap">
@@ -1333,5 +1489,6 @@
   <div class="lb-stage"></div>
 </div>
 <script src="script.js?v=2" defer></script>
+<script src="/sfd-stats.js" defer></script>
 </body>
 </html>

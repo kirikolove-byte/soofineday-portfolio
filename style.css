@@ -1607,3 +1607,115 @@ html[data-theme="noir"] .op-fig{background:rgba(247,243,236,.022)}
   .gal-thumb--soon::before{inset:6px}
   .gal-soon-en{letter-spacing:.18em}
 }
+
+/* ---------- 16B. SKILL ARCHIVE — 갤러리 아래 6가지 바이브코딩·AI 스킬 ---------- */
+.skillarch{
+  padding:clamp(64px,10svh,128px) 0 clamp(76px,11svh,140px);
+  background:var(--paper);border-top:1px solid var(--line);
+}
+.skl-h{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(30px,min(5.2vw,7svh),70px);line-height:1.08;letter-spacing:-.02em;
+}
+.skl-h .skl-dim{color:var(--accent)}
+.skl-deck{
+  margin:clamp(14px,2svh,22px) 0 0;max-width:60ch;
+  font-size:var(--body);line-height:1.72;color:var(--ink-70);word-break:keep-all;
+}
+.skl-stats{
+  list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;
+  margin:clamp(16px,2.4svh,24px) 0 0;padding:0;
+}
+.skl-stats li{
+  display:inline-flex;align-items:baseline;gap:.45em;padding:8px 14px;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--paper-3);
+  font-size:clamp(11.5px,.62vw + .32vh,13px);font-weight:600;color:var(--ink-70);letter-spacing:.01em;
+}
+.skl-stats b{font-family:var(--latin-ui);font-size:1.12em;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.skl-grid{
+  list-style:none;margin:clamp(30px,5svh,56px) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:clamp(16px,2.6vw,36px);row-gap:clamp(28px,4.6svh,52px);
+}
+.skl-cell.rv{transition-delay:calc(var(--d,0) * 1ms)}
+.skl-card{
+  display:flex;flex-direction:column;height:100%;
+  background:var(--paper-3);border:1px solid var(--line);
+  transition:border-color .35s var(--ease);
+}
+.skl-thumb{
+  margin:0;aspect-ratio:16/10;overflow:hidden;
+  background:var(--paper-2);border-bottom:1px solid var(--line);
+}
+.skl-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+@media (hover:hover){
+  .skl-card:hover .skl-thumb img{transform:scale(1.035)}
+  .skl-card:hover{border-color:var(--line-strong)}
+}
+.skl-body{
+  display:flex;flex-direction:column;gap:.55em;
+  padding:clamp(16px,1.7vw,24px) clamp(16px,1.7vw,24px) clamp(18px,1.9vw,26px);
+}
+.skl-no{
+  font-family:var(--latin-ui);font-size:var(--micro);font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+}
+.skl-name{
+  margin:0;font-size:clamp(19px,1.6vw,25px);font-weight:700;
+  letter-spacing:-.025em;line-height:1.3;word-break:keep-all;
+}
+.skl-def{
+  margin:0;font-size:clamp(13px,.8vw + .34vh,14.5px);line-height:1.68;
+  color:var(--ink-70);word-break:keep-all;
+}
+.skl-list{
+  list-style:none;margin:.35em 0 0;padding:.85em 0 0;border-top:1px solid var(--line);
+  display:grid;gap:.55em;
+}
+.skl-list li{
+  position:relative;padding-left:1.05em;
+  font-size:clamp(12.5px,.76vw + .3vh,13.8px);line-height:1.64;
+  color:var(--ink-70);word-break:keep-all;
+}
+.skl-list li::before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);
+}
+.skl-list b{color:var(--ink);font-weight:600}
+.skl-list code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.92em;background:var(--paper-2);padding:1px 5px;border-radius:3px;
+}
+.skl-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:.2em 0 0}
+.skl-links a{
+  font-size:12.5px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--accent);padding-bottom:1px;
+  transition:color .25s var(--ease);
+}
+@media (hover:hover){ .skl-links a:hover{color:var(--accent)} }
+
+/* course map */
+.skl-map{margin-top:clamp(34px,5svh,60px);border-top:1px solid var(--line-strong)}
+.skl-map-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 4px;padding-top:14px}
+.skl-map-h h3{margin:0;font-size:clamp(18px,1.6vw,24px);font-weight:700;letter-spacing:-.02em}
+.skl-map-h span{
+  font-family:var(--latin-ui);font-size:var(--micro);font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-45);
+}
+.skl-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.skl-table{width:100%;min-width:760px;border-collapse:collapse;margin-top:10px;font-size:clamp(12.5px,.72vw + .3vh,13.8px);line-height:1.6}
+.skl-table th{
+  text-align:left;font-family:var(--latin-ui);font-size:var(--micro);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45);
+  padding:10px 14px 10px 0;border-bottom:1px solid var(--line-strong);vertical-align:bottom;white-space:nowrap;
+}
+.skl-table td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-70);word-break:keep-all}
+.skl-table td:first-child{color:var(--ink);font-weight:600}
+@media (max-width:60em){
+  .skl-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,2.4vw,28px);row-gap:clamp(24px,4svh,40px)}
+}
+@media (max-width:34em){
+  .skl-grid{grid-template-columns:1fr;row-gap:22px}
+  .skl-name{font-size:18.5px}
+  .skl-stats li{font-size:11px;padding:7px 12px}
+}
