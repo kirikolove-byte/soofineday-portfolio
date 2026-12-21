@@ -612,10 +612,13 @@
 
 /* HISTORY · FIELD ARCHIVE — "The Singularity" infinite depth slider
    A tall focus card at centre, side cards scaled down, toned down and softly
-   blurred, sliding out into the edges in one continuous loop. Driven by rAF:
-   hover / keyboard focus / pause button holds the drift, drag scrubs with
-   momentum, clicking a side card brings it to the focus, clicking the focus
-   card opens the preview. prefers-reduced-motion gets a static snap carousel. */
+   blurred, sliding out into the edges in one continuous loop. Positions are
+   computed circularly (wrapR), so the left and right slots are always filled —
+   even on card 12/12 the ring continues with 01 and 02. Driven by rAF: hover /
+   keyboard focus / pause button holds the glide, drag scrubs, clicking a side
+   card brings it to the focus, clicking the focus card opens the preview.
+   prefers-reduced-motion keeps the same circular depth layout but drops the
+   automatic glide — a static carousel moved only by the visitor. */
 (function () {
   "use strict";
   var block = document.querySelector("[data-ha]");
@@ -703,46 +706,13 @@
     });
   });
 
-  /* ---------- reduced motion: static snap carousel ---------- */
+  /* ---------- circular depth slider (auto glide unless reduced motion) ---------- */
+  block.classList.add("ha-live");
   if (reduce) {
     block.classList.add("ha-static");
     if (pauseBtn) pauseBtn.hidden = true;
-    if (hint) hint.textContent = "Swipe · Tap to view";
-    stepBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var w = cards[0] ? cards[0].getBoundingClientRect().width + 14 : 200;
-        stage.scrollBy({ left: (parseInt(b.getAttribute("data-ha-step"), 10) || 1) * w, behavior: "auto" });
-      });
-    });
-    block.addEventListener("click", function (e) {
-      var card = e.target.closest ? e.target.closest(".ha-card") : null;
-      if (card) openLb(card);
-    });
-    /* keep the counter / dots honest while the rail is swiped or stepped */
-    var paintStatic = function () {
-      var sr = stage.getBoundingClientRect();
-      var mid = sr.left + sr.width / 2, best = 0, bestD = 1e9;
-      for (var i = 0; i < n; i++) {
-        var r = cards[i].getBoundingClientRect();
-        var d = Math.abs(r.left + r.width / 2 - mid);
-        if (d < bestD) { bestD = d; best = i; }
-      }
-      for (var k = 0; k < n; k++) {
-        cards[k].classList.toggle("is-focus", k === best);
-        if (dots[k]) dots[k].classList.toggle("on", k === best);
-      }
-      if (curOut) curOut.textContent = (best + 1 < 10 ? "0" : "") + (best + 1);
-    };
-    var sRaf = 0;
-    stage.addEventListener("scroll", function () {
-      if (!sRaf) sRaf = requestAnimationFrame(function () { sRaf = 0; paintStatic(); });
-    }, { passive: true });
-    paintStatic();
-    return;
+    if (hint) hint.textContent = "Swipe · Tap to focus";
   }
-
-  /* ---------- live depth slider ---------- */
-  block.classList.add("ha-live");
 
   var W = 0, spacing = 0;
   var pos = 0;                       /* continuous focus index (0 .. n) */
@@ -797,12 +767,13 @@
       if (it.style.visibility === "hidden") it.style.visibility = "";
       x = r * spacing;
       y = Math.min(ar, 2.4) * 4.5;
-      scale = Math.max(0.6, 1 - Math.min(ar, 3) * 0.15);
+      /* centre 1.0 · brightness 100 % · crisp — sides 0.88, dimmed, softly blurred */
+      scale = Math.max(0.6, 1 - Math.min(ar, 3) * 0.12);
       rot = Math.max(-11, Math.min(11, -r * 7.5));
-      op = ar < 1 ? 1 - ar * 0.14 : Math.max(0, 0.86 - (ar - 1) * 0.58);
-      blur = ar <= 0.25 ? 0 : Math.min(2.6, (ar - 0.25) * 1.6);
-      bright = 1 - Math.min(ar, 2.6) * 0.115;
-      sat = 1 - Math.min(ar, 2.6) * 0.14;
+      op = ar < 1 ? 1 - ar * 0.2 : Math.max(0, 0.8 - (ar - 1) * 0.52);
+      blur = ar <= 0.22 ? 0 : Math.min(2.8, (ar - 0.22) * 1.7);
+      bright = 1 - Math.min(ar, 2.6) * 0.155;
+      sat = 1 - Math.min(ar, 2.6) * 0.2;
       it.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotateY(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
       it.style.opacity = op.toFixed(3);
       it.style.zIndex = String(Math.round(200 - ar * 24));
@@ -822,8 +793,14 @@
     }
   }
 
+  function settle(idx) {
+    pos = mod(idx);
+    snap = null; momentum = 0;
+    repaint();
+  }
   function snapTo(idx) {
     if (!W) return;
+    if (reduce) { settle(idx); return; }
     var delta = wrapR(idx - mod(pos));
     var dist = Math.abs(delta);
     if (dist < 0.001) { snap = null; holdUntil = performance.now() + HOLD; return; }
@@ -834,6 +811,7 @@
   function step(dir) {
     var cur = snap ? snap.to : pos;
     var target = Math.round(cur) + dir;
+    if (reduce) { settle(target); return; }
     var delta = wrapR(target - mod(pos));
     if (Math.abs(delta) < 0.001) delta = dir;
     var dur = Math.max(420, Math.min(1100, 320 + Math.abs(delta) * 380));
@@ -919,6 +897,7 @@
     if (drag.active) {
       pos = mod(pos - dx / spacing);
       drag.vel = (-dx / spacing) / dt * 1000;   /* cards per second */
+      if (reduce) repaint();
       if (e.cancelable) e.preventDefault();
     }
   }, { passive: false });
@@ -929,12 +908,16 @@
       block.classList.remove("is-dragging");
       suppressClick = true;
       setTimeout(function () { suppressClick = false; }, 80);
-      var v = Math.max(-6, Math.min(6, drag.vel));
-      var cand = pos + v * 0.18;
-      var delta = wrapR(Math.round(cand) - mod(pos));
-      var dur = Math.max(280, Math.min(760, 220 + Math.abs(delta) * 260));
-      snap = { from: pos, to: pos + delta, t0: performance.now(), dur: dur };
-      momentum = 0;
+      if (reduce) {
+        settle(Math.round(pos));
+      } else {
+        var v = Math.max(-6, Math.min(6, drag.vel));
+        var cand = pos + v * 0.18;
+        var delta = wrapR(Math.round(cand) - mod(pos));
+        var dur = Math.max(280, Math.min(760, 220 + Math.abs(delta) * 260));
+        snap = { from: pos, to: pos + delta, t0: performance.now(), dur: dur };
+        momentum = 0;
+      }
     }
     drag = null;
   }
@@ -974,7 +957,7 @@
   measure();
   repaint();
   holdUntil = performance.now() + 1400;   /* let the first card settle before the loop starts */
-  raf = requestAnimationFrame(frame);
+  if (!reduce) raf = requestAnimationFrame(frame);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measure(); repaint(); });
   window.addEventListener("load", function () { measure(); repaint(); });
 })();
