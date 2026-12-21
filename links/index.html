@@ -34,10 +34,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="links.css?v=1.6">
-<script>
-  (function(){try{var t=localStorage.getItem('sfd-theme');if(t==='noir'||t==='cream')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
+<link rel="stylesheet" href="links.css?v=2.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,88 +65,118 @@
 
 <main class="hub">
 
-  <div class="hub-bar">
-    <a class="mark" href="../" lang="en">SOOFINEDAY · LINKS</a>
-    <div class="hub-theme">
-      <button class="theme-btn" data-theme-set="noir" aria-pressed="false" lang="en">Noir</button>
-      <span class="theme-sep" aria-hidden="true">/</span>
-      <button class="theme-btn" data-theme-set="cream" aria-pressed="true" lang="en">Cream</button>
-    </div>
-  </div>
+  <header class="hub-top">
+    <a class="mark" href="../" lang="en">SOOFINEDAY <i aria-hidden="true">·</i> LINKS</a>
+    <button class="snd" type="button" data-snd-toggle aria-pressed="true" aria-label="키캡 사운드 끄기">
+      <span class="snd-track" aria-hidden="true"><span class="snd-knob"></span></span>
+      <span class="snd-label" lang="en">Key Sound</span>
+      <span class="snd-state" data-snd-state aria-hidden="true">ON</span>
+    </button>
+  </header>
 
-  <div class="hub-grid">
+  <!-- ACRYLIC MECHANICAL KEY DECK — 5 channel keycaps -->
+  <section class="deck-wrap" aria-label="수파인데이 공식 채널 키패드">
+    <div class="pad">
 
-    <header class="hub-head">
-      <div class="hub-id">
-        <h1 class="hub-name"><span lang="en">Soofine</span><em lang="en">day</em></h1>
-        <p class="hub-who"><span>수파인데이</span><i aria-hidden="true">·</i><span lang="en">Krystal Goo SooJeong</span></p>
-        <p class="hub-bio">생성형 AI 특강 · 브랜드 디렉션 · AI 영상.<br>부산에서, 예약제로 운영합니다.</p>
+      <div class="pad-bar" aria-hidden="true">
+        <span class="pad-screw"></span>
+        <span class="pad-model" lang="en">SFD · KEY DECK 05</span>
+        <span class="pad-led" data-snd-led></span>
+        <span class="pad-screw"></span>
       </div>
-      <figure class="hub-ddu">
-        <picture>
-          <source srcset="../assets/dduddu-nimbus-sd.webp" type="image/webp">
-          <img src="../assets/dduddu-nimbus-sd.png" alt="수파인데이 캐릭터 뚜뚜" width="1000" height="1632" decoding="async">
-        </picture>
-      </figure>
-    </header>
 
-    <nav class="hub-links" aria-label="공식 채널">
-      <span class="links-label micro"><span aria-hidden="true">01 —</span> Channels</span>
+      <div class="pad-plate">
+        <p class="pad-kicker micro" lang="en">Soofineday — Link Deck</p>
+        <h1 class="pad-name"><span lang="en">Soofine</span><em lang="en">day</em></h1>
+        <p class="pad-who">수파인데이 · <span lang="en">Krystal Goo SooJeong</span></p>
+        <p class="pad-bio">생성형 AI 특강 · 브랜드 디렉션 · AI 영상 — 부산, 예약제</p>
+      </div>
 
-      <a class="lk" href="https://soofineday.com" target="_blank" rel="noopener">
-        <picture><source srcset="../assets/icons_clay/chan-portfolio.webp" type="image/webp"><img class="lk-ic" src="../assets/icons_clay/chan-portfolio.png" alt="" width="60" height="60" decoding="async"></picture>
-        <span class="lk-txt">
-          <span class="lk-en" lang="en">Portfolio</span>
-          <span class="lk-ko">soofineday.com · 작업 포트폴리오</span>
-        </span>
-        <span class="lk-tag micro" aria-hidden="true">01</span>
-        <span class="lk-go" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
-      </a>
+      <nav class="keys" aria-label="공식 채널">
+        <!-- 01 Portfolio · 2u cream -->
+        <a class="key key--cream key--w2" href="https://soofineday.com" target="_blank" rel="noopener" data-key>
+          <span class="key-cap">
+            <span class="key-row">
+              <span class="key-no">01</span>
+              <span class="key-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.4"/><path d="M3.5 9.6h17"/><path d="M8.4 14.2h4.2"/></svg>
+              </span>
+            </span>
+            <span class="key-txt">
+              <span class="key-name" lang="en">Portfolio</span>
+              <span class="key-sub">soofineday.com · 작업 포트폴리오</span>
+            </span>
+          </span>
+        </a>
 
-      <a class="lk" href="https://m.blog.naver.com/soofineday" target="_blank" rel="noopener">
-        <picture><source srcset="../assets/icons_clay/chan-blog.webp" type="image/webp"><img class="lk-ic" src="../assets/icons_clay/chan-blog.png" alt="" width="60" height="60" loading="lazy" decoding="async"></picture>
-        <span class="lk-txt">
-          <span class="lk-en" lang="en">Journal</span>
-          <span class="lk-ko">유잼노잼 · 네이버 블로그</span>
-        </span>
-        <span class="lk-tag micro" aria-hidden="true">02</span>
-        <span class="lk-go" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
-      </a>
+        <!-- 02 Journal · 1u aqua -->
+        <a class="key key--aqua" href="https://m.blog.naver.com/soofineday" target="_blank" rel="noopener" data-key>
+          <span class="key-cap">
+            <span class="key-row">
+              <span class="key-no">02</span>
+              <span class="key-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 18.5 9.5 9 19H5v-4L14.5 5.5Z"/><path d="m12.6 7.4 4 4"/></svg>
+              </span>
+            </span>
+            <span class="key-txt">
+              <span class="key-name" lang="en">Journal</span>
+              <span class="key-sub">유잼노잼 · 네이버 블로그</span>
+            </span>
+          </span>
+        </a>
 
-      <a class="lk" href="https://www.youtube.com/@soofineday" target="_blank" rel="noopener">
-        <picture><source srcset="../assets/icons_clay/chan-youtube.webp" type="image/webp"><img class="lk-ic" src="../assets/icons_clay/chan-youtube.png" alt="" width="60" height="60" loading="lazy" decoding="async"></picture>
-        <span class="lk-txt">
-          <span class="lk-en" lang="en">YouTube</span>
-          <span class="lk-ko">뚜뚜 · @soofineday</span>
-        </span>
-        <span class="lk-tag micro" aria-hidden="true">03</span>
-        <span class="lk-go" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
-      </a>
+        <!-- 03 YouTube · 1u coral -->
+        <a class="key key--coral" href="https://www.youtube.com/@soofineday" target="_blank" rel="noopener" data-key>
+          <span class="key-cap">
+            <span class="key-row">
+              <span class="key-no">03</span>
+              <span class="key-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.2 9.2 15 12l-4.8 2.8V9.2Z" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </span>
+            <span class="key-txt">
+              <span class="key-name" lang="en">YouTube</span>
+              <span class="key-sub">뚜뚜 · @soofineday</span>
+            </span>
+          </span>
+        </a>
 
-      <a class="lk" href="https://www.instagram.com/soofined" target="_blank" rel="noopener">
-        <picture><source srcset="../assets/icons_clay/chan-instagram.webp" type="image/webp"><img class="lk-ic" src="../assets/icons_clay/chan-instagram.png" alt="" width="60" height="60" loading="lazy" decoding="async"></picture>
-        <span class="lk-txt">
-          <span class="lk-en" lang="en">Instagram</span>
-          <span class="lk-ko">@soofined</span>
-        </span>
-        <span class="lk-tag micro" aria-hidden="true">04</span>
-        <span class="lk-go" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
-      </a>
+        <!-- 04 Instagram · 2u cream -->
+        <a class="key key--cream key--w2" href="https://www.instagram.com/soofined" target="_blank" rel="noopener" data-key>
+          <span class="key-cap">
+            <span class="key-row">
+              <span class="key-no">04</span>
+              <span class="key-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r="1.05" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </span>
+            <span class="key-txt">
+              <span class="key-name" lang="en">Instagram</span>
+              <span class="key-sub">@soofined</span>
+            </span>
+          </span>
+        </a>
 
-      <a class="lk lk-mail" href="mailto:krystalssoo@naver.com">
-        <picture><source srcset="../assets/icons_clay/chan-mail.webp" type="image/webp"><img class="lk-ic" src="../assets/icons_clay/chan-mail.png" alt="" width="60" height="60" loading="lazy" decoding="async"></picture>
-        <span class="lk-txt">
-          <span class="lk-en" lang="en">Mail</span>
-          <span class="lk-ko">강의·협업 문의 · krystalssoo@naver.com</span>
-        </span>
-        <span class="lk-tag micro" aria-hidden="true">05</span>
-        <span class="lk-go" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
-      </a>
+        <!-- 05 Mail · 3u navy spacebar -->
+        <a class="key key--navy key--w3" href="mailto:krystalssoo@naver.com" data-key>
+          <span class="key-cap">
+            <span class="key-row">
+              <span class="key-no">05</span>
+              <span class="key-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="m4.2 7.6 7.8 6 7.8-6"/></svg>
+              </span>
+            </span>
+            <span class="key-txt">
+              <span class="key-name" lang="en">Mail</span>
+              <span class="key-sub">강의·협업 문의 · krystalssoo@naver.com</span>
+            </span>
+          </span>
+        </a>
+      </nav>
 
-      <p class="links-note">기업·대학·공공기관 특강, 사업장 운영 매니지먼트, 영상·이미지 프로젝트 디렉션,<br>취업 컨설팅·면접·자소서·포트폴리오 코칭 문의도 같은 메일로 받습니다.</p>
-    </nav>
-
-  </div>
+      <p class="pad-note">기업·대학·공공기관 특강, 사업장 운영 매니지먼트, 영상·이미지 프로젝트 디렉션, 취업 컨설팅·면접·자소서·포트폴리오 코칭 문의도 같은 메일로 받습니다.</p>
+    </div>
+  </section>
 
   <footer class="hub-foot">
     <span class="micro">부산, 대한민국 · <span lang="en">35.18°N 129.08°E</span></span>
@@ -159,25 +186,113 @@
 </main>
 
 <script>
-  (function () {
-    var root = document.documentElement;
-    var btns = [].slice.call(document.querySelectorAll("[data-theme-set]"));
-    function paint() {
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === root.getAttribute("data-theme")));
-      });
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", root.getAttribute("data-theme") === "noir" ? "#091C30" : "#F7F3EC");
+/* KEY DECK — mechanical keycap press + Web Audio "thock" (no external audio) */
+(function () {
+  var ON = true;
+  try { ON = localStorage.getItem("sfd-key-sound") !== "off"; } catch (e) {}
+  var toggle = document.querySelector("[data-snd-toggle]");
+  var stateEl = document.querySelector("[data-snd-state]");
+  var led = document.querySelector("[data-snd-led]");
+  var ctx = null, master = null, noiseBuf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function paint() {
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", ON ? "true" : "false");
+      toggle.setAttribute("aria-label", ON ? "키캡 사운드 끄기" : "키캡 사운드 켜기");
     }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        root.setAttribute("data-theme", b.getAttribute("data-theme-set"));
-        try { localStorage.setItem("sfd-theme", b.getAttribute("data-theme-set")); } catch (e) {}
-        paint();
-      });
+    if (stateEl) stateEl.textContent = ON ? "ON" : "OFF";
+    if (led) led.classList.toggle("is-off", !ON);
+    document.body.classList.toggle("snd-off", !ON);
+  }
+
+  function ensure() {
+    try {
+      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.85;
+      master.connect(ctx.destination);
+      var len = Math.floor(ctx.sampleRate * 0.14);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return ctx;
+    } catch (e) { return null; }
+  }
+
+  /* thock: low punch + creamy band-passed click + short body knock (~55ms) */
+  function thock(vel) {
+    if (!ON) return;
+    var c = ensure();
+    if (!c) return;
+    var t = c.currentTime + 0.001;
+    vel = vel || 1;
+    var pitch = 0.92 + Math.random() * 0.18;
+
+    var o = c.createOscillator(), og = c.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(168 * pitch, t);
+    o.frequency.exponentialRampToValueAtTime(66 * pitch, t + 0.052);
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.52 * vel, t + 0.004);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    o.connect(og); og.connect(master);
+    o.start(t); o.stop(t + 0.1);
+
+    var n = c.createBufferSource(); n.buffer = noiseBuf;
+    var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2500 * pitch; bp.Q.value = 0.85;
+    var ng = c.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.2 * vel, t + 0.002);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+    n.connect(bp); bp.connect(ng); ng.connect(master);
+    n.start(t); n.stop(t + 0.05);
+
+    var b = c.createBufferSource(); b.buffer = noiseBuf;
+    var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 540 * pitch;
+    var bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.exponentialRampToValueAtTime(0.3 * vel, t + 0.003);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    b.connect(lp); lp.connect(bg); bg.connect(master);
+    b.start(t); b.stop(t + 0.07);
+  }
+
+  /* unlock AudioContext on the first user gesture (autoplay policy) */
+  document.addEventListener("pointerdown", function () { ensure(); }, { passive: true });
+
+  var keys = [].slice.call(document.querySelectorAll("[data-key]"));
+  var last = 0;
+  keys.forEach(function (k) {
+    k.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "touch") return;
+      var now = performance.now();
+      if (now - last < 42) return;
+      last = now;
+      thock(0.82);
     });
-    paint();
-  })();
+    k.addEventListener("pointerdown", function () {
+      last = performance.now();
+      thock(1);
+    });
+    k.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") thock(1);
+    });
+  });
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      ON = !ON;
+      try { localStorage.setItem("sfd-key-sound", ON ? "on" : "off"); } catch (e) {}
+      paint();
+      if (ON) thock(0.9);
+    });
+  }
+  paint();
+})();
 </script>
 <script src="/sfd-stats.js" defer></script>
 </body>

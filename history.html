@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=4.7">
+<link rel="stylesheet" href="style.css?v=4.8">
 <script>
   (function(){try{var t=localStorage.getItem('sfd-theme');if(t==='noir'||t==='cream')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
@@ -106,6 +106,7 @@
       <h1 class="hist-title" lang="en">History</h1>
       <p class="hist-lead">디자인과 브랜드에서 시작해 영상과 취업 컨설팅, 그리고 생성형 AI 교육으로 왔습니다. 그동안 남은 기록을 연도별로 정리했습니다.</p>
       <nav class="hist-jump" aria-label="연도 바로가기">
+        <a href="#site-history">Site</a>
         <a href="#y2027">2027</a>
         <a href="#y2026">2026</a>
         <a href="#y2018">2018–2026</a>
@@ -119,6 +120,69 @@
         <a href="#y2011a">2011–14</a>
         <a href="#y2011b">2011</a>
       </nav>
+    </div>
+  </section>
+
+  <!-- ============ SITE BUILD HISTORY & IDEA ARCHIVE ============ -->
+  <section class="hist-site on-light" id="site-history" data-bg="paper2" data-fg="light">
+    <div class="wrap">
+      <div class="sec-label">
+        <span class="micro">Site Build History &amp; Idea Archive</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="micro">soofineday.com · v1 → v2.4</span>
+      </div>
+      <h2 class="hs-title" lang="en">Why it is built this way.</h2>
+      <p class="hs-lead">포트폴리오 soofineday.com은 작업물을 나열하는 페이지가 아니라, 한 사람이 디렉팅하는 매거진 아카이브이자 손에 잡히는 사물처럼 다루어지는 웹이었으면 했습니다. 화면 너머의 기술보다 먼저, 종이의 질감·사물의 무게·빛이 넘기는 온도 같은 감각을 웹의 언어로 옮기는 일이 먼저라고 생각했습니다. 기술은 그 감각을 받쳐 주는 뼈대일 뿐입니다.</p>
+
+      <div class="hs-grid">
+        <article class="hs-card">
+          <span class="hs-no">01</span>
+          <h3>종이의 여백과 아카이브 바인더</h3>
+          <p>크림빛 바탕(#F7F3EC)과 깊은 남색 잉크(#0E2A47)는 인쇄된 종이 위에 놓인 활자를 닮았습니다. 갤러리의 01~06 인덱스 탭은 책상 위에 서 있는 바인더의 탭을 옮겨 왔고, 반투명 글래스 폴더는 도면·시안·사진이 꽂힌 파일을 떠오르게 합니다. 보여 줄 것을 다 펼쳐 놓기보다, 손끝으로 탭을 넘기고 폴더를 여는 감각을 남기는 쪽을 택했습니다.</p>
+        </article>
+        <article class="hs-card">
+          <span class="hs-no">02</span>
+          <h3>손끝에 걸리는 물리 스위치</h3>
+          <p>히어로의 사운드 스위치와 /links/의 키캡 덱은 화면 위의 2D 버튼이 아니라, 눌리는 깊이와 돌아오는 탄성을 가진 물건으로 다뤄졌습니다. 오목하게 파인 트랙, 매트한 크림빛 노브, 실제로 3~4px 내려앉는 키캡과 도각도각 소리 — 손가락이 기억하는 반응을 웹에 심으면, 방문자는 화면을 보기 전에 이미 사이트를 만지고 있습니다.</p>
+        </article>
+        <article class="hs-card">
+          <span class="hs-no">03</span>
+          <h3>리퀴드 글래스의 빛</h3>
+          <p>메뉴와 카드에는 1~1.5px의 유리 림 하이라이트와 부드럽게 퍼지는 그림자가 겹쳐 있습니다. 아크릴 하우징 안에 불이 들어온 것처럼, 빛이 표면에 머물다 사라지는 질감을 팔레트로 만들었습니다. 크림·아쿠아(#85CED1)·코랄(#FF7A59)·딥 네이비의 2027 Aqua Splash 2안은 그 빛을 담는 그릇입니다.</p>
+        </article>
+        <article class="hs-card">
+          <span class="hs-no">04</span>
+          <h3>0.28초 스프링의 유기적 움직임</h3>
+          <p>모든 움직임은 짧고 탄력 있게, 0.28초의 스프링 이징으로 통일했습니다. 쇼룸 캐러셀은 양옆 사진이 미리 보이는 3-slot 초점 구조로, 번쩍이지 않고 미끄러지듯 다음 장면을 부릅니다. 모션은 장식이 아니라 시선의 호흡을 정하는 리듬이며, prefers-reduced-motion이 켜지면 모든 움직임이 조용히 멈춥니다.</p>
+        </article>
+      </div>
+
+      <div class="hs-block">
+        <h3 class="hs-h">사이트 제작 히스토리 <span lang="en">Build Timeline</span></h3>
+        <ol class="hs-timeline">
+          <li><span class="hs-ver">v1</span><div><h4>첫 포트폴리오 · 링크 허브</h4><p>작업 이미지와 채널 링크를 한 장에 모은 정적인 소개 페이지. ‘온라인 오피스’라는 세계관이 생기기 전의 출발점입니다.</p></div></li>
+          <li><span class="hs-ver">v2.1</span><div><h4>영문 에디토리얼 빌드 — Lobby · Desk · Showroom · Archive</h4><p>Cormorant Garamond와 Plus Jakarta Sans의 영문 디스플레이, IN CREAM ↔ IN NOIR 토글, 35mm 필름 그레인과 오후 햇살, 관성 스크롤·패럴랙스·섹션 색 크로스페이드가 더해진 에디토리얼 빌드.</p></div></li>
+          <li><span class="hs-ver">v2.2</span><div><h4>한글 세부 본문과 연혁 페이지</h4><p>큰 타이틀은 영문으로 두고 세부 본문을 Pretendard 한글로 전환, Awards 섹션을 통합하고 history.html을 신설했습니다. 근무처 블라인드 원칙도 이때 정리했습니다.</p></div></li>
+          <li><span class="hs-ver">v2.3</span><div><h4>Opinion · Classes · Project Gallery</h4><p>칼럼 페이지 opinion.html, 클래스 랜딩 class.html, 웹진형 프로젝트 갤러리(case-01~06)가 더해졌습니다. 쇼룸은 사진과 작업 서사를 함께 읽는 잡지의 문법을 따릅니다.</p></div></li>
+          <li><span class="hs-ver">v2.4</span><div><h4>2027 Aqua Splash · 인덱스 탭 · 글래스 쇼룸 · 히어로 필름</h4><p>Aqua × White × Coral × Deep Navy 팔레트로 전면 리뉴얼하고, 갤러리 01~06 인덱스 탭 바인더와 글래스 폴더 카드덱, 3-slot 쇼룸 캐러셀, 03 Skill Archive, 방문자 통계 비콘(/sfd-stats.js), 히어로 16:9 필름(해운대 갈매기 출근길 + 오피스)과 물리 사운드 컨트롤, /links/ 키캡 덱, 홍새우 감바스 AI 커머셜 매크로 필름을 반영했습니다.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="hs-block">
+        <h3 class="hs-h">아이디어 · 실험 노트 <span lang="en">Idea Notes</span></h3>
+        <ul class="hs-notes">
+          <li><b>이미지 위에 글자를 얹지 않는다</b> — 썸네일·포스터·스틸컷은 온전한 얼굴을 보여 주고, 캡션은 이미지 밖 아래에 둡니다.</li>
+          <li><b>한 컷에 한 동작, 한 화면에 한 메시지</b> — 영상이든 사이트든, 줄이는 일이 먼저입니다.</li>
+          <li><b>가볍게 돌아야 오래 남는다</b> — GitHub Pages 위에서 영상은 720p·faststart로, 이미지는 lazy로. 화면의 무게를 줄이는 것도 디렉팅의 일부입니다.</li>
+          <li><b>사람의 게이트를 남긴다</b> — 자동화는 사람의 승인 지점을 대신하지 않으며, 접근성·reduced-motion·키보드 이동은 언제나 기본값입니다.</li>
+          <li><b>기술을 넘어 본질과 감각을 시각화한다</b> — 도구는 매달 바뀌어도, 무엇을 어떤 온도로 보여 줄지 정하는 눈은 바뀌지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div class="hist-foot rv">
+        <a href="index.html#skill-archive">← Skill Archive로 돌아가기</a>
+        <a href="index.html#gallery">프로젝트 갤러리 보기 →</a>
+      </div>
     </div>
   </section>
 
@@ -445,7 +509,7 @@
 
 </main>
 
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 <script src="/sfd-stats.js" defer></script>
 </body>
 </html>

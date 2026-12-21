@@ -49,6 +49,17 @@
     var cur = 0;
     var flip = 0;           /* imgs[flip] is currently visible */
     var token = 0;
+    var dir = "next";
+    var stage = viewer.querySelector(".v-stage");
+    var peekPrev = doc.createElement("div"); peekPrev.className = "v-peek v-peek--prev"; peekPrev.setAttribute("aria-hidden", "true");
+    var peekNext = doc.createElement("div"); peekNext.className = "v-peek v-peek--next"; peekNext.setAttribute("aria-hidden", "true");
+    if (stage) { stage.insertBefore(peekPrev, stage.firstChild); stage.appendChild(peekNext); }
+    function setPeek(el, slide) {
+      if (!el) return;
+      var im = el.querySelector("img");
+      if (!im) { im = doc.createElement("img"); im.alt = ""; im.setAttribute("aria-hidden", "true"); el.appendChild(im); }
+      if (slide && slide.src && im.getAttribute("src") !== slide.src) im.src = slide.src;
+    }
 
     if (totalEl) totalEl.textContent = String(total);
     if (total < 2) { if (prevBtn) prevBtn.hidden = true; if (nextBtn) nextBtn.hidden = true; }
@@ -111,6 +122,13 @@
         t.classList.toggle("is-active", on);
         if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
       });
+      if (stage) {
+        stage.classList.remove("dir-next", "dir-prev");
+        void stage.offsetWidth;
+        stage.classList.add(dir === "prev" ? "dir-prev" : "dir-next");
+        setPeek(peekPrev, total > 1 ? slides[(cur - 1 + total) % total] : null);
+        setPeek(peekNext, total > 1 ? slides[(cur + 1) % total] : null);
+      }
       if (frame) frame.setAttribute("aria-label", "사진 " + (cur + 1) + " / " + total + " — 누르면 크게 보기");
       centerThumb(thumbs[cur]);
       syncLightbox();
@@ -119,6 +137,7 @@
     function show(idx) {
       idx = ((idx % total) + total) % total;
       if (idx === cur) return;
+      dir = idx > cur ? "next" : "prev";
       cur = idx;
       swap(cur);
       paint();
@@ -139,6 +158,18 @@
     viewer.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    /* keyboard — page-level ← / → while the showroom viewer is on screen */
+    doc.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (lb && !lb.hidden) return;
+      var tg = e.target;
+      if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var r = viewer.getBoundingClientRect();
+      if (r.bottom < 90 || r.top > window.innerHeight - 90) return;
+      e.preventDefault();
+      show(e.key === "ArrowLeft" ? cur - 1 : cur + 1);
     });
 
     /* lightbox */
