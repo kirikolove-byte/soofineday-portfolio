@@ -611,34 +611,102 @@
 
   /* ==================================================================
      히어로 루프 필름 (포트폴리오 시절과 같은 16:9 영상 · 해운대 갈매기 출근길 + 오피스)
-     데이터 절약·reduced-motion이면 포스터만 표시. 화면을 벗어나면 일시정지.
+     소리 있는 16:9 통합본을 기본 음소거로 즉시 자동재생. canplay·첫 사용자 인터랙션마다
+     재생을 재시도해 모바일/데스크톱 브라우저의 자동재생 지연을 흡수한다. 화면을 벗어나면 일시정지.
      ================================================================== */
   function setupHeroFilm() {
     var v = document.getElementById('heroFilm');
     hero = document.querySelector('.hero');
     if (!v) return;
-    var conn = navigator.connection || {};
-    var save = conn.saveData === true || /(^|\s)(slow-2g|2g)$/.test(conn.effectiveType || '');
-    if (reduce || save) {
-      v.autoplay = false;
-      v.removeAttribute('autoplay');
-      try { v.pause(); } catch (e) {}
-      return; // 포스터만 표시
-    }
-    v.muted = true; v.setAttribute('muted', '');
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
     var play = function () { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
     var pause = function () { try { v.pause(); } catch (e) {} };
     var inView = true;
     var sync = function () { if (document.hidden || !inView) pause(); else play(); };
     play();
+    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function (ev) { v.addEventListener(ev, sync); });
+    window.addEventListener('load', sync);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('focus', sync);
     document.addEventListener('visibilitychange', sync);
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, sync, { passive: true, once: true });
+    });
+    window.setTimeout(sync, 350);
+    window.setTimeout(sync, 1200);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         inView = entries[entries.length - 1].isIntersecting;
         sync();
       }, { threshold: 0.05 }).observe(v);
     }
-    window.addEventListener('pointerdown', function once() { sync(); window.removeEventListener('pointerdown', once); }, { passive: true });
+  }
+
+  /* ==================================================================
+     히어로 사운드 컨트롤 — 기본 음소거(아이콘 OFF), 기본 볼륨 0.6
+     토글(음소거/해제) + 0–100 슬라이더를 video.volume · video.muted에 실시간 동기화.
+     ================================================================== */
+  var heroSoundPaint = null;
+  function setupHeroSound() {
+    var v = document.getElementById('heroFilm');
+    var box = document.getElementById('heroSound');
+    if (!v || !box) return;
+    var toggle = box.querySelector('[data-hs-toggle]');
+    var range = box.querySelector('[data-hs-range]');
+    var valOut = box.querySelector('[data-hs-val]');
+    if (!toggle || !range) return;
+    var lastVol = 0.6;
+
+    var readVol = function () { return clamp((parseFloat(range.value) || 0) / 100, 0, 1); };
+    var paint = function () {
+      var pct = Math.round(readVol() * 100);
+      var on = !v.muted && readVol() > 0;
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.setAttribute('aria-label', lang === 'en'
+        ? (on ? 'Mute hero film' : 'Unmute hero film')
+        : (on ? '히어로 영상 소리 끄기' : '히어로 영상 소리 켜기'));
+      box.classList.toggle('is-muted', !on);
+      range.style.setProperty('--fill', pct + '%');
+      range.setAttribute('aria-valuetext', lang === 'en' ? pct + '%' : pct + '퍼센트');
+      if (valOut) valOut.textContent = String(pct);
+    };
+    heroSoundPaint = paint;
+
+    var applyVol = function () { try { v.volume = readVol(); } catch (e) {} };
+    var ensurePlay = function () { if (v.paused && !document.hidden) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
+
+    var setOn = function (on) {
+      var vol = readVol();
+      if (on) {
+        if (vol <= 0) { vol = lastVol || 0.6; range.value = String(Math.round(vol * 100)); }
+        applyVol();
+        v.muted = false;
+        ensurePlay();
+      } else {
+        v.muted = true;
+      }
+      paint();
+    };
+
+    toggle.addEventListener('click', function () { setOn(v.muted || readVol() <= 0); });
+
+    range.addEventListener('input', function () {
+      var vol = readVol();
+      if (vol > 0) lastVol = vol;
+      applyVol();
+      if (vol > 0) { if (v.muted) { v.muted = false; ensurePlay(); } }
+      else { v.muted = true; }
+      paint();
+    });
+
+    /* 기본 상태: 음소거 + 볼륨 0.6 (브라우저가 복원한 상태가 있어도 강제) */
+    v.defaultMuted = true;
+    v.muted = true;
+    v.setAttribute('muted', '');
+    if (!range.value || readVol() === 0) range.value = '60';
+    if (readVol() > 0) lastVol = readVol();
+    applyVol();
+    paint();
   }
 
   /* ==================================================================
@@ -702,6 +770,7 @@
     setupHeader();
     setupFooter();
     setupHeroFilm();
+    setupHeroSound();
     setupReelVideo();
     setupClock();
 
@@ -719,7 +788,7 @@
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.addEventListener('click', function () {
         var l = b.getAttribute('data-set-lang') === 'en' ? 'en' : 'ko';
-        if (l !== lang) applyLang(l);
+        if (l !== lang) { applyLang(l); if (heroSoundPaint) heroSoundPaint(); }
       });
     });
 

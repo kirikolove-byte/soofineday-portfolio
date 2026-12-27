@@ -10,7 +10,7 @@
 <!-- SOOFINEDAY main — andreebel.de 구조 기반 새 메인 (KR/EN data-kr·data-en, Plus X tone copy, 2026.12.27 live) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="andreebel.css?v=20261227c">
+<link rel="stylesheet" href="andreebel.css?v=20261227d">
 </head>
 <body>
 
@@ -21,11 +21,7 @@
   <nav class="nav" aria-label="Main">
     <a href="#work" data-kr="작업물" data-en="Work">작업물</a>
     <a href="#services" data-kr="서비스" data-en="Services">서비스</a>
-    <a href="portfolio/index.html?v=20261227c" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a>
-    <a href="https://www.instagram.com/soofined" target="_blank" rel="noopener" lang="en">Instagram</a>
-    <a href="class.html?v=20261227c" lang="en">Classes</a>
-    <a href="links/?v=20261227c" lang="en">Links</a>
-    <a href="mailto:krystalssoo@naver.com" lang="en">Mail</a>
+    <a href="portfolio/index.html?v=20261227d" target="_blank" rel="noopener noreferrer" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a>
   </nav>
   <div class="top-end">
     <div class="lang" role="group" aria-label="Language">
@@ -37,25 +33,20 @@
   <div class="menu-panel" id="menuPanel">
     <a href="#work" data-kr="작업물" data-en="Work">작업물</a>
     <a href="#services" data-kr="서비스" data-en="Services">서비스</a>
-    <a href="portfolio/index.html?v=20261227c" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a>
-    <a href="https://www.instagram.com/soofined" target="_blank" rel="noopener" lang="en">Instagram</a>
-    <a href="class.html?v=20261227c" lang="en">Classes</a>
-    <a href="links/?v=20261227c" lang="en">Links</a>
-    <a href="mailto:krystalssoo@naver.com" lang="en">Mail</a>
+    <a href="portfolio/index.html?v=20261227d" target="_blank" rel="noopener noreferrer" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a>
   </div>
 </header>
 
 <main id="inhalt">
 
-  <!-- ============ 01 HERO (포트폴리오 시절과 같은 16:9 루프 필름 + SOOFINEDAY 워드마크 + andreebel 타이포) ============ -->
+  <!-- ============ 01 HERO (포트폴리오 시절과 같은 16:9 루프 필름 + andreebel 타이포) ============ -->
   <section class="hero" id="hero">
-    <!-- 히어로 배경: assets/soofineday-hero-16x9.mp4 (해운대 갈매기 출근길 + 미드센추리 오피스 16:9 통합본 · 무음 루프). 잼아저씨 얼굴 영상은 아래 '필름' 섹션(#reel)으로 이동 -->
+    <!-- 히어로 배경: assets/soofineday-hero-16x9.mp4 (해운대 갈매기 출근길 + 미드센추리 오피스 16:9 통합본 · 자동재생 루프 · 기본 음소거, 하단 사운드 컨트롤로 소리 켜기). 잼아저씨 얼굴 영상은 아래 '필름' 섹션(#reel)으로 이동 -->
     <div class="hero-film" aria-hidden="true">
-      <video class="hero-film-el" id="heroFilm" src="assets/soofineday-hero-16x9.mp4" poster="assets/soofineday-hero-16x9-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1920" height="1080" tabindex="-1"></video>
+      <video class="hero-film-el" id="heroFilm" src="assets/soofineday-hero-16x9.mp4?v=20261227d" poster="assets/soofineday-hero-16x9-poster.jpg?v=20261227d" autoplay muted defaultmuted loop playsinline webkit-playsinline preload="auto" width="1920" height="1080" tabindex="-1"></video>
       <span class="hero-film-veil"></span>
     </div>
     <div class="hero-copy">
-      <p class="hero-brand" aria-hidden="true"><span>Soofine</span><span>day</span></p>
       <h1 class="split" data-kr='<span class="line"><span>모든 경험을 더하고,</span></span><span class="line"><span>불필요한 것은 비워냅니다.</span></span>' data-en='<span class="line"><span>Adding every experience.</span></span><span class="line"><span>Stripping away the rest.</span></span>'><span class="line"><span>모든 경험을 더하고,</span></span><span class="line"><span>불필요한 것은 비워냅니다.</span></span></h1>
       <div class="hero-row">
         <p class="lead" data-kr="낮엔 브랜드와 강의를, 밤엔 유잼노잼 스튜디오를 만듭니다." data-en="Brands and lectures by day. YoozamNozamm Studio by night.">낮엔 브랜드와 강의를, 밤엔 유잼노잼 스튜디오를 만듭니다.</p>
@@ -64,7 +55,23 @@
           <a class="btn btn-line" href="#work" data-kr="대표 작업 보기" data-en="See selected work">대표 작업 보기</a>
         </div>
       </div>
-      <a class="hero-cue" href="#work" data-kr-label="아래로 스크롤 — 대표 작업 보기" data-en-label="Scroll down — see selected work"><span data-kr="아래로 스크롤" data-en="Scroll down">아래로 스크롤</span> <span class="hero-cue-arrow" aria-hidden="true">↓</span></a>
+      <div class="hero-bottom">
+        <a class="hero-cue" href="#work" data-kr-label="아래로 스크롤 — 대표 작업 보기" data-en-label="Scroll down — see selected work"><span data-kr="아래로 스크롤" data-en="Scroll down">아래로 스크롤</span> <span class="hero-cue-arrow" aria-hidden="true">↓</span></a>
+        <div class="hero-social" role="group" aria-label="소셜·클래스 링크" data-kr-label="소셜·클래스 링크" data-en-label="Social and class links">
+          <a href="https://www.instagram.com/soofined" target="_blank" rel="noopener" lang="en">Instagram</a>
+          <a href="class.html?v=20261227d" lang="en">Classes</a>
+          <a href="links/?v=20261227d" lang="en">Links</a>
+          <a href="mailto:krystalssoo@naver.com" lang="en">Mail</a>
+        </div>
+        <div class="hero-sound is-muted" id="heroSound" data-hero-sound role="group" aria-label="히어로 영상 사운드" data-kr-label="히어로 영상 사운드" data-en-label="Hero film sound">
+          <button class="hs-switch" type="button" data-hs-toggle aria-pressed="false" aria-label="히어로 영상 소리 켜기" data-kr-label="히어로 영상 소리 켜기" data-en-label="Turn on hero film sound">
+            <svg class="hs-ico hs-ico-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.6H3.5v6.8h3L11 19V5Z"/><path d="m16 9.5 4.5 5"/><path d="m20.5 9.5-4.5 5"/></svg>
+            <svg class="hs-ico hs-ico-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.6H3.5v6.8h3L11 19V5Z"/><path d="M15.6 8.9a4.4 4.4 0 0 1 0 6.2"/><path d="M18.6 6.2a8 8 0 0 1 0 11.6"/></svg>
+          </button>
+          <input class="hs-range" type="range" min="0" max="100" step="1" value="60" data-hs-range aria-label="히어로 영상 볼륨" data-kr-label="히어로 영상 볼륨" data-en-label="Hero film volume" aria-valuetext="60퍼센트">
+          <output class="hs-val" data-hs-val aria-hidden="true">60</output>
+        </div>
+      </div>
     </div>
     <p class="scroll-hint" id="clock" aria-hidden="true">Busan · KST</p>
   </section>
@@ -78,7 +85,7 @@
         <p class="proj-count" data-kr="대표 프로젝트 · 1 / 6" data-en="Selected projects · 1 / 6">대표 프로젝트 · 1 / 6</p>
         <p class="proj-name" aria-hidden="true" data-name-kr="1963 삼오정" data-name-en="1963 Samojeong">1963 삼오정 · 1963 삼오정</p>
         <a class="proj-img" href="gallery/case-01.html?v=20261227" data-kr-label="1963 삼오정 프로젝트 보기" data-en-label="View the 1963 Samojeong project">
-          <span class="proj-media"><img src="assets/cover-01-samojeong.jpg?v=20261227c" alt="1963 삼오정 건물 일러스트" data-kr-alt="1963 삼오정 건물 일러스트" data-en-alt="Illustration of the 1963 Samojeong building" width="1600" height="1200" loading="lazy" decoding="async"></span>
+          <span class="proj-media"><img src="assets/cover-01-samojeong.jpg?v=20261227d" alt="1963 삼오정 건물 일러스트" data-kr-alt="1963 삼오정 건물 일러스트" data-en-alt="Illustration of the 1963 Samojeong building" width="1600" height="1200" loading="lazy" decoding="async"></span>
           <span class="proj-sheen" aria-hidden="true"></span>
         </a>
         <div class="proj-meta">
@@ -116,7 +123,7 @@
         <p class="proj-count" data-kr="대표 프로젝트 · 3 / 6" data-en="Selected projects · 3 / 6">대표 프로젝트 · 3 / 6</p>
         <p class="proj-name" aria-hidden="true" data-name-kr="시니어 AI 강사 양성 과정" data-name-en="Senior AI Instructor Programme">시니어 AI 강사 양성 과정 · 시니어 AI 강사 양성 과정</p>
         <a class="proj-img" href="gallery/case-04.html?v=20261227" data-kr-label="시니어 AI 강사 양성 과정 프로젝트 보기" data-en-label="View the Senior AI Instructor Programme project">
-          <span class="proj-media"><img src="assets/cover-03-senior-ai.jpg?v=20261227c" alt="시니어 AI 강사 양성 과정 포스터와 프로그램 아이덴티티" data-kr-alt="시니어 AI 강사 양성 과정 포스터와 프로그램 아이덴티티" data-en-alt="Senior AI Instructor Programme poster and program identity" width="1600" height="1200" loading="lazy" decoding="async"></span>
+          <span class="proj-media"><img src="assets/cover-03-senior-ai.jpg?v=20261227d" alt="시니어 AI 강사 양성 과정 포스터와 프로그램 아이덴티티" data-kr-alt="시니어 AI 강사 양성 과정 포스터와 프로그램 아이덴티티" data-en-alt="Senior AI Instructor Programme poster and program identity" width="1600" height="1200" loading="lazy" decoding="async"></span>
           <span class="proj-sheen" aria-hidden="true"></span>
         </a>
         <div class="proj-meta">
@@ -135,7 +142,7 @@
         <p class="proj-count" data-kr="대표 프로젝트 · 4 / 6" data-en="Selected projects · 4 / 6">대표 프로젝트 · 4 / 6</p>
         <p class="proj-name" aria-hidden="true" data-name-kr="부산 대학 생성형 AI 특강" data-name-en="University AI Workshop">부산 대학 생성형 AI 특강 · 부산 대학 생성형 AI 특강</p>
         <a class="proj-img" href="gallery/case-04.html?v=20261227" data-kr-label="부산 대학 생성형 AI 특강 프로젝트 보기" data-en-label="View the University AI Workshop project">
-          <span class="proj-media"><img src="assets/dongseo-lecture.jpg" alt="부산 대학 생성형 AI 특강 현장" data-kr-alt="부산 대학 생성형 AI 특강 현장" data-en-alt="University generative AI workshop in progress" width="1400" height="788" loading="lazy" decoding="async"></span>
+          <span class="proj-media"><img src="assets/cover-04-ai-lecture.jpg?v=20261227d" alt="Claude·Pickle iPad 위에 앉아 있는 강사 캐릭터 — 부산 대학 생성형 AI 특강 커버" data-kr-alt="Claude·Pickle iPad 위에 앉아 있는 강사 캐릭터 — 부산 대학 생성형 AI 특강 커버" data-en-alt="Instructor character seated on an iPad showing Claude and Pickle — University AI Workshop cover" width="1600" height="1200" loading="lazy" decoding="async"></span>
           <span class="proj-sheen" aria-hidden="true"></span>
         </a>
         <div class="proj-meta">
@@ -197,12 +204,12 @@
         <p class="reel-text" data-kr="수파인데이가 일하는 이름이라면, 유잼노잼 스튜디오는 놀이의 이름입니다. ‘잼아저씨’라는 내면의 페르소나를 앞세워, 쓸데없이 공들인 AI 단편과 엉뚱한 장면을 만듭니다. 그 실험이 결국 브랜드의 감각과 수업의 예제가 됩니다." data-en="If Soofineday is the name for work, YoozamNozamm Studio is the name for play. Fronted by an alter ego called Jam Ahjussi, it turns absurd ideas into over-crafted AI shorts — experiments that feed directly back into real brands and lectures.">수파인데이가 일하는 이름이라면, 유잼노잼 스튜디오는 놀이의 이름입니다. ‘잼아저씨’라는 내면의 페르소나를 앞세워, 쓸데없이 공들인 AI 단편과 엉뚱한 장면을 만듭니다. 그 실험이 결국 브랜드의 감각과 수업의 예제가 됩니다.</p>
         <p class="reel-links">
           <a class="link" href="https://www.youtube.com/@soofineday" target="_blank" rel="noopener"><span data-kr="유잼노잼 영상 보기" data-en="Watch on YouTube">유잼노잼 영상 보기</span> <span aria-hidden="true">→</span></a>
-          <a class="link reel-link-quiet" href="links/?v=20261227c"><span data-kr="링크 모음" data-en="All links">링크 모음</span> <span aria-hidden="true">→</span></a>
+          <a class="link reel-link-quiet" href="links/?v=20261227d"><span data-kr="링크 모음" data-en="All links">링크 모음</span> <span aria-hidden="true">→</span></a>
         </p>
       </div>
       <figure class="reel-figure">
         <div class="reel-frame">
-          <video class="reel-video" id="reelVideo" width="810" height="1440" poster="assets/hero-jam-poster.jpg?v=20261227c" muted loop playsinline autoplay preload="metadata" aria-label="잼아저씨 페르소나 영상 — 유잼노잼 크리스마스 에디션" data-kr-label="잼아저씨 페르소나 영상 — 유잼노잼 크리스마스 에디션" data-en-label="Jam Ahjussi persona film — YOOZAM NOZAMM Christmas Edition">
+          <video class="reel-video" id="reelVideo" width="810" height="1440" poster="assets/hero-jam-poster.jpg?v=20261227d" muted loop playsinline autoplay preload="metadata" aria-label="잼아저씨 페르소나 영상 — 유잼노잼 크리스마스 에디션" data-kr-label="잼아저씨 페르소나 영상 — 유잼노잼 크리스마스 에디션" data-en-label="Jam Ahjussi persona film — YOOZAM NOZAMM Christmas Edition">
             <source src="assets/hero-jam.mp4" type="video/mp4">
           </video>
         </div>
@@ -366,7 +373,7 @@
     <div class="wrap about-grid">
       <figure class="about-photo">
         <!-- 프로필 사진: 잼아저씨 페르소나(정장 × 레트로 전화기) downloads/jam_v3_retro_phone_190.png → 900×1200 JPG q88 사본 -->
-        <img src="assets/profile-jam-persona.jpg?v=20261227c" alt="수파인데이 잼아저씨 페르소나" data-kr-alt="수파인데이 잼아저씨 페르소나" data-en-alt="Soofineday Jam Ahjussi persona" width="900" height="1200" loading="lazy" decoding="async">
+        <img src="assets/profile-jam-persona.jpg?v=20261227d" alt="수파인데이 잼아저씨 페르소나" data-kr-alt="수파인데이 잼아저씨 페르소나" data-en-alt="Soofineday Jam Ahjussi persona" width="900" height="1200" loading="lazy" decoding="async">
       </figure>
       <div class="about-copy">
         <h2 class="h2" data-kr="신비주의 페르소나, 잼아저씨." data-en="Jam Ahjussi, the mystery-first persona.">신비주의 페르소나, 잼아저씨.</h2>
@@ -437,12 +444,12 @@
   <p class="note" data-kr="부산, 대한민국 · KST" data-en="Busan, Korea · KST">부산, 대한민국 · KST</p>
   <div class="foot-row">
     <span>© 2026 수파인데이 Soofineday</span>
-    <span class="foot-links"><a href="https://www.instagram.com/soofined" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@soofineday" target="_blank" rel="noopener">YouTube</a> · <a href="https://m.blog.naver.com/soofineday" target="_blank" rel="noopener" data-kr="블로그" data-en="Blog">블로그</a> · <a href="portfolio/index.html?v=20261227" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a></span>
+    <span class="foot-links"><a href="https://www.instagram.com/soofined" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@soofineday" target="_blank" rel="noopener">YouTube</a> · <a href="https://m.blog.naver.com/soofineday" target="_blank" rel="noopener" data-kr="블로그" data-en="Blog">블로그</a> · <a href="portfolio/index.html?v=20261227" target="_blank" rel="noopener noreferrer" data-kr="포트폴리오" data-en="Portfolio">포트폴리오</a></span>
     <a href="#top" id="toTop" data-kr="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
   </div>
 </footer>
 
-<script src="andreebel.js?v=20261227c" defer></script>
+<script src="andreebel.js?v=20261227d" defer></script>
 <script src="/sfd-stats.js" defer></script>
 </body>
 </html>
