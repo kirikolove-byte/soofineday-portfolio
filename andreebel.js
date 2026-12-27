@@ -33,7 +33,7 @@
   var META = {
     ko: {
       title: '수파인데이 Soofineday — AI·브랜드 작업과 실무 특강, 클로드 협업 웹 | 부산',
-      desc: '부산 기반 수파인데이(구수정). AI 영상, 브랜드 콘텐츠, 대학·기관 실무 특강, 클로드 협업 웹 제작, 인쇄·편집 디자인을 기획부터 완성까지 한 사람이 책임집니다.'
+      desc: '부산 기반 수파인데이. AI 영상, 브랜드 콘텐츠, 대학·기관 실무 특강, 클로드 협업 웹 제작, 인쇄·편집 디자인을 기획부터 완성까지 한 사람이 책임집니다.'
     },
     en: {
       title: 'Soofineday — AI & brand work, hands-on lectures, websites with Claude | Busan',
