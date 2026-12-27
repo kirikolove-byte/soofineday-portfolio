@@ -610,182 +610,35 @@
   }
 
   /* ==================================================================
-     히어로 배경 — 파티클 웨이브 그리드 (andreebel hero-p1: 마우스가 만드는 링 웨이브 + 미세 회전)
-     Three.js 대신 Canvas 2D로 가볍게 구현. 터치에서는 은은한 오토 드리프트, reduced-motion은 정적 1프레임.
+     히어로 루프 필름 (포트폴리오 시절과 같은 16:9 영상 · 해운대 갈매기 출근길 + 오피스)
+     데이터 절약·reduced-motion이면 포스터만 표시. 화면을 벗어나면 일시정지.
      ================================================================== */
-  function setupHeroCanvas() {
-    var canvas = document.getElementById('ribbon');
+  function setupHeroFilm() {
+    var v = document.getElementById('heroFilm');
     hero = document.querySelector('.hero');
-    if (!canvas || !hero || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, dpr = 1, cols = 0, rows = 0, N = 0, pts = null, aspect = 1;
-    var isMob = false, isFine = fineMq.matches;
-    var cam = { x: 0, y: 6, z: 13 }, tgt = { x: 0, y: -1, z: 0 };
-    var fwd = { x: 0, y: 0, z: -1 }, right = { x: 1, y: 0, z: 0 }, up = { x: 0, y: 1, z: 0 };
-    var fpx = 1 / Math.tan(38 * Math.PI / 180 / 2);
-    var mouse = { x: 0, y: 0 }, sm = { x: 0, y: 0 }, mouseActive = false;
-    var visible = true, hidden = false, raf = 0, t0 = performance.now(), introStart = t0, frameCount = 0;
-
-    // 카메라 기저 (위치 (0,6,13) → (0,-1,0), fov 38°)
-    (function initBasis() {
-      var fx = tgt.x - cam.x, fy = tgt.y - cam.y, fz = tgt.z - cam.z, l = Math.hypot(fx, fy, fz);
-      fx /= l; fy /= l; fz /= l;
-      var rx = -fz, rz = fx; l = Math.hypot(rx, rz); rx /= l; rz /= l;
-      var ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
-      fwd = { x: fx, y: fy, z: fz }; right = { x: rx, y: 0, z: rz }; up = { x: ux, y: uy, z: uz };
-    })();
-
-    function build() {
-      isMob = window.matchMedia('(max-width:600px)').matches;
-      W = canvas.clientWidth || hero.clientWidth || window.innerWidth;
-      H = canvas.clientHeight || hero.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
-      canvas.width = Math.max(1, Math.round(W * dpr));
-      canvas.height = Math.max(1, Math.round(H * dpr));
-      cols = isMob ? 64 : 140;
-      rows = isMob ? 46 : 100;
-      N = cols * rows;
-      pts = new Float32Array(N * 3);
-      var spanX = isMob ? 14 : 30, spanZ = isMob ? 40 : 24;
-      var i = 0;
-      for (var cz = 0; cz < rows; cz++) {
-        for (var cx = 0; cx < cols; cx++, i++) {
-          pts[i * 3] = (cx / cols - 0.5) * spanX;       // x
-          pts[i * 3 + 1] = Math.random();                // rnd
-          pts[i * 3 + 2] = (cz / rows - 0.5) * spanZ + (isMob ? -4 : 3); // z
-        }
-      }
-      aspect = W / H;
+    if (!v) return;
+    var conn = navigator.connection || {};
+    var save = conn.saveData === true || /(^|\s)(slow-2g|2g)$/.test(conn.effectiveType || '');
+    if (reduce || save) {
+      v.autoplay = false;
+      v.removeAttribute('autoplay');
+      try { v.pause(); } catch (e) {}
+      return; // 포스터만 표시
     }
-
-    var inkBuckets = [[], [], [], []], accArr = [];
-
-    function draw(now) {
-      var t = (now - t0) / 1000;
-      var intro = reduce ? 1 : expoOut(clamp((now - introStart) / 2400, 0, 1));
-      var scrollP = reduce ? 0 : clamp((window.scrollY || 0) / (hero.offsetHeight || 1), 0, 1);
-      // 마우스 (없으면 터치 오토 드리프트)
-      var tx = 0, ty = 0, ringOn = false, ringAmp = 0.5;
-      if (!reduce) {
-        if (isFine && mouseActive) { tx = mouse.x; ty = mouse.y; ringOn = true; }
-        else if (!isFine) { tx = Math.sin(t * 0.3) * 0.24; ty = Math.cos(t * 0.23) * 0.2; ringOn = true; ringAmp = 0.34; }
-      }
-      sm.x += (tx - sm.x) * 0.06; sm.y += (ty - sm.y) * 0.06;
-      var rotY = sm.x * 0.15, cr = Math.cos(rotY), sr = Math.sin(rotY);
-      var gy0 = isMob ? 1.6 : 1.2, gz0 = -2;
-      var mwx = sm.x * 15, mwz = -sm.y * 9;
-      var halfW = W * 0.5, halfH = H * 0.5, pr = dpr;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (var b = 0; b < 4; b++) inkBuckets[b].length = 0;
-      accArr.length = 0;
-
-      for (var i = 0; i < N; i++) {
-        var x0 = pts[i * 3], rnd = pts[i * 3 + 1], z0 = pts[i * 3 + 2];
-        var y;
-        if (reduce) {
-          y = Math.sin(x0 * 0.45 + 1.8) * 0.55 + Math.cos(z0 * 0.6 + 1.4) * 0.45;
-        } else {
-          y = Math.sin(x0 * 0.45 + t * 0.9) * 0.55 + Math.cos(z0 * 0.6 + t * 0.7) * 0.45;
-          if (ringOn) {
-            var dxm = x0 - mwx, dzm = z0 - mwz;
-            var d = Math.sqrt(dxm * dxm + dzm * dzm);
-            y += Math.sin(d * 1.6 - t * 4) * ringAmp * Math.exp(-d * 0.25);
-          }
-          y += scrollP * Math.sin(x0 * 0.8 + rnd * 6) * 3;
-          y *= intro;
-        }
-        // group: translate(0, gy0, gz0) + rotateY(rotY)
-        var gx = x0 * cr + z0 * sr;
-        var gz = -x0 * sr + z0 * cr + gz0;
-        var wy = y + gy0;
-        // view
-        var dx = gx - cam.x, dy = wy - cam.y, dz = gz - cam.z;
-        var vx = dx * right.x + dy * right.y + dz * right.z;
-        var vy = dx * up.x + dy * up.y + dz * up.z;
-        var depth = dx * fwd.x + dy * fwd.y + dz * fwd.z;
-        if (depth < 4.5) continue;
-        var ndcX = (vx / depth) * (fpx / aspect);
-        var ndcY = (vy / depth) * fpx;
-        if (ndcX < -1.06 || ndcX > 1.06 || ndcY < -1.1 || ndcY > 1.06) continue;
-        var sx = (ndcX * 0.5 + 0.5) * W * pr;
-        var sy = (0.5 - ndcY * 0.5) * H * pr;
-        var big = rnd > 0.965;
-        var sizePx = (1.4 + (big ? 2.2 : 0) + rnd * 1) * (14 / depth) * pr;
-        var a = clamp(1.1 - (depth - 10) / 22, 0.15, 1) * (1 - scrollP * 0.6) * smoothstep(5, 10, depth);
-        if (a < 0.03) continue;
-        var sz = Math.max(1, sizePx);
-        if (big) accArr.push(sx, sy, sz);
-        else {
-          var bk = Math.min(3, Math.floor(a * 4));
-          inkBuckets[bk].push(sx, sy, sz);
-        }
-      }
-      // 잉크 점
-      var inkAlpha = [0.25, 0.45, 0.7, 0.95];
-      for (var bi = 0; bi < 4; bi++) {
-        var arr = inkBuckets[bi];
-        if (!arr.length) continue;
-        ctx.globalAlpha = inkAlpha[bi];
-        ctx.fillStyle = '#111110';
-        for (var k = 0; k < arr.length; k += 3) {
-          var s = arr[k + 2];
-          if (s >= 3) { ctx.beginPath(); ctx.arc(arr[k], arr[k + 1], s * 0.5, 0, 6.2832); ctx.fill(); }
-          else ctx.fillRect(arr[k] - s * 0.5, arr[k + 1] - s * 0.5, s, s);
-        }
-      }
-      // 포인트(약 3.5%) — andreebel 원본의 zinnober 강조점 → 우리 테라코타
-      if (accArr.length) {
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#c9482b';
-        for (var k2 = 0; k2 < accArr.length; k2 += 3) {
-          var s2 = accArr[k2 + 2];
-          ctx.beginPath(); ctx.arc(accArr[k2], accArr[k2 + 1], s2 * 0.5, 0, 6.2832); ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(now) {
-      raf = window.requestAnimationFrame(loop);
-      if (hidden || !visible) return;
-      if (isMob && (++frameCount & 1)) return; // 모바일 ~30fps
-      draw(now);
-    }
-
-    if (isFine && !reduce) {
-      window.addEventListener('pointermove', function (e) {
-        if (e.pointerType && e.pointerType !== 'mouse') return;
-        mouse.x = e.clientX / window.innerWidth - 0.5;
-        mouse.y = e.clientY / window.innerHeight - 0.5;
-        mouseActive = true;
-      }, { passive: true });
-      document.addEventListener('pointerleave', function () { mouseActive = false; });
-      window.addEventListener('blur', function () { mouseActive = false; });
-    }
-
-    build();
-    introStart = performance.now();
-    if (reduce) { draw(performance.now()); }
-    else raf = window.requestAnimationFrame(loop);
-
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(function () {
-        if (canvas.clientWidth !== W || canvas.clientHeight !== H) {
-          build();
-          if (reduce) draw(performance.now());
-        }
-      }).observe(canvas);
-    }
-    window.addEventListener('resize', function () {
-      if (canvas.clientWidth !== W || canvas.clientHeight !== H) build();
-    }, { passive: true });
+    v.muted = true; v.setAttribute('muted', '');
+    var play = function () { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+    var pause = function () { try { v.pause(); } catch (e) {} };
+    var inView = true;
+    var sync = function () { if (document.hidden || !inView) pause(); else play(); };
+    play();
+    document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        visible = entries[entries.length - 1].isIntersecting;
-      }).observe(canvas);
+        inView = entries[entries.length - 1].isIntersecting;
+        sync();
+      }, { threshold: 0.05 }).observe(v);
     }
-    document.addEventListener('visibilitychange', function () { hidden = document.hidden; });
+    window.addEventListener('pointerdown', function once() { sync(); window.removeEventListener('pointerdown', once); }, { passive: true });
   }
 
   /* ==================================================================
@@ -848,7 +701,7 @@
     setupForm();
     setupHeader();
     setupFooter();
-    setupHeroCanvas();
+    setupHeroFilm();
     setupReelVideo();
     setupClock();
 

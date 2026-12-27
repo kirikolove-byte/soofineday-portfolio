@@ -48,9 +48,8 @@ html[data-lang="ko"] .txt-l{line-height:1.5;letter-spacing:-.015em}
 /* ---------- header ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:16px var(--pad)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;line-height:1.15;font-family:var(--display);font-weight:500}
-.logo b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;letter-spacing:-.04em;font-size:15px;transition:background .4s,color .4s}
-.logo span,.logo b{transition:color .4s,background .4s}
-.nav{display:flex;gap:26px;margin-left:auto;font-size:13px;background:rgba(239,238,233,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:11px 20px;border-radius:40px}
+.logo span{transition:color .4s}
+.nav{display:flex;gap:clamp(14px,1.8vw,26px);margin-left:auto;font-size:13px;background:rgba(239,238,233,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:11px 20px;border-radius:40px}
 .nav a{text-decoration:none;letter-spacing:.01em}
 .nav a:hover{color:var(--acc)}
 .top-end{display:flex;align-items:center;gap:10px}
@@ -71,16 +70,18 @@ html[data-lang="ko"] .txt-l{line-height:1.5;letter-spacing:-.015em}
 .btn-line:hover{background:var(--ink);color:var(--bg)}
 
 body.dark .logo span,body.dark .logo i,body.foot-dark .logo span,body.foot-dark .logo i{color:var(--bg)}
-body.dark .logo b,body.foot-dark .logo b{background:var(--bg);color:var(--ink)}
 body.dark .top-cta,body.foot-dark .top-cta{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 body.dark .menu-btn,body.foot-dark .menu-btn{border-color:var(--bg);color:var(--bg)}
 
 /* ---------- 01 hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 48px;overflow:hidden;isolation:isolate}
-#ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-/* 하단 타이포 뒤로만 은은하게 번지는 종이 베일 — 웨이브 점은 위쪽에서 그대로 보이고, 제목만 또렷하게 */
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(239,238,233,0) 0%,rgba(239,238,233,.58) 48%,rgba(239,238,233,.92) 100%)}
-.hero-copy{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 48px;overflow:hidden;isolation:isolate;background:#e7e6e0}
+/* 포트폴리오 시절과 같은 16:9 루프 필름(해운대 갈매기 출근길 + 미드센추리 오피스)을 종이색 베일 위에 깔고 타이포를 얹는다 */
+.hero-film{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#e7e6e0}
+.hero-film-el{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:translate(-50%,-50%) scale(1.001)}
+.hero-film-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(239,238,233,.95) 0%,rgba(239,238,233,.74) 14%,rgba(239,238,233,.34) 34%,rgba(239,238,233,.26) 56%,rgba(239,238,233,.64) 82%,rgba(239,238,233,.96) 100%)}
+.hero-film-veil::after{content:"";position:absolute;inset:0;background:radial-gradient(58% 60% at 50% 46%,rgba(239,238,233,.36) 0%,rgba(239,238,233,0) 72%)}
+.hero-copy{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-brand{display:flex;justify-content:space-between;align-items:baseline;gap:.2em;margin:0 0 auto;font-family:var(--display);font-weight:600;font-size:clamp(46px,11.2vw,170px);line-height:.88;letter-spacing:-.055em;color:var(--ink)}
 .hero h1{font-family:var(--display);font-size:clamp(44px,8.2vw,124px);line-height:.98;font-weight:500;letter-spacing:-.035em;margin:0 0 32px}
 html[data-lang="ko"] .hero h1{font-size:clamp(38px,6.4vw,94px);line-height:1.08;letter-spacing:-.035em}
 /* EN 헤드라인은 두 문장이 각각 한 줄에 들어가도록 크기만 보정 (Funnel Display 그대로) */
@@ -89,7 +90,11 @@ html[data-lang="en"] .hero h1{font-size:clamp(40px,7.3vw,108px)}
 .lead{max-width:46ch;margin:0;color:#2b2a27;font-size:14px}
 html[data-lang="ko"] .lead{font-size:15px;line-height:1.7;max-width:44ch}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.scroll-hint{position:absolute;z-index:2;right:var(--pad);top:50%;writing-mode:vertical-rl;font-size:13px;color:var(--mute);margin:0;letter-spacing:.02em;white-space:nowrap}
+.hero-cue{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:26px;font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-decoration:none;transition:color .25s}
+.hero-cue:hover{color:var(--ink)}
+.hero-cue-arrow{display:inline-block;font-size:15px;line-height:1;animation:heroCue 1.9s ease-in-out infinite}
+@keyframes heroCue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.scroll-hint{position:absolute;z-index:2;right:var(--pad);top:50%;writing-mode:vertical-rl;font-size:13px;color:var(--mute);margin:0;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 12px rgba(239,238,233,.95),0 0 3px rgba(239,238,233,.95)}
 .line{display:block;overflow:hidden;padding-bottom:.08em}
 .line>span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
@@ -98,6 +103,8 @@ html[data-lang="ko"] .lead{font-size:15px;line-height:1.7;max-width:44ch}
   .js .hero.is-in h1 .line:nth-child(2)>span{transition-delay:.12s}
   .js .hero .hero-row{opacity:0}
   .js .hero.is-in .hero-row{opacity:1;transition:opacity 1s ease .65s}
+  .js .hero .hero-cue{opacity:0}
+  .js .hero.is-in .hero-cue{opacity:1;transition:opacity 1s ease .9s}
   .js .top{opacity:0}
   .js .top.is-in{opacity:1;transition:opacity .8s ease .35s}
 }
@@ -181,6 +188,8 @@ html[data-lang="ko"] .reel-title{line-height:1.16}
 html[data-lang="ko"] .reel-text{line-height:1.78}
 .reel .link{display:inline-block;font-family:var(--mono);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .reel .link:hover{color:var(--acc)}
+.reel-links{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:0}
+.reel .reel-link-quiet{color:var(--mute);border-bottom-color:var(--line)}
 .reel-figure{margin:0;justify-self:end}
 .reel-frame{position:relative;width:min(320px,78vw);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0d1220;box-shadow:0 36px 70px -36px rgba(17,17,16,.55);outline:1px solid rgba(17,17,16,.08);outline-offset:-1px}
 .reel-video{display:block;width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;object-position:50% 50%}
@@ -340,12 +349,13 @@ html[data-lang="ko"] .foot-big{line-height:1.02;letter-spacing:-.04em}
 @media(max-width:600px){
   .top{gap:10px;padding:12px var(--pad)}
   .top-end{gap:6px}
-  .logo b{width:38px;height:38px;font-size:14px}
-  .logo span{display:none}
+  .logo{font-size:15px}
   .top-cta{min-height:38px;padding:0 13px;font-size:12px}
   .menu-btn{min-height:38px;padding:0 11px;font-size:12px}
   .lang button{min-height:34px;padding:0 8px;font-size:11px}
   .hero{padding:104px var(--pad) 36px}
+  .hero-film-el{object-position:50% 46%}
+  .hero-cue{margin-top:20px}
   .scroll-hint{display:none}
   .hero-row{padding-top:18px;gap:20px}
   .band{padding-left:var(--pad);padding-right:var(--pad)}
@@ -357,6 +367,7 @@ html[data-lang="ko"] .foot-big{line-height:1.02;letter-spacing:-.04em}
 /* ---------- reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
+  .hero-cue-arrow{animation:none}
   .js .proj-name{animation:none}
   .pill{animation:none}
 }
