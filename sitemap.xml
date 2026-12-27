@@ -12,6 +12,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://soofineday.com/yoozamnozamm/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://soofineday.com/yoozamnozamm/assets/hero-foldable-busan.jpg</image:loc>
+      <image:title>YOOZAMNOZAMM UNIVERSE — 유잼노잼 유니버스</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://soofineday.com/history.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>

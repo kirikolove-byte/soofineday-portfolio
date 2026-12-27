@@ -205,6 +205,22 @@
   ]
 }
 </script>
+<!-- yoozamnozamm universe — compact banner entry (2026.12.27) -->
+<style>
+.yz-banner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,2vw,28px);margin:clamp(26px,4svh,44px) 0 0;padding:clamp(12px,1.4vw,16px) clamp(14px,1.8vw,22px) clamp(12px,1.4vw,16px) clamp(12px,1.4vw,16px);border:1px solid var(--line-strong);border-radius:20px;background:rgba(255,255,255,.42);text-decoration:none;color:var(--ink);transition:transform .5s var(--ease),border-color .4s,background .4s}
+html[data-theme="noir"] .yz-banner{background:rgba(247,243,236,.03)}
+.yz-banner:hover{transform:translateY(-3px);border-color:var(--accent)}
+.yz-art{display:block;width:clamp(120px,15vw,196px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;flex:none;background:var(--paper-2)}
+.yz-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.yz-banner:hover .yz-art img{transform:scale(1.04)}
+.yz-body{display:grid;gap:4px;min-width:0}
+.yz-k{font-family:var(--ko);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.yz-t{font-family:"Plus Jakarta Sans",var(--ko);font-size:clamp(18px,2vw,30px);line-height:1.16;letter-spacing:-.02em;font-weight:700}
+.yz-d{font-family:var(--ko);font-size:clamp(12px,.9vw,14px);line-height:1.65;color:var(--ink-70)}
+.yz-go{font-size:24px;line-height:1;color:var(--ink);transition:transform .45s var(--ease),color .3s}
+.yz-banner:hover .yz-go{transform:translate(3px,-3px);color:var(--accent)}
+@media(max-width:640px){.yz-banner{grid-template-columns:auto 1fr;align-items:start}.yz-go{display:none}.yz-art{width:96px}.yz-t{font-size:18px}}
+</style>
 </head>
 <body>
 
@@ -1501,6 +1517,16 @@
       </div>
 
       <p class="arch-more rv"><a href="../history.html">2011년부터의 전체 연혁 보기 <span aria-hidden="true">→</span></a></p>
+
+      <a class="yz-banner" href="../yoozamnozamm/" target="_blank" rel="noopener noreferrer">
+        <span class="yz-art"><img src="../yoozamnozamm/assets/char-01-jam-v7-busan-taxi.jpg" alt="부산 갈매기 택시 ‘부산 77부 7777’ 위에 앉은 잼아저씨 — 유잼노잼 유니버스 월드 바이블" width="1344" height="756" loading="lazy" decoding="async"></span>
+        <span class="yz-body">
+          <span class="yz-k">World bible · 새 페이지</span>
+          <strong class="yz-t">유잼노잼 유니버스 · YOOZAMNOZAMM UNIVERSE</strong>
+          <span class="yz-d">190cm AI 디렉터 잼아저씨와 거대 갈매기 택시 ‘부산 77부 7777’의 일상 세계관 — 공식 캐릭터·비히클 바이블, 3D 부산 지도, 작업실 단면, 채널과 에피소드.</span>
+        </span>
+        <span class="yz-go" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
