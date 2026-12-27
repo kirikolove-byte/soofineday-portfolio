@@ -789,21 +789,34 @@
   }
 
   /* ==================================================================
-     히어로 배경 영상 (잼아저씨 루프) — 데이터 절약·reduced-motion이면 포스터만
+     필름 영상 (잼아저씨 9:16 루프 — 히어로에서 아래 '필름' 섹션으로 이동)
+     화면에 들어올 때만 재생. 데이터 절약·reduced-motion이면 포스터만 표시.
      ================================================================== */
-  function setupHeroVideo() {
-    var v = document.getElementById('heroVideo');
+  function setupReelVideo() {
+    var v = document.getElementById('reelVideo');
     if (!v) return;
     var conn = navigator.connection || {};
     var save = conn.saveData === true || /(^|\s)(slow-2g|2g)$/.test(conn.effectiveType || '');
-    if (reduce || save) return; // preload="none" → 포스터만 표시
+    if (reduce || save) {
+      v.autoplay = false;
+      v.removeAttribute('autoplay');
+      try { v.pause(); } catch (e) {}
+      return; // 포스터만 표시
+    }
     v.muted = true; v.setAttribute('muted', '');
     var play = function () { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+    var pause = function () { try { v.pause(); } catch (e) {} };
+    var inView = true;
+    var sync = function () { if (document.hidden || !inView) pause(); else play(); };
     play();
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { try { v.pause(); } catch (e) {} } else play();
-    });
-    window.addEventListener('pointerdown', function once() { play(); window.removeEventListener('pointerdown', once); }, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+        sync();
+      }, { threshold: 0.15 }).observe(v);
+    }
+    window.addEventListener('pointerdown', function once() { sync(); window.removeEventListener('pointerdown', once); }, { passive: true });
   }
 
   /* ==================================================================
@@ -836,7 +849,7 @@
     setupHeader();
     setupFooter();
     setupHeroCanvas();
-    setupHeroVideo();
+    setupReelVideo();
     setupClock();
 
     refreshTextMotion();
