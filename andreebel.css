@@ -163,6 +163,18 @@ html[data-lang="ko"] .lead{font-size:15px;line-height:1.7;max-width:44ch}
 .proj-meta .btn{border-color:currentColor;color:inherit;flex:none}
 .proj-meta .btn:hover{background:var(--fg);color:var(--bg)}
 
+/* ---------- 02-b 대표작 3단 요약 — 문제 → 도구·접근 → 결과 (2026.12.29) ---------- */
+.proj-brief{margin:8px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:baseline;max-width:86ch}
+.proj-brief .ps-k{font:500 10.5px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.62;white-space:nowrap}
+.proj-brief .ps-k::after{content:"→";margin-left:6px;opacity:.75}
+.proj-brief .ps-v{font-size:12.5px;line-height:1.5;opacity:.9}
+@media(max-width:600px){
+  .proj-brief{margin-top:6px;column-gap:8px;row-gap:2px;max-width:none}
+  .proj-brief .ps-k{font-size:9.5px;letter-spacing:.05em}
+  .proj-brief .ps-k::after{margin-left:4px}
+  .proj-brief .ps-v{font-size:11.5px;line-height:1.45}
+}
+
 @media(prefers-reduced-motion:no-preference){
   .js .proj-img{clip-path:inset(100% 0% 0% 0% round 18px);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}
   .js .proj.is-in .proj-img{clip-path:inset(0% 0% 0% 0% round 18px)}
@@ -251,6 +263,9 @@ html[data-lang="ko"] .svc-intro{line-height:1.52;letter-spacing:-.02em}
 .svc-title h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.2vw,46px);line-height:1.06;letter-spacing:-.03em;margin:0;text-wrap:balance}
 html[data-lang="ko"] .svc-title h3{line-height:1.14;letter-spacing:-.03em}
 .svc-detail p{margin:0;font-size:15px;line-height:1.72;color:#2b2a27;max-width:54ch}
+.svc-more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding-bottom:2px;font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;transition:color .25s}
+.svc-more:hover{color:var(--acc-deep)}
+@media(max-width:600px){.svc-more{margin-top:14px;font-size:12px}}
 html[data-lang="ko"] .svc-detail p{line-height:1.78}
 .svc-cap{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);font-size:14px;line-height:1.45}
 .svc-cap li{padding:11px 0 9px;border-top:1px solid var(--line);color:#2b2a27}

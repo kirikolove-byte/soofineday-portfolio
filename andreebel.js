@@ -32,12 +32,12 @@
   try { if (localStorage.getItem('sfd-preview-lang') === 'en') lang = 'en'; } catch (e) {}
   var META = {
     ko: {
-      title: '수파인데이 Soofineday — AI·브랜드 작업과 실무 특강, 클로드 협업 웹 | 부산',
-      desc: '부산 기반 수파인데이. AI 영상, 브랜드 콘텐츠, 대학·기관 실무 특강, 클로드 협업 웹 제작, 인쇄·편집 디자인을 기획부터 완성까지 한 사람이 책임집니다.'
+      title: '수파인데이 Soofineday — AI·브랜드 작업, 실무 특강, 취업·자소서 컨설팅, 클로드 협업 웹 | 부산',
+      desc: '부산 기반 수파인데이(일) × 유잼노잼 스튜디오(놀이). AI 영상·브랜드 콘텐츠, 대학·기관 실무 특강, 취업·자소서·면접 컨설팅, 클로드 협업 웹, 인쇄·편집 디자인과 부울경 지명원·회사소개서를 기획부터 완성까지 한 사람이 책임집니다.'
     },
     en: {
-      title: 'Soofineday — AI & brand work, hands-on lectures, websites with Claude | Busan',
-      desc: 'Soofineday (Krystal Soo), based in Busan. AI video, brand content, hands-on workshops, websites built with Claude and print design — planned and finished by one person.'
+      title: 'Soofineday — AI & brand work, hands-on lectures, career consulting, websites with Claude | Busan',
+      desc: 'Soofineday (Krystal Soo) × YoozamNozamm Studio, based in Busan. AI video, brand content, hands-on workshops, career & cover-letter consulting, websites built with Claude, print and company-profile design — planned and finished by one person.'
     }
   };
   var NEXT = { ko: { next: '다음', send: '메일 보내기' }, en: { next: 'Next', send: 'Send with email' } };

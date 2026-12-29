@@ -1,5 +1,9 @@
+# robots.txt — https://soofineday.com
+# 수파인데이 Soofineday · Sitemap: https://soofineday.com/sitemap.xml
+
 User-agent: *
 Allow: /
+Disallow: /backup/
 
 User-agent: Googlebot
 Allow: /
@@ -14,6 +18,31 @@ User-agent: NaverBot
 Allow: /
 
 User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI 검색 · 답변 엔진 크롤러 (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://soofineday.com/sitemap.xml
