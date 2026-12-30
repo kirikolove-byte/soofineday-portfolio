@@ -46,5 +46,6 @@
 
 ## Optional
 
+- [llms-full.txt](https://soofineday.com/llms-full.txt) — 전체 사이트 상세 요약 (브랜드 서사 · 서비스 01–06 · 대표 프로젝트 · 지명원 페이지 · FAQ)
 - [사이트맵](https://soofineday.com/sitemap.xml)
 - [robots.txt](https://soofineday.com/robots.txt)
