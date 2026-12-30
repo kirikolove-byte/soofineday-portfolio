@@ -37,7 +37,7 @@
     },
     en: {
       title: 'Soofineday — AI & brand work, hands-on lectures, career consulting, websites with Claude | Busan',
-      desc: 'Soofineday (Krystal Soo) × YoozamNozamm Studio, based in Busan. AI video, brand content, hands-on workshops, career & cover-letter consulting, websites built with Claude, print and company-profile design — planned and finished by one person.'
+      desc: 'Soofineday × YoozamNozamm Studio, based in Busan. AI video, brand content, hands-on workshops, career & cover-letter consulting, websites built with Claude, print and company-profile design — planned and finished by one person.'
     }
   };
   var NEXT = { ko: { next: '다음', send: '메일 보내기' }, en: { next: 'Next', send: 'Send with email' } };
