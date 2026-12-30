@@ -3,11 +3,11 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://soofineday.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://soofineday.com/assets/og-soofineday-2026.jpg</image:loc>
+      <image:loc>https://soofineday.com/assets/og-soofineday-2027-editorial.jpg</image:loc>
       <image:title>수파인데이 Soofineday — 진지하게 일하고, 유쾌하게 실험합니다.</image:title>
     </image:image>
   </url>
