@@ -580,6 +580,14 @@
     window.addEventListener('resize', fit);
   }
 
+  function updateStatementTone() {
+    var st = document.querySelector('.statement');
+    if (!st) return;
+    var r = st.getBoundingClientRect();
+    var line = topEl ? topEl.offsetHeight : 70;
+    document.body.classList.toggle('stmt-dark', r.top < line && r.bottom > line * 0.5);
+  }
+
   function updateFooter(vh) {
     if (!mainEl || !footEl) return;
     var mr = mainEl.getBoundingClientRect();
@@ -752,6 +760,7 @@
     updateStack(vh);
     updateSteps(vh);
     updateFooter(vh);
+    updateStatementTone();
     updatePeek();
   }
 

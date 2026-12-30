@@ -227,7 +227,7 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === t));
     });
     var meta = doc.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "noir" ? "#091C30" : "#F7F3EC");
+    if (meta) meta.setAttribute("content", t === "noir" ? "#0F172A" : "#FFFFFF");
     try { localStorage.setItem("sfd-theme", t); } catch (e) {}
     lastStage = ""; lastHdr = ""; lastHdrBg = "";
     measure(); cache(); request();
